@@ -1,0 +1,92 @@
+/** @jsxImportSource @emotion/react */
+
+import {Card, Container, PlusButton, SkeletonLoader} from "@consus/react-ui-v2";
+import {ApiPageContainer, EntityDetails, NewLink} from "../shared/components/apiList.layout";
+import {StaticTypeList} from "./components/StaticTypeList";
+import {
+    useRemoveStaticType,
+    useRemoveStaticValue,
+    useSaveStaticType,
+    useSaveStaticValue,
+    useSelectedStaticType,
+    useStaticTypes
+} from "./static.hooks";
+import {StaticType} from "./staticType.interface";
+import {StaticTypeForm} from "./components/StaticTypeForm";
+import {useParams} from "react-router-dom";
+import {history} from "../shared/history";
+import {StaticTypeDetails} from "./components/StaticTypeDetails";
+import {Static} from "./static.interfaces";
+import {StaticTypeListSkeleton} from "./components/StaticTypeListSkeleton";
+import {StaticTypeCardDetailsSkeleton} from "./components/StaticTypeCardDetailsSkeleton";
+import styled from "@emotion/styled";
+
+const StaticFormCardContainer = styled(Card)`
+    width: fill-available;
+    
+`
+
+interface Props {
+    formView: boolean;
+}
+
+export const StaticPage = ({formView = false}: Props) => {
+    const params = useParams<{ id: string }>();
+    const [staticTypes, loading] = useStaticTypes();
+    const [selectedStaticType, loadingStaticType]: any = useSelectedStaticType(params.id);
+    const [saveStaticType, saving] = useSaveStaticType();
+    const [saveStaticValue] = useSaveStaticValue();
+    const [removeStaticValue] = useRemoveStaticValue();
+    const [removeStaticType] = useRemoveStaticType();
+
+    const selectStaticType = (staticType: StaticType) => {
+        history.push(`/estaticos/${staticType._id}`)
+    };
+
+    const handleRemoveStaticType = async (staticType: StaticType) => {
+        await removeStaticType(staticType._id as string);
+    };
+
+    const handleRemoveStaticValue = async (staticc: Static) => {
+        await removeStaticValue(staticc);
+    };
+
+    const handleSaveStaticType = async (staticType: StaticType) => {
+        await saveStaticType(staticType);
+    }
+
+    const handleSaveStaticValue = async (staticValue: Static) => {
+        await saveStaticValue(staticValue)
+    }
+
+    return (<Container>
+        <ApiPageContainer>
+            <SkeletonLoader loading={loading} skeleton={<StaticTypeListSkeleton/>}>
+                <StaticTypeList staticTypes={staticTypes}
+                                onStaticTypeClick={selectStaticType}
+                                selectedStaticType={selectedStaticType}
+                                onRemoveStaticTypeClick={handleRemoveStaticType}
+                />
+            </SkeletonLoader>
+            <SkeletonLoader loading={loadingStaticType} skeleton={<StaticTypeCardDetailsSkeleton/>}>
+                <div>
+                    {
+                        formView ? <StaticFormCardContainer>
+                                <StaticTypeForm onSubmit={handleSaveStaticType} saving={saving}/>
+                            </StaticFormCardContainer>:
+                            selectedStaticType && <EntityDetails>
+                                <StaticTypeDetails staticType={selectedStaticType}
+                                                   onNewStaticValue={handleSaveStaticValue}
+                                                   onRemoveStaticValue={handleRemoveStaticValue}
+                                />
+                            </EntityDetails>
+                    }
+                </div>
+            </SkeletonLoader>
+            <NewLink to={'/estaticos/nuevo'}>
+                <PlusButton onClick={() => {
+                }}>Nuevo tipo de estático</PlusButton>
+            </NewLink>
+        </ApiPageContainer>
+    </Container>)
+};

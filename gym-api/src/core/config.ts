@@ -1,0 +1,15 @@
+import {config as dotEnvConfig} from "dotenv";
+
+dotEnvConfig();
+
+export const config = {
+    port: process.env.PORT,
+    mongoUri: process.env.MONGO_URI,
+    logPath: process.env.LOG_PATH,
+    jwtSecret: process.env.JWT_SECRET,
+    storageApi: {
+        url: process.env.STORAGE_API_URL,
+        apiKey: process.env.STORAGE_API_KEY,
+    },
+    apiKey: process.env.X_API_KEY,
+};
