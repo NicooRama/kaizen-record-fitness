@@ -25,7 +25,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
         for (let i = 0; i < images.length; i++) {
             lastIndex = i;
             const image = images[i];
-            await uploadImage(_id, i, image.file || image.url, !!image.file)
+            image.storedUrl = await uploadImage(_id, i, image.file || image.url, !!image.file)
         }
     } catch (error) {
         logger.error('Error found on image upload', {

@@ -5,10 +5,7 @@ import { activateAccount } from "../authentication.actions";
 import {useEffect, useState} from "react";
 import { useParams } from "react-router-dom";
 
-interface Props {
-}
-
-export const ActivationPage = ({}: Props) => {
+export const ActivationPage = () => {
     const params: {email?: string, recoverToken?: string} = useParams();
     const [error, setError] = useState(false);
     const [message, setMessage] = useState('');

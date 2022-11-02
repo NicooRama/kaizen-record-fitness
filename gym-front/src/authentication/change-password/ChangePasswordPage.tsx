@@ -5,10 +5,7 @@ import { Container } from "@consus/react-ui-v2";
 import { useParams } from "react-router-dom";
 import {changePassword} from "../authentication.actions";
 
-interface Props {
-}
-
-export const ChangePasswordPage = ({}: Props) => {
+export const ChangePasswordPage = () => {
     const params: {email?: string, recoverToken?: string} = useParams();
 
     const onSubmit = async ({password}: any) => {

@@ -1,5 +1,9 @@
 import {StaticType} from "./staticType.interface";
-import {Feature} from "../information/information.interface";
+
+export interface Feature {
+    title: string;
+    details: string;
+}
 
 export interface Static{
     _id: string,

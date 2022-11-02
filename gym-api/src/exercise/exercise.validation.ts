@@ -7,43 +7,46 @@ export const checkSystemExerciseExists = checkExistsInSystem(ExerciseModel, 'nam
 
 const requiredFields = ['name', 'group'];
 
-const muscleValidation = Joi.object({
-    id: Joi.string(),
-    name: Joi.string().max(250).required()
-});
-
-const groupValidation = Joi.object({
-    id: Joi.string(),
-    name: Joi.string().max(250).required()
-});
-
 const imageValidation = Joi.object({
-    id: Joi.string(),
+    _id: Joi.string(),
     url: Joi.string().max(5000),
     storedUrl: Joi.string().max(5000),
+    file: Joi.string(),
 });
 
 const staticValidation = Joi.object({
-    id: Joi.string(),
-    name: Joi.string().max(250).required()
+    _id: Joi.string(),
+    name: Joi.string().max(250).required(),
+    type: Joi.object({
+        _id: Joi.string(),
+        name: Joi.string(),
+        description: Joi.string().allow(''),
+        accessor: Joi.string(),
+    }),
+    ...metadataSchema,
+    ...timemstampSchema,
 });
 
 const schemaToUpdate = Joi.object({
-    id: Joi.string(),
+    _id: Joi.string(),
     baseId: Joi.string(),
     userId: Joi.string(),
     name: Joi.string().max(250),
-    group: groupValidation,
-    mainMuscle: muscleValidation,
-    secondaryMuscles: Joi.array().items(muscleValidation),
+    group: staticValidation,
+    mainMuscle: staticValidation,
+    secondaryMuscles: Joi.array().items(staticValidation),
     images: Joi.array().items(imageValidation),
-    description: Joi.string().max(5000),
+    description: Joi.string().allow('').max(5000),
     observations: Joi.array().items(Joi.string().max(1000)),
     videos: Joi.array().items(Joi.string().max(5000)),
     howTo: Joi.object({
        shouldDo: Joi.array().items(Joi.string().max(1000)),
        shouldNotDo: Joi.array().items(Joi.string().max(1000)),
     }),
+    plans: Joi.array().items(staticValidation),
+    action: staticValidation,
+    requiredEquipments: Joi.array().items(staticValidation),
+    modalities: Joi.array().items(staticValidation),
     tags: Joi.array().items(staticValidation),
     ...metadataSchema,
     ...timemstampSchema,

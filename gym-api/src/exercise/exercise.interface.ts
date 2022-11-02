@@ -1,10 +1,4 @@
-export interface Muscle {
-    name: string;
-}
-
-export interface Group {
-    name: string;
-}
+import {Static} from "../static/static.interface";
 
 export interface Image {
     url?: string;
@@ -12,23 +6,23 @@ export interface Image {
     file?: string;
 }
 
-export interface Static{
-
-}
-
 export interface Exercise {
-    id?: string;
+    _id?: string;
     baseId?: string;
     userId?: string;
     name: string;
-    group: Group;
-    mainMuscle: Muscle;
-    secondaryMuscles: Muscle[];
+    group: Static;
+    mainMuscle: Static;
+    secondaryMuscles: Static[];
     images: Image[];
     description: string;
     observations: string[];
     videos: string[];
-    tags: Static[]; //generalizar
+    plans: Static[];
+    action: Static;
+    requiredEquipments: Static[];
+    modalities: Static[];
+    tags: Static[];
     howTo: {
         shouldDo: string[];
         shouldNotDo: string[];

@@ -4,10 +4,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import {LocationDescriptorObject} from "history";
 import { Container } from '@consus/react-ui-v2';
 
-interface Props {
-}
-
-export const ChangePasswordSuccessPage = ({}: Props) => {
+export const ChangePasswordSuccessPage = () => {
     const location: LocationDescriptorObject<{message: string}> = useLocation();
     const history = useHistory();
 

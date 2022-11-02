@@ -8,8 +8,23 @@ import {StaticService} from "./static.service";
 import {StaticMessages} from "./static.messages";
 import {Static} from "./static.interfaces";
 import {history} from "../shared/history";
+import {StaticTypeAccessors} from "./static.enums";
+import {byAccessor} from "./static.utils";
 
 const staticTypeQueryKey = 'staticTypes';
+
+export const useStatics = () => {
+    const {data = [], isLoading} = useQuery(staticTypeQueryKey, StaticService.all);
+    return {
+        modalities: data.filter(byAccessor(StaticTypeAccessors.modality)),
+        groups: data.filter(byAccessor(StaticTypeAccessors.group)),
+        actions: data.filter(byAccessor(StaticTypeAccessors.action)),
+        equipments: data.filter(byAccessor(StaticTypeAccessors.equipment)),
+        muscles: data.filter(byAccessor(StaticTypeAccessors.muscle)),
+        secondaryMuscles: data.filter(byAccessor(StaticTypeAccessors.secondaryMuscle)),
+        loadingStatics: isLoading
+    }
+}
 
 export const useStaticTypes = () => {
     const {data, isLoading} = useQuery(staticTypeQueryKey, StaticTypeService.all)

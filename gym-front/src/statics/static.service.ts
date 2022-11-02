@@ -7,5 +7,12 @@ export const StaticService = {
     update: (staticc: Static) => fitnessApiAxiosInstance.patch(`/statics/${staticc._id}`, staticc),
     create: (staticc: Static) => fitnessApiAxiosInstance.post(`/statics`, staticc),
     find: (id: string, params = {}) => fitnessApiAxiosInstance.get(`/statics/${id}`, {params}),
-    all: (params: any = {}) => fitnessApiAxiosInstance.get(`/statics`, {params}),
+    all: async (params: any = {}) => {
+        try {
+            const response = await fitnessApiAxiosInstance.get(`/statics`, {params});
+            return response.data;
+        } catch (e) {
+            throw e;
+        }
+    },
 }

@@ -1,26 +1,42 @@
 import React from 'react';
 import {Sidebar, useActiveSidebarButton} from '@consus/react-ui-v2';
-import { useLocation } from 'react-router-dom';
-import {useLoggedIn} from '../authentication/authentication.hooks';
+import {useLocation} from 'react-router-dom';
+import {useIsAdmin, useLoggedIn} from '../authentication/authentication.hooks';
 
 export const FitnessSidebar = () => {
     const {pathname} = useLocation();
     const isLoggedIn = useLoggedIn();
+    const isAdmin = useIsAdmin();
 
     const sections = [
         {
-            title: '',
+            title: 'Información',
             buttons: [
                 {
-                    id: 'home',
-                    to: '/',
-                    label: 'Inicio',
+                    id: 'exercises',
+                    to: '/ejercicios',
+                    label: 'Ejercicios',
                     icon: {viewBox: '', path: ''},
-                    mustLogged: false,
+                    mustLogged: true,
                 },
             ]
         },
     ]
+
+    if (isAdmin) {
+        sections.push({
+            title: 'Backoffice',
+            buttons: [
+                {
+                    id: 'statics',
+                    to: '/estaticos',
+                    label: 'Estáticos',
+                    icon: {viewBox: '', path: ''},
+                    mustLogged: true,
+                },
+            ]
+        })
+    }
 
     const buttons = sections.map((section) => section.buttons).reduce((accum, actual) => [...accum, ...actual], []);
 
@@ -36,6 +52,6 @@ export const FitnessSidebar = () => {
                  signUpLink={"/registrarse"}
                  logoutLink={"/salir"}
                  active={getActive()}
-                 isLoggedIn={isLoggedIn} />
+                 isLoggedIn={isLoggedIn}/>
     )
 }

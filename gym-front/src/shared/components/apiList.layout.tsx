@@ -41,4 +41,8 @@ export const EntityDetails = styled.div`
 export const NewLink = styled(Link)`
   text-decoration: none;
   grid-area: new;
+  width: fit-content;
+  ${mobileMediaQuery} {
+    width: 100%
+  }
 `

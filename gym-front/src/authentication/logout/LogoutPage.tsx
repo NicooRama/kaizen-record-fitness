@@ -3,10 +3,7 @@
 import { useEffect } from "react";
 import { logout } from "../authentication.actions";
 
-interface Props {
-}
-
-export const LogoutPage = ({}: Props) => {
+export const LogoutPage = () => {
     useEffect(() => {
         logout();
     }, []);
