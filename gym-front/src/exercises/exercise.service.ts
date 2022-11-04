@@ -27,4 +27,22 @@ export const ExerciseService = {
         }
         return [];
     },
+    allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{items: Exercise[], prevPage?: number, nextPage?: number}> => {
+        const limit = 12;
+        const offset = (pageNumber - 1) * limit;
+        try {
+            const response = await fitnessApiAxiosInstance.get(`/exercises`, {params: {...queryParams, offset, limit}});
+            const totalCount = Number(response.headers['x-total-count']);
+            const hasNextPage = (pageNumber * limit) < totalCount;
+            return {
+                items: response.data,
+                prevPage: pageNumber !== 1 ? pageNumber - 1 : undefined,
+                nextPage: hasNextPage ? pageNumber + 1 : undefined,
+            }
+        } catch (e) {
+            console.log(e);
+            NotifierService.showError(ExerciseMessages.LOAD_LIST_ERROR);
+            throw e;
+        }
+    },
 }

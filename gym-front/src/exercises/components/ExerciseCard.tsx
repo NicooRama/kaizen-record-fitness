@@ -6,6 +6,8 @@ import {Exercise} from "../exercise.interface";
 import {ModalityIcon} from "./ModalityIcon";
 import {toName} from "../../statics/static.utils";
 import {ExerciseMedia} from "./ExerciseMedia";
+import {MainMuscleTag} from "./MainMuscleTag";
+import {ExerciseSecondaryTag} from "./ExerciseSecondaryTag";
 
 interface Props {
     exercise: Exercise;
@@ -30,25 +32,6 @@ const RequiredEquipmentsContainer = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-wrap: wrap;
-`
-
-const MainMuscle = styled(Tag)`
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  color: ${({theme}: any) => theme.colors.text};
-`
-
-MainMuscle.defaultProps = {color: 'primary.lightest'}
-
-const SecondaryTag = styled(Tag)`
-  display: flex;
-  width: fit-content;
-  background-color: transparent;
-  border: ${({theme}: any) => theme.border};
-  border-color: ${({theme}: any) => theme.colors.primary.normal};
-  color: ${({theme}: any) => theme.colors.primary.normal};
-  font-weight: ${({theme}: any) => theme.font.weight.semiBold};
 `
 
 const HeaderContainer = styled.div`
@@ -80,16 +63,16 @@ export const ExerciseCard = ({exercise, onClick}: Props) => {
         <ExerciseMedia exercise={exercise} />
         <TagContainer>
             {/** @ts-ignore **/}
-            <MainMuscle>{exercise.mainMuscle.name}</MainMuscle>
+            <MainMuscleTag>{exercise.mainMuscle.name}</MainMuscleTag>
             {
                 /** @ts-ignore **/
-                exercise.secondaryMuscles.map((secondaryMuscle) => <SecondaryTag
-                    key={secondaryMuscle.name}>{secondaryMuscle.name}</SecondaryTag>)
+                exercise.secondaryMuscles.map((secondaryMuscle) => <ExerciseSecondaryTag
+                    key={secondaryMuscle.name}>{secondaryMuscle.name}</ExerciseSecondaryTag>)
             }
         </TagContainer>
         {
             /** @ts-ignore **/
-            exercise.action && <SecondaryTag>{toName(exercise.action)}</SecondaryTag>
+            exercise.action && <ExerciseSecondaryTag>{toName(exercise.action)}</ExerciseSecondaryTag>
         }
         {
             exercise.requiredEquipments.length > 0 && <RequiredEquipmentsContainer>

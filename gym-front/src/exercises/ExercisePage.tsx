@@ -1,19 +1,20 @@
 /** @jsxImportSource @emotion/react */
 
-import { Container, mobileMediaQuery, SkeletonLoader, Text, Button } from "@consus/react-ui-v2";
+import {Container, mobileMediaQuery, SkeletonLoader, Text, Button} from "@consus/react-ui-v2";
 import styled from "@emotion/styled";
 import {Grid} from "../shared/lib/layout";
-import { ExerciseCards } from "./components/ExerciseCards";
+import {ExerciseCards} from "./components/ExerciseCards";
 import {useExercises} from "./exercise.hooks";
 import {ExerciseFilters} from "./components/ExerciseFilters";
 import {Static} from "../statics/static.interfaces";
 import {useStatics} from "../statics/static.hooks";
 import {useEffect} from "react";
-import { useQueryParams } from "../core/router.hooks";
+import {useQueryParams} from "../core/router.hooks";
 import {SkeletonExerciseCards} from "./components/SkeletonExerciseCards";
-import { useHistory } from "react-router-dom";
+import {useHistory} from "react-router-dom";
 import {queryParamsObjectToString} from "../core/router.utils";
-import { Exercise } from "./exercise.interface";
+import {Exercise} from "./exercise.interface";
+import {useInView} from "react-intersection-observer";
 
 interface Props {
 }
@@ -44,7 +45,14 @@ const EmptyState = styled.div`
 `
 
 export const ExercisePage = ({}: Props) => {
-    const [exercises, loading] = useExercises();
+    const [exercises,
+        fetching,
+        fetchNextPage,
+    ] = useExercises();
+    const {ref: loadMoreRef, inView} = useInView();
+
+    const loading = fetching;
+
     const {
         modalities,
         groups,
@@ -56,6 +64,12 @@ export const ExercisePage = ({}: Props) => {
     } = useStatics();
 
     const history = useHistory();
+
+    useEffect(() => {
+        if (inView) {
+            fetchNextPage();
+        }
+    }, [inView]);
 
     const cleanFilters = () => {
         history.push({
@@ -77,9 +91,10 @@ export const ExercisePage = ({}: Props) => {
                              secondaryMuscles={secondaryMuscles}
             />
             <ExerciseCardsContainer>
-                <SkeletonLoader loading={loading} skeleton={<SkeletonExerciseCards />}>
-                    <ExerciseCards exercises={exercises} onClick={viewExerciseDetails} />
-                </SkeletonLoader>
+                <ExerciseCards exercises={exercises} onClick={viewExerciseDetails}/>
+                {
+                    loading && <SkeletonExerciseCards />
+                }
                 {
                     !loading && exercises.length === 0 &&
                     <EmptyState>
@@ -90,6 +105,7 @@ export const ExercisePage = ({}: Props) => {
                     </EmptyState>
                 }
             </ExerciseCardsContainer>
+            <div ref={loadMoreRef} />
         </Content>
     </Container>)
 };
