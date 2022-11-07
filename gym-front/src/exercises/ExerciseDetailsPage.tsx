@@ -1,8 +1,8 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
 import {useExercise} from "./exercise.hooks";
-import {useParams} from "react-router-dom";
-import {Container, Divider, EditButton, mobileMediaQuery, Text, TrashButton} from '@consus/react-ui-v2';
+import {useHistory, useParams} from "react-router-dom";
+import {Container, Description, Divider, EditButton, mobileMediaQuery, Text, TrashButton} from '@consus/react-ui-v2';
 import {ExerciseMedia} from "./components/ExerciseMedia";
 import {DetailsSection} from "../shared/lib/@consus/react-ui-v2/DetailsSection";
 import {toName} from "../statics/static.utils";
@@ -18,7 +18,7 @@ const StyledContainer = styled(Container)`
 
 const Content = styled.div`
   display: grid;
-  grid-template-columns: minmax(150px, 0.5fr) auto;
+  grid-template-columns: minmax(350px, 0.5fr) auto;
   gap: ${({theme}: any) => theme.spacing.md}px;
 
   ${mobileMediaQuery} {
@@ -53,16 +53,40 @@ const Information = styled.div`
   height: fit-content;
 `
 
-const DescriptionRow = styled.div`
+const DataRow = styled.div`
   display: flex;
   align-items: baseline;
   gap: ${({theme}: any) => theme.spacing.xs}px;
+  
+  ${mobileMediaQuery} {
+      flex-direction: column;
+  }
+
+  p {
+    flex-shrink: 0;
+  }
+`
+
+const DescriptionRow = styled(DataRow)`
+  flex-direction: column;
+  
+  & > div > p {
+    margin: 0;
+  }
+`
+
+const TagsContainer = styled.div`
+  display: flex;
+  align-items: baseline;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  flex-wrap: wrap;
 `
 
 const Header = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.sm}px;
   align-items: baseline;
+
   & > div {
     display: flex;
     gap: ${({theme}: any) => theme.spacing.xs}px;
@@ -77,6 +101,7 @@ interface Props {
 export const ExerciseDetailsPage = ({}: Props) => {
     const {id} = useParams<{ id: string }>();
     const [exercise, isLoading] = useExercise(id);
+    const history = useHistory();
 
     return (<StyledContainer>
         {
@@ -84,8 +109,9 @@ export const ExerciseDetailsPage = ({}: Props) => {
                 <Header>
                     <Text size={'lg'} weight={'semiBold'}>{exercise.name}</Text>
                     <div>
-                        <TrashButton circle onClick={() => {}} variant={'secondary'}></TrashButton>
-                        <EditButton circle onClick={() => {}} variant={'secondary'}></EditButton>
+                        <TrashButton circle onClick={() => {
+                        }} variant={'secondary'}/>
+                        <EditButton circle onClick={() => history.push(`/ejercicios/${id}/editar`)} variant={'secondary'}/>
                     </div>
                 </Header>
                 <Content>
@@ -95,33 +121,73 @@ export const ExerciseDetailsPage = ({}: Props) => {
                     </div>
                     <Information>
                         <DescriptionRow>
+                            <Text size={'sm'} weight={'bold'}>Descripción </Text>
+                            <Description content={exercise.description} />
+                        </DescriptionRow>
+                        <Divider/>
+                        <DataRow>
+                            <Text size={'sm'}>Pertenece al grupo de  </Text>
+                            <MainMuscleTag render={'name'}>{toName(exercise.group)}</MainMuscleTag>
+                        </DataRow>
+                        <Divider/>
+                        <DataRow>
                             <Text size={'sm'}>Trabaja principalmente </Text>
                             <MainMuscleTag render={'name'}>{toName(exercise.mainMuscle)}</MainMuscleTag>
-                        </DescriptionRow>
+                        </DataRow>
                         <Divider/>
-                        <DescriptionRow>
+                        <DataRow>
                             <Text size={'sm'}>Trabaja secundariamente </Text>
-                            {
-                                exercise.secondaryMuscles.map((muscle) => <ExerciseSecondaryTag
-                                    key={muscle._id}>{toName(muscle)}</ExerciseSecondaryTag>)
-                            }
-                        </DescriptionRow>
+                            <TagsContainer>
+                                {
+                                    exercise.secondaryMuscles.map((muscle) => <ExerciseSecondaryTag
+                                        key={muscle._id}>{toName(muscle)}</ExerciseSecondaryTag>)
+                                }
+                            </TagsContainer>
+                        </DataRow>
                         <Divider/>
-                        <DescriptionRow>
+                        <DataRow>
                             <Text size={'sm'}>¿Donde puedo hacer este ejercicio?</Text>
-                            {
-                                exercise.modalities.map((modality) => <ExerciseSecondaryTag
-                                    key={modality._id}>{toName(modality)}</ExerciseSecondaryTag>)
-                            }
-                        </DescriptionRow>
+                            <TagsContainer>
+                                {
+                                    exercise.modalities.map((modality) => <ExerciseSecondaryTag
+                                        key={modality._id}>{toName(modality)}</ExerciseSecondaryTag>)
+                                }
+                            </TagsContainer>
+                        </DataRow>
                         <Divider/>
-                        <DescriptionRow>
+                        <DataRow>
                             <Text size={'sm'}>¿Que necesito?</Text>
+                            <TagsContainer>
+                                {
+                                    exercise.requiredEquipments.map((requiredEquipment) => <ExerciseSecondaryTag
+                                        key={requiredEquipment._id}>{toName(requiredEquipment)}</ExerciseSecondaryTag>)
+                                }
+                            </TagsContainer>
+                        </DataRow>
+                        <div>
+                            <div>Observaciones</div>
                             {
-                                exercise.requiredEquipments.map((requiredEquipment) => <ExerciseSecondaryTag
-                                    key={requiredEquipment._id}>{toName(requiredEquipment)}</ExerciseSecondaryTag>)
+                                exercise.observations.join(',')
                             }
-                        </DescriptionRow>
+                        </div>
+                        <div>
+                            <div>Que hacer</div>
+                            {
+                                exercise.howTo.shouldDo.join(',')
+                            }
+                        </div>
+                        <div>
+                            <div>Errores comunes</div>
+                            {
+                                exercise.howTo.shouldNotDo.join(',')
+                            }
+                        </div>
+                        <div>
+                            <div>Pasos</div>
+                            {
+                                exercise.steps?.join(',')
+                            }
+                        </div>
                     </Information>
                 </Content>
             </>

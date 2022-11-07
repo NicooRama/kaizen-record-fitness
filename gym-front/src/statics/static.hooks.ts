@@ -21,6 +21,7 @@ export const useStatics = () => {
         actions: data.filter(byAccessor(StaticTypeAccessors.action)),
         equipments: data.filter(byAccessor(StaticTypeAccessors.equipment)),
         muscles: data.filter(byAccessor(StaticTypeAccessors.muscle)),
+        plans: data.filter(byAccessor(StaticTypeAccessors.plan)),
         secondaryMuscles: data.filter(byAccessor(StaticTypeAccessors.secondaryMuscle)),
         loadingStatics: isLoading
     }

@@ -1,4 +1,4 @@
-import {useInfiniteQuery, useQuery} from "react-query";
+import {useInfiniteQuery, useMutation, useQuery, useQueryClient} from "react-query";
 import {useSelectedStatics} from "../core/customStatic.hooks";
 import {useQueryParams, useQueryParamValue} from "../core/router.hooks";
 import {Static} from "../statics/static.interfaces";
@@ -6,6 +6,12 @@ import {ExerciseService} from "./exercise.service";
 import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js-utils/ObjectUtils";
 import {ObjectUtils} from "@consus/js-utils";
 import {Exercise} from "./exercise.interface";
+import {AxiosResponse} from "axios";
+import { useHistory } from "react-router-dom";
+import {toast} from "react-toastify";
+import {StaticTypeMessages} from "../statics/staticType.messages";
+import {NotifierService} from "../shared/notifier/notifier.service";
+import {ExerciseMessages} from "./exercise.messages";
 
 const key = 'exercises';
 
@@ -15,6 +21,45 @@ export const useExercise = (id: string): [Exercise, boolean] => {
         return ExerciseService.find(id)
     });
     return [data, isLoading]
+}
+
+export const useSaveExercise = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
+    const queryClient = useQueryClient();
+    const history = useHistory();
+    const mutation = useMutation(ExerciseService.create, {
+        onSuccess: async (res) => {
+            const exercise = res.data.data;
+            queryClient.invalidateQueries(key);
+            history.push(`/ejercicios/${exercise._id}`);
+        },
+        onError: async(error: any) => {
+            const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
+            if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
+                NotifierService.showError(invalidBodyAttributes[0].name === 'name' && ExerciseMessages.nameAlreadyInUse);
+            }
+        }
+    })
+    return [mutation.mutateAsync, mutation.isLoading];
+}
+
+export const useUpdateExercise = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
+    const queryClient = useQueryClient();
+    const history = useHistory();
+    const mutation = useMutation(ExerciseService.update, {
+        onSuccess: async (res) => {
+            const exercise = res.data.data;
+            queryClient.invalidateQueries(key);
+            queryClient.invalidateQueries([key, exercise._id]);
+            history.push(`/ejercicios/${exercise._id}`);
+        },
+        onError: async(error: any) => {
+            const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
+            if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
+                NotifierService.showError(invalidBodyAttributes[0].name === 'name' && ExerciseMessages.nameAlreadyInUse);
+            }
+        }
+    })
+    return [mutation.mutateAsync, mutation.isLoading];
 }
 
 export const useExercises = (): [Exercise[], boolean, () => void] => {

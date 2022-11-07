@@ -27,5 +27,6 @@ export interface Exercise {
         shouldDo: string[];
         shouldNotDo: string[];
     };
+    steps: string[];
     //favorite: string[]; //en el user
 }

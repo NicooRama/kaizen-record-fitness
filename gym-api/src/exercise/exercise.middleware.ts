@@ -37,7 +37,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
                 file: images[lastIndex]?.file,
             }
         });
-        next(error);
+        // next(error);
     }
 
     next();

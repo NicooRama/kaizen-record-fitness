@@ -4,5 +4,6 @@ export enum StaticTypeAccessors {
     equipment = 'equipment',
     action = 'action',
     muscle = 'muscle',
-    secondaryMuscle = 'secondaryMuscle'
+    secondaryMuscle = 'secondaryMuscle',
+    plan = 'plan'
 }

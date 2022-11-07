@@ -1,3 +1,3 @@
 export interface Notifier {
-    showError: (message?: string) => void;
+    showError: (message?: string | boolean) => void;
 }

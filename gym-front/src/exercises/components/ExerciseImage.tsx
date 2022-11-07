@@ -9,6 +9,7 @@ import {faImage} from '@fortawesome/free-regular-svg-icons';
 interface Props {
     image: Image;
     name: string;
+    className?: string;
 }
 
 const Container = styled.div<{ imageLoaded: boolean }>`
@@ -41,16 +42,16 @@ const Container = styled.div<{ imageLoaded: boolean }>`
 
 const StyledImage = styled.img`
   width: 100%;
-  height: 100%;
+  height: auto;
 `
 
 
-export const ExerciseImage = ({image, name}: Props) => {
+export const ExerciseImage = ({image, name, className}: Props) => {
     const [imageLoaded, setImageLoaded] = useState(false);
 
-    return (<Container imageLoaded={imageLoaded}>
+    return (<Container imageLoaded={imageLoaded} className={className}>
         <FontAwesomeIcon icon={faImage} size={'4x'}/>
-        <StyledImage src={image?.storedUrl || image?.url}
+        <StyledImage src={image?.storedUrl || image?.url || image?.file}
                      alt={name}
                      onLoad={() => setImageLoaded(true)}
                      onError={() => setImageLoaded(false)}

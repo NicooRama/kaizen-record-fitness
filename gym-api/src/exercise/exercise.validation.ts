@@ -11,7 +11,7 @@ const imageValidation = Joi.object({
     _id: Joi.string(),
     url: Joi.string().max(5000),
     storedUrl: Joi.string().max(5000),
-    file: Joi.string(),
+    file: Joi.string().allow(''),
 });
 
 const staticValidation = Joi.object({
@@ -38,8 +38,10 @@ const schemaToUpdate = Joi.object({
     images: Joi.array().items(imageValidation),
     description: Joi.string().allow('').max(5000),
     observations: Joi.array().items(Joi.string().max(1000)),
+    steps: Joi.array().items(Joi.string().max(1000)),
     videos: Joi.array().items(Joi.string().max(5000)),
     howTo: Joi.object({
+        _id: Joi.string(),
        shouldDo: Joi.array().items(Joi.string().max(1000)),
        shouldNotDo: Joi.array().items(Joi.string().max(1000)),
     }),

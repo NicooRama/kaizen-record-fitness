@@ -7,8 +7,9 @@ const Container = styled.div`
 `
 
 interface Props {
-    steps: string[];
+    steps: { title: string, status: 'completed' | 'actual' | 'uncompleted' }[];
     activeStep: number;
+    onClick: (step: number) => void;
 }
 
 const calculateAlignment = (index: number, totalSteps: number) => {
@@ -17,16 +18,33 @@ const calculateAlignment = (index: number, totalSteps: number) => {
     return 'center';
 }
 
+const calculateStatus = (index: number, activeStep: number) => {
+    if(index < activeStep - 1) {
+        return 'completed';
+    }
+    if(index === activeStep - 1) {
+        return 'actual';
+    }
+    return 'uncompleted';
+}
+
 export const Stepper = ({
     steps,
-    activeStep
+    activeStep,
+    onClick
                         }: Props) => {
     return (<Container>
         {
-            steps.map((step, index) => <Step title={step}
-                                             alignment={calculateAlignment(index, steps.length)}
-                                             key={step}
-                                             number={index + 1} />)
+            steps.map((step, index) => {
+                const status = calculateStatus(index, activeStep);
+                return <Step title={step.title}
+                             alignment={calculateAlignment(index, steps.length)}
+                             key={step.title}
+                             status={calculateStatus(index, activeStep)}
+                             number={index + 1}
+                             onClick={status === 'completed' ? (() => onClick(index + 1)) : undefined}
+                />
+            })
         }
     </Container>)
 };

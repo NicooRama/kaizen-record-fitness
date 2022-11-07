@@ -32,8 +32,8 @@ export const ExerciseSchema: Schema = new Schema(
         action: StaticSchema,
         requiredEquipments: [StaticSchema],
         modalities: [StaticSchema],
-        howTo: HowToSchema
-
+        howTo: HowToSchema,
+        steps: [String],
     }
 );
 
