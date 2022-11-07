@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {Text} from '@consus/react-ui-v2';
+import {mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import {css} from "@emotion/react";
 
 const Container = styled.div<{ alignment: string }>`
@@ -117,6 +117,10 @@ const Title = styled(Text)`
   padding-left: ${({theme}: any) => theme.spacing.xs}px;
   padding-right: ${({theme}: any) => theme.spacing.xs}px;
   text-align: center;
+  
+  ${mobileMediaQuery} {
+      display: none;
+  }
 `
 
 interface Props {

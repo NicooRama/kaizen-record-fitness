@@ -18,6 +18,7 @@ import {Exercise} from '../../exercise.interface';
 import {Static} from "../../../statics/static.interfaces";
 import { byId } from '@consus/js-utils';
 import { bySomeId } from '../../../shared/lib/@consus/js-utils/FuncUtils';
+import { useSteps } from '../../../shared/lib/@consus/react-forms-v2/useSteps';
 
 const Container = styled.div`
   display: grid;
@@ -79,8 +80,6 @@ export const ExerciseForm = ({
                                  exercise,
                                  editMode,
                              }: Props) => {
-    const [activeStep, setActiveStep] = useState(1);
-
     const {
         modalities,
         plans,
@@ -95,8 +94,16 @@ export const ExerciseForm = ({
     const [saveExercise, saving] = useSaveExercise();
     const [updateExercise, updating] = useUpdateExercise();
 
-    //TODO: mejorar
-    const steps: {title: string, status: 'completed' | 'uncompleted' | 'actual'}[] = [
+    const {
+        steps,
+        activeStep,
+        goNext,
+        goBack,
+        isFirstStep,
+        isLastStep,
+        stepsCount,
+        setActiveStep
+    } = useSteps([
         {
             title: 'Datos básicos',
             status: editMode ? 'completed' : 'uncompleted',
@@ -113,18 +120,8 @@ export const ExerciseForm = ({
             title: 'Instrucciones',
             status: editMode ? 'completed' : 'uncompleted',
         },
-    ];
+    ])
 
-    const goNext = () => {
-        setActiveStep(activeStep + 1);
-    }
-
-    const goBack = () => {
-        setActiveStep(activeStep - 1);
-    }
-
-    const isFirstStep = activeStep > 1;
-    const isLastStep = activeStep === steps.length;
 
     const getStepInfo = (activeStep: number) => {
         switch (activeStep) {
@@ -198,7 +195,7 @@ export const ExerciseForm = ({
                             {step}
                             <NavigationPanel showPrev={isFirstStep}
                                              actualStep={activeStep}
-                                             totalSteps={steps.length}
+                                             totalSteps={stepsCount}
                                              isSubmitting={isSubmitting}
                                              onBack={goBack}
                                              nextText={isLastStep ? 'Guardar' : 'Siguiente'}

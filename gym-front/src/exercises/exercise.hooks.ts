@@ -12,6 +12,8 @@ import {toast} from "react-toastify";
 import {StaticTypeMessages} from "../statics/staticType.messages";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {ExerciseMessages} from "./exercise.messages";
+import {StaticTypeService} from "../statics/staticType.service";
+import {StaticType} from "../statics/staticType.interface";
 
 const key = 'exercises';
 
@@ -40,6 +42,19 @@ export const useSaveExercise = (): [(values: any) => Promise<AxiosResponse>, boo
         }
     })
     return [mutation.mutateAsync, mutation.isLoading];
+}
+
+export const useRemoveExercise = (): [(id: string) => Promise<AxiosResponse>, boolean] => {
+    const queryClient = useQueryClient()
+    const mutation = useMutation(ExerciseService.delete, {
+        onSuccess: async (res, id) => {
+            await queryClient.cancelQueries(key)
+            //para que se limpie si esta seleccionado
+            queryClient.invalidateQueries([key, id]);
+            queryClient.setQueryData(key, (response: Exercise[] = []) => response.filter(ex => ex._id !== id))
+        },
+    });
+    return [mutation.mutateAsync, mutation.isLoading]
 }
 
 export const useUpdateExercise = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
