@@ -16,6 +16,7 @@ import {ExerciseImage} from "../ExerciseImage";
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
 import { FormInput } from '@consus/react-forms-v2';
 import {ExerciseVideo} from "./ExerciseVideo";
+import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
 
 const MediaContainer = styled.div`
   display: grid;
@@ -29,28 +30,6 @@ const MediaContainer = styled.div`
 
 interface Props {
 }
-
-const NewMediaButton = styled(Card)`
-  display: grid;
-  grid-template-rows: 1fr;
-  height: fill-available;
-  min-height: 320px;
-  
-  place-items: center;
-  place-content: center;
-  cursor: pointer;
-  
-  & > div {
-    display: flex;
-    flex-direction: column;
-    gap: ${({theme}: any) => theme.spacing.xs}px;
-    align-items: center;
-  }
-  
-  &:hover {
-    background-color: ${({theme}: any) => theme.colors.gray.normal};
-  }
-`
 
 const StyledExerciseImage = styled(ExerciseImage)`
   border: ${({theme}: any) => theme.border};
@@ -80,6 +59,10 @@ const MediaControl = styled(Card)`
   }
 `
 
+const NewMediaButton = styled(NewItemButtonCard)`
+  min-height: 320px;
+`
+
 export const mediaValidationSchema = Yup.object().shape({
     images: Yup.array().max(10),
     videos: Yup.array().max(10),
@@ -101,12 +84,7 @@ export const ExerciseMediasForm = ({}: Props) => {
                                     </MediaControl>
                                 ))
                             }
-                            <NewMediaButton role={'button'} onClick={() => push({url: '', file: ''})}>
-                                <div>
-                                    <Text size={'md'} color={'fade'}>Nueva imagen</Text>
-                                    <Icon icon={fontAwesomeToIcon(faPlus)} />
-                                </div>
-                            </NewMediaButton>
+                            <NewMediaButton onClick={() => push({url: '', file: ''})} title={'Nueva imagen'} />
                         </>
                     )
                 }
@@ -126,12 +104,7 @@ export const ExerciseMediasForm = ({}: Props) => {
                                     </MediaControl>
                                 ))
                             }
-                            <NewMediaButton role={'button'} onClick={() => push('')}>
-                                <div>
-                                    <Text size={'md'} color={'fade'}>Nuevo video</Text>
-                                    <Icon icon={fontAwesomeToIcon(faPlus)} />
-                                </div>
-                            </NewMediaButton>
+                            <NewMediaButton onClick={() => push('')} title={'Nuevo video'} />
                         </>
                     )
                 }

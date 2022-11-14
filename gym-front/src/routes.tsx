@@ -5,6 +5,7 @@ import { staticRoutes } from './statics/static.routes';
 import {authenticationRoutes} from "./authentication/authentication.routes";
 import { exerciseRoutes } from './exercises/exercise.routes';
 import {useLoggedIn} from "./authentication/authentication.hooks";
+import { routineRoutes } from './routines/routine.routes';
 
 export const Routes = () => {
     const isLoggedIn = useLoggedIn();
@@ -16,6 +17,7 @@ export const Routes = () => {
                 {staticRoutes()}
                 {authenticationRoutes()}
                 {exerciseRoutes(isLoggedIn)}
+                {routineRoutes(isLoggedIn)}
             </Switch>
         </main>
     )

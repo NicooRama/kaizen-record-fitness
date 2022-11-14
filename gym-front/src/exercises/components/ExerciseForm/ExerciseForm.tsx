@@ -1,10 +1,8 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
 import {Stepper} from '../../../shared/lib/@consus/react-ui-v2/Stepper/Stepper';
-import {useState} from "react";
 import {Form, Formik} from 'formik';
 import {basicDataValidationSchema, ExerciseBasicDataForm} from "./ExerciseBasicDataForm";
-import {Button} from '@consus/react-ui-v2';
 import {useStatics} from "../../../statics/static.hooks";
 import {NavigationPanel} from "../../../shared/lib/@consus/react-ui-v2/NavigationPanel";
 import {ExerciseMediasForm, mediaValidationSchema} from "./ExerciseMediasForm";
@@ -15,10 +13,9 @@ import {
 import {ExerciseInstructionsForm, instructionsValidationSchema} from "./ExerciseInstructionsForm";
 import {useSaveExercise, useUpdateExercise} from "../../exercise.hooks";
 import {Exercise} from '../../exercise.interface';
-import {Static} from "../../../statics/static.interfaces";
-import { byId } from '@consus/js-utils';
-import { bySomeId } from '../../../shared/lib/@consus/js-utils/FuncUtils';
-import { useSteps } from '../../../shared/lib/@consus/react-forms-v2/useSteps';
+import {byId} from '@consus/js-utils';
+import {bySomeId} from '../../../shared/lib/@consus/js-utils/FuncUtils';
+import {useSteps} from '../../../shared/lib/@consus/react-forms-v2/useSteps';
 
 const Container = styled.div`
   display: grid;
@@ -67,7 +64,7 @@ const initialValues = ({
         mainMuscle: muscles.find(byId(exercise.mainMuscle)),
         group: groups.find(byId(exercise.group)),
         secondaryMuscles: secondaryMuscles.filter(bySomeId(exercise.secondaryMuscles)),
-        action: actions.find(byId(exercise.action)),
+        action: exercise.action ? actions.find(byId(exercise.action)) : '',
         plans: plans.filter(bySomeId(exercise.plans)),
         requiredEquipments: equipments.filter(bySomeId(exercise.requiredEquipments)),
         modalities: modalities.filter(bySomeId(exercise.modalities)),
@@ -94,6 +91,8 @@ export const ExerciseForm = ({
     const [saveExercise, saving] = useSaveExercise();
     const [updateExercise, updating] = useUpdateExercise();
 
+    const stepInitialStatus = editMode ? 'completed' : 'uncompleted';
+
     const {
         steps,
         activeStep,
@@ -106,19 +105,19 @@ export const ExerciseForm = ({
     } = useSteps([
         {
             title: 'Datos básicos',
-            status: editMode ? 'completed' : 'uncompleted',
+            status: stepInitialStatus,
         },
         {
             title: 'Imágenes y videos',
-            status: editMode ? 'completed' : 'uncompleted',
+            status: stepInitialStatus,
         },
         {
             title: 'Información adicional',
-            status: editMode ? 'completed' : 'uncompleted',
+            status: stepInitialStatus,
         },
         {
             title: 'Instrucciones',
-            status: editMode ? 'completed' : 'uncompleted',
+            status: stepInitialStatus,
         },
     ])
 

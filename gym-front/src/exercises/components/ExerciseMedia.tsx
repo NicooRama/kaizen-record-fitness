@@ -16,11 +16,10 @@ export const ExerciseMedia = ({exercise, className = ''}: Props) => {
     const medias = [...imagesMedia, ...videosMedia];
 
     return (<>
-        <Carousel showIndicators={medias.length > 1} className={className}>
-            {medias}
-        </Carousel>
         {
-            medias.length === 0 && <ExerciseImage image={{url: ''}} name={exercise.name}/>
+            medias.length !== 0 ? <Carousel showIndicators={medias.length > 1} className={`exercise-media ${className}`}>
+                {medias}
+            </Carousel> : <ExerciseImage image={{url: ''}} name={exercise.name}/>
         }
     </>)
 };

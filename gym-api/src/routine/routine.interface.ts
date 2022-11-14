@@ -1,26 +1,28 @@
 import {Exercise} from "../exercise/exercise.interface";
-import {Equipment} from "../equipment/equipment.interface";
+import {Static} from "../static/static.interface";
 
 export interface ExerciseSet {
-    quantity: string; //array para que sea min,max quantity or time
+    quantity: string;
     type: 'time' | 'quantity' | 'min-max' | 'failure'; //si el ejercicio es por cantidad de repeticiones o por tiempo en repeticiones
 }
 
-export interface RoutineExercise extends Exercise {
-    exerciseId?: string;
-    sets: ExerciseSet[]
+export interface RoutineExercise{
+    base: Exercise;
+    sets: ExerciseSet[];
+    description?: string;
 }
 
 export interface ExerciseGroup {
     type: 'normal' | 'superset'
     exercises: RoutineExercise[];
     rest?: number //seconds
+    // description?: string; tambien?
 }
 
 export interface RoutineDay {
     description: string;
     exerciseGroups: ExerciseGroup[];
-    equipment: Equipment[];
+    requiredEquipments: Static[];
     rest: {
         time: number;
         description: string;
@@ -29,8 +31,11 @@ export interface RoutineDay {
 }
 
 export interface Routine {
+    _id?: string;
+    userId?: string;
+    baseId?: string;
     name: string;
     goal: string;
     type: 'daily' | 'cyclical'
-    days: RoutineDay
+    days: RoutineDay[]
 }

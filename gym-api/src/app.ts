@@ -11,6 +11,7 @@ import {createGymErrorHandler} from "./core/error.middleware";
 import {staticRouter} from "./static/static.router";
 import {staticTypeRouter} from "./static/staticType.router";
 import {exerciseRouter} from "./exercise/exercise.router";
+import {routineRouter} from "./routine/routine.router";
 
 export const app = express();
 connectToMongo();
@@ -22,6 +23,7 @@ app.use(bodyParser.urlencoded({extended: false}));
 app.use(bodyParser.json({limit: '50mb'}));
 
 app.use('/api/exercises', exerciseRouter);
+app.use('/api/routines', routineRouter);
 app.use('/api/statics', staticRouter);
 app.use('/api/static-types', staticTypeRouter);
 

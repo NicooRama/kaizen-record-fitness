@@ -20,8 +20,16 @@ const exerciseController = ApiController(ExerciseModel, {
 
 exerciseRouter.use(validateToken);
 
-exerciseRouter.get('/:id', [parseQueryParams, validateOwnershipOrSystem(ExerciseModel)], exerciseController.find);
-exerciseRouter.get('', [parseQueryParams, addUserIdToQuery], exerciseController.all);
+exerciseRouter.get('/:id', [
+    parseQueryParams,
+    validateOwnershipOrSystem(ExerciseModel)
+], exerciseController.find);
+
+//corregir para q muestro los del usuario o los del sistema
+exerciseRouter.get('', [
+    parseQueryParams,
+    // addUserIdToQuery
+], exerciseController.all);
 
 exerciseRouter.post('', [
     validateBody(exerciseValidationSchema(true)),

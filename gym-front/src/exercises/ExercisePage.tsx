@@ -4,7 +4,7 @@ import {Container, mobileMediaQuery, SkeletonLoader, Text, Button} from "@consus
 import styled from "@emotion/styled";
 import {Grid} from "../shared/lib/layout";
 import {ExerciseCards} from "./components/ExerciseCards";
-import {useExercises} from "./exercise.hooks";
+import {useInfiniteExercises} from "./exercise.hooks";
 import {ExerciseFilters} from "./components/ExerciseFilters";
 import {Static} from "../statics/static.interfaces";
 import {useStatics} from "../statics/static.hooks";
@@ -48,7 +48,7 @@ export const ExercisePage = ({}: Props) => {
     const [exercises,
         fetching,
         fetchNextPage,
-    ] = useExercises();
+    ] = useInfiniteExercises();
     const {ref: loadMoreRef, inView} = useInView();
 
     const loading = fetching;

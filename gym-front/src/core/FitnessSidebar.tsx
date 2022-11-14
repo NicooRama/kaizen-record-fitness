@@ -1,21 +1,32 @@
 import React from 'react';
-import {Sidebar, useActiveSidebarButton} from '@consus/react-ui-v2';
+import {fontAwesomeToIcon, icons, Sidebar, useActiveSidebarButton} from '@consus/react-ui-v2';
 import {useLocation} from 'react-router-dom';
 import {useIsAdmin, useLoggedIn} from '../authentication/authentication.hooks';
+import {faPlus} from "@fortawesome/free-solid-svg-icons";
 
 export const FitnessSidebar = () => {
     const {pathname} = useLocation();
     const isLoggedIn = useLoggedIn();
     const isAdmin = useIsAdmin();
 
+    const exercisesId = 'exercises';
+    const routinesId = 'routines';
+
     const sections = [
         {
             title: 'Información',
             buttons: [
                 {
-                    id: 'exercises',
+                    id: exercisesId,
                     to: '/ejercicios',
                     label: 'Ejercicios',
+                    icon: {viewBox: '', path: ''},
+                    mustLogged: true,
+                },
+                {
+                    id: routinesId,
+                    to: '/rutinas',
+                    label: 'Rutinas',
                     icon: {viewBox: '', path: ''},
                     mustLogged: true,
                 },
@@ -42,15 +53,56 @@ export const FitnessSidebar = () => {
 
     const homeButton = buttons.find(button => button.id === 'home');
 
-    const active = useActiveSidebarButton(buttons);
+    const activeId = useActiveSidebarButton(buttons);
 
-    const getActive = () => pathname === "/" ? homeButton?.id : active;
+    const getActive = () => pathname === "/" ? homeButton?.id : activeId;
+
+    const loggedOutButtons = [
+        {
+            id: 'signIn',
+            label: 'Acceder',
+            to: "/ingresar",
+            icon: icons.user,
+        },
+        {
+            id: 'signUp',
+            label: 'Registrarse',
+            to: "/registrarse",
+            icon: icons.signUp,
+        },
+    ]
+
+    const logoutButton = {
+        id: 'logout',
+        label: 'Salir',
+        to: "/salir",
+        icon: icons.logout,
+    };
+
+    const loggedInButtons = [logoutButton];
+
+    if (activeId === exercisesId) {
+        loggedInButtons.unshift({
+            id: 'newExercise',
+            label: 'Nuevo ejercicio',
+            to: "/ejercicios/nuevo",
+            icon: fontAwesomeToIcon(faPlus),
+        })
+    } else if (activeId === routinesId) {
+        loggedInButtons.unshift({
+            id: 'newRoutine',
+            label: 'Nueva rutina',
+            to: "/rutinas/nuevo",
+            icon: fontAwesomeToIcon(faPlus),
+        })
+    }
+
+    const topButtons = (!isLoggedIn ? loggedOutButtons : loggedInButtons);
+
 
     return (
         <Sidebar sections={sections}
-                 signInLink={"/ingresar"}
-                 signUpLink={"/registrarse"}
-                 logoutLink={"/salir"}
+                 topButtons={topButtons}
                  active={getActive()}
                  isLoggedIn={isLoggedIn}/>
     )

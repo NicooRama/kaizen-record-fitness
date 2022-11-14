@@ -14,8 +14,8 @@ import {useHistory} from "react-router-dom";
 import {useQueryParams} from "../../core/router.hooks";
 import {queryParamsObjectToString} from "../../core/router.utils";
 import {useEffect, useState} from "react";
-import { useDebounce } from '../../shared/lib/@consus/react-ui-v2';
-import { scrollToTop } from '../../shared/lib/@consus/react-ui-v2';
+import {useDebounce} from '../../shared/lib/@consus/react-ui-v2';
+import {scrollToTop} from '../../shared/lib/@consus/react-ui-v2';
 
 const Container = styled.div`
   display: grid;
@@ -24,8 +24,8 @@ const Container = styled.div`
   height: fit-content;
 `
 
-const ClearButton  = styled(Button)`
-    width: fit-content;
+const ClearButton = styled(Button)`
+  width: fit-content;
 `
 ClearButton.defaultProps = {
     variant: 'secondary',
@@ -51,6 +51,7 @@ interface Props {
     secondaryMuscles: Static[];
     actions: Static[];
     equipments: Static[];
+    initialOpenGroups?: boolean;
 }
 
 export const ExerciseFilters = ({
@@ -60,6 +61,7 @@ export const ExerciseFilters = ({
                                     equipments,
                                     muscles,
                                     secondaryMuscles,
+                                    initialOpenGroups = false,
                                 }: Props) => {
     const selectedModality = useSelectedModality() as string;
     const selectedAction = useSelectedAction() as string;
@@ -74,7 +76,7 @@ export const ExerciseFilters = ({
     const [debounceName, setDebounceName] = useDebounce<string>(name, 300)
 
     useEffect(() => {
-        if(!initialName) {
+        if (!initialName) {
             setName(initialName);
         }
     }, [initialName])
@@ -82,8 +84,8 @@ export const ExerciseFilters = ({
     useEffect(() => {
         const key = 'name'
         const updatedQueryParams = {...queryParams};
-        if(updatedQueryParams[key] !== debounceName &&
-            debounceName === name && debounceName){
+        if (updatedQueryParams[key] !== debounceName &&
+            debounceName === name && debounceName) {
             updatedQueryParams[key] = `contains:${debounceName}`;
         } else {
             delete updatedQueryParams[key];
@@ -97,7 +99,7 @@ export const ExerciseFilters = ({
     const onRadioChange = (key: string) => {
         return (staticc: Static) => {
             const updatedQueryParams = {...queryParams};
-            if(updatedQueryParams[key] !== staticc.name){
+            if (updatedQueryParams[key] !== staticc.name) {
                 updatedQueryParams[key] = staticc.name;
             } else {
                 delete updatedQueryParams[key];
@@ -137,7 +139,7 @@ export const ExerciseFilters = ({
 
     return (<Container>
         <Input value={name} onTextChange={setName} placeholder={'Nombre...'}/>
-        <FiltersCollapse title={'Modalidad'}>
+        <FiltersCollapse title={'Modalidad'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <RadioButtonGroup options={modalities}
                                   render={"name"}
@@ -146,7 +148,7 @@ export const ExerciseFilters = ({
                 />
             </FiltersContainer>
         </FiltersCollapse>
-        <FiltersCollapse title={'Grupo'}>
+        <FiltersCollapse title={'Grupo'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <RadioButtonGroup options={groups}
                                   render={"name"}
@@ -164,7 +166,7 @@ export const ExerciseFilters = ({
                 <ClearButton onClick={() => clearFilterGroup('muscles')}>Limpiar</ClearButton>
             </FiltersContainer>
         </FiltersCollapse>
-        <FiltersCollapse title={'Músculos secundarios'}>
+        <FiltersCollapse title={'Músculos secundarios'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <CheckOptionsSelector options={secondaryMuscles}
                                       selecteds={selectedSecondaryMuscles}
@@ -174,7 +176,7 @@ export const ExerciseFilters = ({
                 <ClearButton onClick={() => clearFilterGroup('secondaryMuscles')}>Limpiar</ClearButton>
             </FiltersContainer>
         </FiltersCollapse>
-        <FiltersCollapse title={'Acción'}>
+        <FiltersCollapse title={'Acción'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <RadioButtonGroup options={actions}
                                   render={"name"}
@@ -182,7 +184,7 @@ export const ExerciseFilters = ({
                                   onCheck={onRadioChange('action')}/>
             </FiltersContainer>
         </FiltersCollapse>
-        <FiltersCollapse title={'Equipamiento'}>
+        <FiltersCollapse title={'Equipamiento'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <CheckOptionsSelector options={equipments}
                                       selecteds={selectedRequiredEquipments}

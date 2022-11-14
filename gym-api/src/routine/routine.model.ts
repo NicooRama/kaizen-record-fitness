@@ -1,9 +1,57 @@
 import {Document, model, Schema} from 'mongoose';
 import {Routine} from "./routine.interface";
+import {StaticSchema} from "../static/static.model";
+import {ExerciseSchema} from "../exercise/exercise.model";
+
+const ExerciseSetSchema: Schema = new Schema(
+    {
+        quantity: String,
+        type: String,
+    }
+)
+
+const RoutineExerciseSchema: Schema = new Schema(
+    {
+        base: ExerciseSchema,
+        sets: [ExerciseSetSchema],
+        description: String
+    }
+)
+
+const ExerciseGroupSchema: Schema = new Schema(
+    {
+        type: String,
+        exercises: [RoutineExerciseSchema],
+        rest: Number,
+    }
+)
+
+const RestSchema: Schema = new Schema(
+    {
+        time: Number,
+        description: String,
+    }
+)
+
+const RoutineDaySchema: Schema = new Schema(
+    {
+        description: String,
+        exerciseGroups: [ExerciseGroupSchema],
+        requiredEquipments: [StaticSchema],
+        rest: RestSchema,
+        serieType: String,
+    }
+)
 
 export const RoutineSchema: Schema = new Schema(
     {
-
+        baseId: String,
+        userId: String,
+        name: String,
+        goal: String,
+        type: String,
+        description: String,
+        days: [RoutineDaySchema]
     }
 );
 

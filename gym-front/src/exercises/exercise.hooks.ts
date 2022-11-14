@@ -7,13 +7,9 @@ import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js
 import {ObjectUtils} from "@consus/js-utils";
 import {Exercise} from "./exercise.interface";
 import {AxiosResponse} from "axios";
-import { useHistory } from "react-router-dom";
-import {toast} from "react-toastify";
-import {StaticTypeMessages} from "../statics/staticType.messages";
+import {useHistory} from "react-router-dom";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {ExerciseMessages} from "./exercise.messages";
-import {StaticTypeService} from "../statics/staticType.service";
-import {StaticType} from "../statics/staticType.interface";
 
 const key = 'exercises';
 
@@ -77,7 +73,7 @@ export const useUpdateExercise = (): [(values: any) => Promise<AxiosResponse>, b
     return [mutation.mutateAsync, mutation.isLoading];
 }
 
-export const useExercises = (): [Exercise[], boolean, () => void] => {
+export const useExercises = () => {
     const {modality, action, requiredEquipments, muscles, secondaryMuscles, group, name} = useQueryParams();
     const filters: any = deleteUndefinedProps({
         group: group ? {name: group} : undefined,
@@ -91,6 +87,28 @@ export const useExercises = (): [Exercise[], boolean, () => void] => {
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
+        sort: 'name',
+    })
+
+    const {data, isLoading} = useQuery([key, {filters}], () => ExerciseService.all(params));
+    return [data || [], isLoading]
+}
+
+export const useInfiniteExercises = (): [Exercise[], boolean, () => void] => {
+    const {modality, action, requiredEquipments, muscles, secondaryMuscles, group, name} = useQueryParams();
+    const filters: any = deleteUndefinedProps({
+        group: group ? {name: group} : undefined,
+        name: name || undefined,
+        action: action ? {name: action} : undefined,
+        modalities: modality ? {name: modality} : undefined,
+        requiredEquipments: requiredEquipments ? {name: requiredEquipments} : undefined,
+        mainMuscle: muscles ? {name: muscles} : undefined,
+        secondaryMuscles: secondaryMuscles ? {name: secondaryMuscles} : undefined,
+    });
+
+    const params: any = deleteUndefinedProps({
+        filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
+        sort: 'name',
         limit: 10,
     })
 

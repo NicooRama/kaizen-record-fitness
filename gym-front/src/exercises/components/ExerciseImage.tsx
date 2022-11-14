@@ -41,15 +41,17 @@ const Container = styled.div<{ imageLoaded: boolean }>`
 `
 
 const StyledImage = styled.img`
-  width: 100%;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
 `
 
 
 export const ExerciseImage = ({image, name, className}: Props) => {
     const [imageLoaded, setImageLoaded] = useState(false);
 
-    return (<Container imageLoaded={imageLoaded} className={className}>
+    return (<Container imageLoaded={imageLoaded} className={`exercise-image ${className}`}>
         <FontAwesomeIcon icon={faImage} size={'4x'}/>
         <StyledImage src={image?.storedUrl || image?.url || image?.file}
                      alt={name}
