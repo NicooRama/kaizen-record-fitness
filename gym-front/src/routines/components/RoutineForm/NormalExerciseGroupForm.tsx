@@ -7,6 +7,10 @@ import {FormInput, FormRadioGroup, FormSelect} from "@consus/react-forms-v2";
 import {ExerciseGroup} from "../../routine.interface";
 import {createSet} from "../routine.utils";
 import {ExerciseSetsForm} from "./ExerciseSetsForm";
+import {ExerciseFormInputsContainer} from "./containers/ExerciseFormInputsContainer";
+import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
+import { ExerciseContent } from './containers/ExerciseContent';
+import { ExerciseGroupCard } from './containers/ExerciseGroupCard';
 
 const Content = styled.div`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;
@@ -30,18 +34,25 @@ export const NormalExerciseGroupForm = ({
                                         }: Props) => {
     const exerciseIndex = 0;
 
-    return (<Card>
+    const baseExercise = exerciseGroup.exercises[exerciseIndex].base;
+
+    return (<ExerciseGroupCard>
         <InteractiveRemoveButton onClick={onRemove} onCorner/>
-        <Collapse title={exerciseGroup.exercises[exerciseIndex].base.name} titleProps={{size: 'sm'} as any} initialOpen={true}>
+        <Collapse title={baseExercise.name} titleProps={{size: 'sm'} as any} initialOpen={true}>
             <Content>
-                <ExerciseSetsForm dayIndex={dayIndex} exerciseGroupIndex={exerciseGroupIndex} exerciseIndex={exerciseIndex} />
-                <FormInput
-                    name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.exercises.${exerciseIndex}.description`}
-                    placeholder={'Descripción'} fast/>
-                <FormInput
-                    name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.rest`}
-                    placeholder={'Descanso en segundos'} type={'tel'} fast/>
+                <ExerciseContent>
+                    <ExerciseMedia exercise={baseExercise}/>
+                    <ExerciseFormInputsContainer>
+                        <ExerciseSetsForm dayIndex={dayIndex} exerciseGroupIndex={exerciseGroupIndex} exerciseIndex={exerciseIndex} />
+                        <FormInput
+                            name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.exercises.${exerciseIndex}.description`}
+                            placeholder={'Descripción'} fast/>
+                        <FormInput
+                            name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.rest`}
+                            placeholder={'Descanso en segundos'} type={'tel'} fast/>
+                    </ExerciseFormInputsContainer>
+                </ExerciseContent>
             </Content>
         </Collapse>
-    </Card>)
+    </ExerciseGroupCard>)
 };

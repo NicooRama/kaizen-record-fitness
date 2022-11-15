@@ -18,6 +18,10 @@ import {createRoutineExercise} from "../routine.utils";
 import {Exercise} from "../../../exercises/exercise.interface";
 import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
 import {ExerciseImage} from "../../../exercises/components/ExerciseImage";
+import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
+import {ExerciseContent} from "./containers/ExerciseContent";
+import {ExerciseFormInputsContainer} from "./containers/ExerciseFormInputsContainer";
+import {ExerciseGroupCard} from "./containers/ExerciseGroupCard";
 
 const Content = styled.div`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;
@@ -26,26 +30,29 @@ const Content = styled.div`
   flex-direction: column;
 `
 
-const ExerciseContainer = styled(Card)`
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  
-  .exercise-card {
-    .exercise-image {
-      min-height: auto;
+const ExercisesContainer = styled.div`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  flex-direction: column;
+
+  div:nth-child(even) {
+    div:first-of-type {
+      direction: rtl;
+      * {
+        direction: ltr;
+      }
     }
   }
 `
 
-const ExerciseName = styled(Text)`
-    grid-column: 1 / 3;
+const ExerciseContainer = styled(ExerciseGroupCard)`
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
 `
 
-const ExerciseFormInputsContainer = styled.div`
-  display: flex;
-  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
+const ExerciseName = styled(Text)`
+  direction: ltr;
 `
 
 const StyledCard = styled(Card)`
@@ -96,24 +103,31 @@ export const SuperSerieExerciseGroupForm = ({
                                     <NewExerciseButton
                                         title={'Arrastra para agregar un ejercicio a la super serie'}/>
                                 </DroppablePanel>
-                                {
-                                    exerciseGroup.exercises.map((exercise, exerciseIndex) => (
-                                        <ExerciseContainer>
-                                            <ExerciseName size={'sm'}>{exerciseGroup.exercises[exerciseIndex].base.name}</ExerciseName>
-                                            <ExerciseImage image={exercise.base.images[0]} name={exercise.base.name} />
-                                            <ExerciseFormInputsContainer>
-                                                <InteractiveRemoveButton onClick={() => removeExercise(exerciseIndex)}
-                                                                         onCorner/>
-                                                <ExerciseSetsForm dayIndex={dayIndex}
-                                                                  exerciseGroupIndex={exerciseGroupIndex}
-                                                                  exerciseIndex={exerciseIndex}/>
-                                                <FormInput
-                                                    name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.exercises.${exerciseIndex}.description`}
-                                                    placeholder={'Descripción'} fast/>
-                                            </ExerciseFormInputsContainer>
-                                        </ExerciseContainer>
-                                    ))
-                                }
+                                <ExercisesContainer>
+                                    {
+                                        exerciseGroup.exercises.map((exercise, exerciseIndex) => (
+                                            <ExerciseContainer>
+                                                <ExerciseName
+                                                    size={'sm'}>{exerciseGroup.exercises[exerciseIndex].base.name}</ExerciseName>
+                                                {/*<ExerciseImage image={exercise.base.images[0]} name={exercise.base.name} />*/}
+                                                <ExerciseContent>
+                                                    <ExerciseMedia exercise={exercise.base}/>
+                                                    <ExerciseFormInputsContainer>
+                                                        <InteractiveRemoveButton
+                                                            onClick={() => removeExercise(exerciseIndex)}
+                                                            onCorner/>
+                                                        <ExerciseSetsForm dayIndex={dayIndex}
+                                                                          exerciseGroupIndex={exerciseGroupIndex}
+                                                                          exerciseIndex={exerciseIndex}/>
+                                                        <FormInput
+                                                            name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.exercises.${exerciseIndex}.description`}
+                                                            placeholder={'Descripción'} fast/>
+                                                    </ExerciseFormInputsContainer>
+                                                </ExerciseContent>
+                                            </ExerciseContainer>
+                                        ))
+                                    }
+                                </ExercisesContainer>
                             </>
                         )
                     }

@@ -188,7 +188,7 @@ export const RoutineDaysForm = ({
                                                     )
                                                 }
                                             </FieldArray>
-                                            <FormInput name={`days.${dayIndex}.description`} placeholder={'Descripción'}
+                                            <FormInput name={`days.${dayIndex}.description`} placeholder={'Descripción del día'}
                                                        fast/>
                                             <Rest>
                                                 <Text size={'sm'}>Descanso</Text>

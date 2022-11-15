@@ -1,0 +1,23 @@
+import styled from "@emotion/styled";
+
+export const ExerciseContent = styled.div`
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
+
+  .exercise-image {
+    min-height: auto;
+    max-height: 184px;
+  }
+
+  .exercise-media {
+    .exercise-image {
+      img {
+        max-height: 184px;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+      }
+    }
+  }
+`
