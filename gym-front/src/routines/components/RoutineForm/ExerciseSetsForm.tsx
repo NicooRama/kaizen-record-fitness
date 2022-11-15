@@ -10,6 +10,12 @@ const SetContainer = styled.div`
   display: grid;
   grid-template-columns: repeat( auto-fit, minmax(258px, 1fr));
   grid-gap: ${({theme}: any) => theme.spacing.xs}px;
+`
+
+const ButtonsContainer = styled.div`
+  display: grid;
+  grid-template-columns: repeat( auto-fit, minmax(100px, 1fr));
+  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
 
   & > button {
     justify-content: center;
@@ -75,10 +81,10 @@ export const ExerciseSetsForm = ({
                         )
                     }
                     </SetContainer>
-                    <SetContainer>
+                    <ButtonsContainer>
                         <PlusButton variant={'secondary'} onClick={() => pushSet(createSet())}/>
                         <MinusButton variant={'secondary'} onClick={removeLastSet}/>
-                    </SetContainer>
+                    </ButtonsContainer>
                 </>
             )
         }

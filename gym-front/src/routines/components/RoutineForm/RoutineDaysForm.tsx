@@ -139,7 +139,7 @@ export const RoutineDaysForm = ({
     return (<Container>
         <ExerciseFiltersModal isOpen={modalOpen} onClose={turnOff}/>
         <IconButton icon={faFilter} onClick={toggle} variant={'secondary'}>Filtrar</IconButton>
-        <ExercisesSwimlane exercises={exercises}/>
+        <ExercisesSwimlane/>
         <FieldArray name={'days'}>
             {
                 ({form, push: pushDay, remove: removeDay}) => (

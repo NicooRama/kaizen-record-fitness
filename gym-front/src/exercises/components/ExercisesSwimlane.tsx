@@ -1,8 +1,11 @@
 /** @jsxImportSource @emotion/react */
-import {swiperScrollBar} from '@consus/react-ui-v2';
+import {SkeletonCard, swiperScrollBar} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
 import {Exercise} from '../exercise.interface';
 import {ExerciseCard} from "./ExerciseCard";
+import {useInView} from "react-intersection-observer";
+import {useInfiniteExercises} from "../exercise.hooks";
+import {useEffect} from "react";
 
 const Container = styled.div`
   display: flex;
@@ -42,12 +45,28 @@ const Container = styled.div`
 `
 
 interface Props {
-    exercises: Exercise[];
 }
 
+export const SkeletonExerciseCard = styled(SkeletonCard)`
+  height: auto;
+  min-width: 250px;
+  min-height: 325px;
+`
+
 export const ExercisesSwimlane = ({
-                                      exercises,
                                   }: Props) => {
+    const [exercises,
+        loading,
+        fetchNextPage,
+    ] = useInfiniteExercises();
+    const {ref: loadMoreRef, inView} = useInView();
+
+    useEffect(() => {
+        if (inView) {
+            fetchNextPage();
+        }
+    }, [inView]);
+
     return (<Container>
         {
             exercises.map(exercise => <ExerciseCard
@@ -56,5 +75,9 @@ export const ExercisesSwimlane = ({
                 key={exercise._id} onClick={() => {
             }}/>)
         }
+        {
+            loading && <SkeletonExerciseCard />
+        }
+        <div ref={loadMoreRef} />
     </Container>)
 };
