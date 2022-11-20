@@ -1,12 +1,14 @@
 import styled from "@emotion/styled";
+import {mobileMediaQuery} from "@consus/react-ui-v2";
 
 export const ExerciseContent = styled.div`
   display: grid;
   grid-template-columns: 250px 1fr;
   grid-gap: ${({theme}: any) => theme.spacing.sm}px;
-
+  
   .exercise-image {
     min-height: auto;
+    width: auto;
     max-height: 184px;
   }
 
@@ -19,5 +21,9 @@ export const ExerciseContent = styled.div`
         max-width: 100%;
       }
     }
+  }
+  
+  ${mobileMediaQuery} {
+    grid-template-columns: 1fr;
   }
 `

@@ -1,4 +1,4 @@
-import {useInfiniteQuery, useMutation, useQuery, useQueryClient} from "react-query";
+import {useMutation, useQuery, useQueryClient} from "react-query";
 import {useSelectedStatics} from "../core/customStatic.hooks";
 import {useQueryParams, useQueryParamValue} from "../core/router.hooks";
 import {Static} from "../statics/static.interfaces";
@@ -73,47 +73,19 @@ export const useUpdateRoutine = (): [(values: any) => Promise<AxiosResponse>, bo
     return [mutation.mutateAsync, mutation.isLoading];
 }
 
-//TODO: cambiar a query normal (sin scroll infinito)
-export const useRoutines = (): [Routine[], boolean, () => void] => {
-    const {modality, action, requiredEquipments, muscles, secondaryMuscles, group, name} = useQueryParams();
+export const useRoutines = () => {
+    const {name} = useQueryParams();
     const filters: any = deleteUndefinedProps({
-        group: group ? {name: group} : undefined,
         name: name || undefined,
-        action: action ? {name: action} : undefined,
-        modalities: modality ? {name: modality} : undefined,
-        requiredEquipments: requiredEquipments ? {name: requiredEquipments} : undefined,
-        mainMuscle: muscles ? {name: muscles} : undefined,
-        secondaryMuscles: secondaryMuscles ? {name: secondaryMuscles} : undefined,
     });
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
         sort: 'name',
-        limit: 10,
     })
 
-    const {
-        data,
-        isFetching,
-        fetchNextPage,
-    } = useInfiniteQuery([key, {filters}],
-        ({pageParam = 1}) => RoutineService.allPaginated(pageParam, params),
-        {
-            getPreviousPageParam: (firstPage) => firstPage.prevPage ?? undefined,
-            getNextPageParam: (lastPage) => lastPage.nextPage ?? undefined,
-        },
-    );
-
-    const pages = data?.pages || [];
-    const normalizedPages = pages as any[];
-    const routines: Routine[] = normalizedPages.length > 0 ? normalizedPages.map(page => page.items).flat() : [];
-    const normalizedFetchNextPage = fetchNextPage || (() => {});
-
-    return [
-        routines,
-        isFetching,
-        normalizedFetchNextPage,
-    ]
+    const {data, isLoading} = useQuery([key, {filters}], () => RoutineService.all(params));
+    return [data || [], isLoading]
 }
 
 export const useSearchedName = () => {

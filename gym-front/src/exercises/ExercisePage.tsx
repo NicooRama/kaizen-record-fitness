@@ -1,20 +1,17 @@
 /** @jsxImportSource @emotion/react */
 
-import {Container, mobileMediaQuery, SkeletonLoader, Text, Button} from "@consus/react-ui-v2";
+import {Button, Container, mobileMediaQuery, Text} from "@consus/react-ui-v2";
 import styled from "@emotion/styled";
 import {Grid} from "../shared/lib/layout";
 import {ExerciseCards} from "./components/ExerciseCards";
 import {useInfiniteExercises} from "./exercise.hooks";
 import {ExerciseFilters} from "./components/ExerciseFilters";
-import {Static} from "../statics/static.interfaces";
 import {useStatics} from "../statics/static.hooks";
 import {useEffect} from "react";
-import {useQueryParams} from "../core/router.hooks";
 import {SkeletonExerciseCards} from "./components/SkeletonExerciseCards";
 import {useHistory} from "react-router-dom";
-import {queryParamsObjectToString} from "../core/router.utils";
-import {Exercise} from "./exercise.interface";
 import {useInView} from "react-intersection-observer";
+import {usePageHooks} from "../core/page.hooks";
 
 interface Props {
 }
@@ -65,21 +62,13 @@ export const ExercisePage = ({}: Props) => {
 
     const history = useHistory();
 
+    const { cleanFilters, viewDetails } = usePageHooks('ejercicios');
+
     useEffect(() => {
         if (inView) {
             fetchNextPage();
         }
     }, [inView]);
-
-    const cleanFilters = () => {
-        history.push({
-            search: ''
-        });
-    }
-
-    const viewExerciseDetails = ({_id}: Exercise) => {
-        history.push(`/ejercicios/${_id}`);
-    }
 
     return (<Container>
         <Content>
@@ -91,7 +80,7 @@ export const ExercisePage = ({}: Props) => {
                              secondaryMuscles={secondaryMuscles}
             />
             <ExerciseCardsContainer>
-                <ExerciseCards exercises={exercises} onClick={viewExerciseDetails}/>
+                <ExerciseCards exercises={exercises} onClick={viewDetails}/>
                 {
                     loading && <SkeletonExerciseCards />
                 }

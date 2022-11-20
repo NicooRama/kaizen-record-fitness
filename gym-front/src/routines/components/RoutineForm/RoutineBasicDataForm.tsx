@@ -2,6 +2,7 @@
 import styled from '@emotion/styled';
 import * as Yup from 'yup';
 import {FormInput, FormRadioGroup, FormRichInput} from "@consus/react-forms-v2";
+import {renderType} from "../../routine.utils";
 
 const Container = styled.div`
 
@@ -19,9 +20,7 @@ export const basicDataValidationSchema = Yup.object().shape({
 
 const routineType = {
     options: ['daily', 'cyclical'],
-    render: (type: string) => {
-        return type === 'daily' ? 'Diaria' : 'Cíclica';
-    }
+    render: renderType,
 }
 
 export const RoutineBasicDataForm = ({}: Props) => {

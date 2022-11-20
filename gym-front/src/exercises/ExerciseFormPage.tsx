@@ -1,6 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import { Container } from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+import {Container} from '@consus/react-ui-v2';
 import {ExerciseForm} from "./components/ExerciseForm/ExerciseForm";
 import {useExercise} from "./exercise.hooks";
 import {useParams} from "react-router-dom";
@@ -15,7 +14,8 @@ export const ExerciseFormPage = ({editMode = false}: Props) => {
 
     return (<Container>
         {
-            isLoading ? <div></div> : <ExerciseForm exercise={editMode ? exercise : undefined} editMode={editMode} />
+            isLoading ? <div></div> :
+                <ExerciseForm exercise={editMode ? exercise : undefined} editMode={editMode} />
         }
     </Container>)
 };

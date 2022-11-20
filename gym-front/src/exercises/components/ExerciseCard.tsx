@@ -6,15 +6,16 @@ import {Exercise} from "../exercise.interface";
 import {ModalityIcon} from "./ModalityIcon";
 import {toName} from "../../statics/static.utils";
 import {ExerciseMedia} from "./ExerciseMedia";
-import {MainMuscleTag} from "./MainMuscleTag";
-import {ExerciseSecondaryTag} from "./ExerciseSecondaryTag";
+import {MainTag} from "./MainTag";
+import {SecondaryTag} from "./SecondaryTag";
 import { css } from "@emotion/react";
+import {CardHeader} from "../../core/components/CardHeader";
 
 interface Props {
     exercise: Exercise;
     draggable?: boolean;
     className?: '';
-    onClick: (exercise: Exercise) => void;
+    onClick: (event: any, exercise: Exercise) => void;
 }
 
 const baseCss = (theme: any) => css`
@@ -46,48 +47,25 @@ const RequiredEquipmentsContainer = styled.div`
   flex-wrap: wrap;
 `
 
-const HeaderContainer = styled.div`
-    display: flex;
-  align-items: start;
-  flex-direction: row;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-`
-
-const IconsContainer = styled.div`
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  justify-items: start;
-  flex-direction: column;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-`
-
 export const ExerciseCard = ({exercise, draggable = false, className = '', onClick}: Props) => {
     const Container = draggable ? StyledDraggableCard : StyledCard;
 
     return (<Container className={`exercise-card ${className}`} dragId={exercise._id as string}>
         <>
-            <HeaderContainer onClick={() => onClick(exercise)}>
-                <Text size={'sm'} weight={'semiBold'}>{exercise.name}</Text>
-                <IconsContainer>
-                    {
-                        exercise.modalities.map((modality) => <ModalityIcon key={modality.name} name={modality.name} />)
-                    }
-                </IconsContainer>
-            </HeaderContainer>
+            <CardHeader entity={exercise} onClick={onClick} />
             <ExerciseMedia exercise={exercise} />
             <TagContainer>
                 {/** @ts-ignore **/}
-                <MainMuscleTag>{exercise.mainMuscle.name}</MainMuscleTag>
+                <MainTag>{exercise.mainMuscle.name}</MainTag>
                 {
                     /** @ts-ignore **/
-                    exercise.secondaryMuscles.map((secondaryMuscle) => <ExerciseSecondaryTag
-                        key={secondaryMuscle.name}>{secondaryMuscle.name}</ExerciseSecondaryTag>)
+                    exercise.secondaryMuscles.map((secondaryMuscle) => <SecondaryTag
+                        key={secondaryMuscle.name}>{secondaryMuscle.name}</SecondaryTag>)
                 }
             </TagContainer>
             {
                 /** @ts-ignore **/
-                exercise.action && <ExerciseSecondaryTag>{toName(exercise.action)}</ExerciseSecondaryTag>
+                exercise.action && <SecondaryTag>{toName(exercise.action)}</SecondaryTag>
             }
             {
                 exercise.requiredEquipments.length > 0 && <RequiredEquipmentsContainer>

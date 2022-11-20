@@ -5,6 +5,7 @@ import {FormInput, FormSelect} from "@consus/react-forms-v2";
 import {MinusButton, PlusButton} from "@consus/react-ui-v2";
 import {createSet} from "../routine.utils";
 import {FieldArray} from "formik";
+import {renderSetType} from "../../routine.utils";
 
 const SetContainer = styled.div`
   display: grid;
@@ -34,19 +35,10 @@ interface Props {
     exerciseIndex: number,
 }
 
-const setTypeDisplayMap = new Map<string, string>([
-    ['time', 'segundos'],
-    ['quantity', 'repeticiones'],
-    ['failure', 'al fallo'],
-    ['min-max', 'como maximo'],
-])
-
 const setType = {
     //TODO: que es min max?
     options: ['time', 'quantity', 'min-max', 'failure'],
-    render: (type: string) => {
-        return setTypeDisplayMap.get(type)
-    }
+    render: renderSetType,
 }
 
 export const ExerciseSetsForm = ({

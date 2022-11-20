@@ -12,43 +12,49 @@ export const checkRoutineExists = checkExistsInUserOrSystem(RoutineModel, 'name'
 export const checkSystemRoutineExists = checkExistsInSystem(RoutineModel, 'name');
 
 const exerciseSetSchema = Joi.object({
+    _id: Joi.string(),
     quantity: Joi.string().max(10),
     type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
 })
 
 const routineExerciseSchema = Joi.object({
+    _id: Joi.string(),
     base: exerciseValidationSchema(true),
     sets: Joi.array().items(exerciseSetSchema),
-    description: Joi.string().max(1000),
+    description: Joi.string().allow('').max(1000),
 })
 
 const exerciseGroupSchema = Joi.object({
+    _id: Joi.string(),
     type: Joi.string().valid('normal', 'superset'),
     exercises: Joi.array().items(routineExerciseSchema),
-    rest: Joi.number(),
+    rest: Joi.number().allow(null),
 });
 
 const routineDaySchema = Joi.object({
-    description: Joi.string().max(5000),
+    _id: Joi.string(),
+    description: Joi.string().allow('').max(5000),
     exerciseGroups: Joi.array().items(exerciseGroupSchema),
-    requiredEquipments: staticValidationSchema(true),
+    requiredEquipments: Joi.array().items(staticValidationSchema(true)),
     rest: Joi.object({
-        time: Joi.number(),
-        description: Joi.string().max(1000)
+        _id: Joi.string(),
+        time: Joi.number().allow(null),
+        description: Joi.string().allow('').max(1000)
     }),
     serieType: Joi.string().valid('conventional', 'rounds'),
+    roundsQuantity: Joi.number(),
 });
-
-
 
 const schemaToUpdate = Joi.object({
     _id: Joi.string(),
+    userId: Joi.string(),
     baseId: Joi.string(),
     name: Joi.string().max(250),
     goal: Joi.string().max(250),
-    description: Joi.string().max(5000),
+    description: Joi.string().allow('').max(5000),
     type: Joi.string().valid('daily', 'cyclical'),
     days: Joi.array().items(routineDaySchema),
+    modalities: Joi.array().items(staticValidationSchema(true)),
     ...metadataSchema,
     ...timemstampSchema,
 });

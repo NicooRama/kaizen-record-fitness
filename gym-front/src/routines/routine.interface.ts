@@ -27,6 +27,7 @@ export interface RoutineDay {
         description: string;
     }
     serieType: 'conventional' | 'rounds';
+    roundsQuantity?: number;
 }
 
 export interface Routine {
@@ -35,5 +36,6 @@ export interface Routine {
     goal: string;
     type: 'daily' | 'cyclical',
     description?: string;
+    modalities: Static[];
     days: RoutineDay[]
 }

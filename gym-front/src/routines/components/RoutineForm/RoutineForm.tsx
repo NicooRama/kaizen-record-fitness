@@ -8,7 +8,7 @@ import {useSaveRoutine, useUpdateRoutine} from "../../routine.hooks";
 import {Routine} from '../../routine.interface';
 import {useSteps} from '../../../shared/lib/@consus/react-forms-v2/useSteps';
 import {daysValidationSchema, RoutineDaysForm} from "./RoutineDaysForm";
-import {useExercises, useInfiniteExercises} from "../../../exercises/exercise.hooks";
+import {useInfiniteExercises} from "../../../exercises/exercise.hooks";
 import {useStatics} from "../../../statics/static.hooks";
 
 const Container = styled.div`
@@ -28,7 +28,7 @@ const initialValues = ({}: any, routine?: Routine) => {
             name: '',
             goal: '',
             description: '',
-            daily: '',
+            type: '',
             days: [],
         }
     }
@@ -79,7 +79,7 @@ export const RoutineForm = ({
             title: 'Días',
             status: stepInitialStatus,
         },
-    ], 2)
+    ], 1)
 
 
     const getStepInfo = (activeStep: number) => {
@@ -134,15 +134,12 @@ export const RoutineForm = ({
                 validationSchema={validationSchema}
                 enableReinitialize={true}
         >
-            {({isSubmitting, errors}) => (
+            {({isSubmitting}) => (
                 <Container>
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
                     <Form>
                         <Container>
                             {step}
-                            {
-                                JSON.stringify(errors)
-                            }
                             <NavigationPanel showPrev={isFirstStep}
                                              actualStep={activeStep}
                                              totalSteps={stepsCount}

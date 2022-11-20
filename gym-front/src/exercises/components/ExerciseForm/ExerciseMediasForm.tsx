@@ -78,7 +78,7 @@ export const ExerciseMediasForm = ({}: Props) => {
                             {
                                 form.values.images.map((image: Image, i: number) => (
                                     <MediaControl key={`image${i}`}>
-                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner />
+                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
                                         <StyledExerciseImage image={image} name={`image${i}`}/>
                                         <FormInputFileOrUrl fileName={`images.${i}.file`} urlName={`images.${i}.url`}/>
                                     </MediaControl>
@@ -96,7 +96,7 @@ export const ExerciseMediasForm = ({}: Props) => {
                             {
                                 form.values.videos.map((video: string, i: number) => (
                                     <MediaControl key={`video${i}`}>
-                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner />
+                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'}/>
                                         <ExerciseVideoContainer>
                                             <ExerciseVideo video={video} />
                                         </ExerciseVideoContainer>

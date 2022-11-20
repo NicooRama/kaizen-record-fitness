@@ -1,32 +1,29 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
 import * as Yup from "yup";
-import {Exercise, Image} from '../../../exercises/exercise.interface';
+import {Exercise} from '../../../exercises/exercise.interface';
 import {ExercisesSwimlane} from "../../../exercises/components/ExercisesSwimlane";
 import {Static} from "../../../statics/static.interfaces";
 import {
     Card,
     Collapse,
     IconButton,
-    Text,
     InteractiveRemoveButton,
     mobileMediaQuery,
-    useToggle,
-    DroppablePanel
+    Text,
+    useToggle
 } from '@consus/react-ui-v2';
 import {ExerciseFiltersModal} from "../../../exercises/components/ExerciseFiltersModal";
 import {faFilter} from '@fortawesome/free-solid-svg-icons';
 import {FieldArray} from "formik";
-import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms-v2/FormInputFileOrUrl";
 import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
-import {ExerciseGroup, RoutineDay} from "../../routine.interface";
+import {RoutineDay} from "../../routine.interface";
 import {createDay, createRoutineExercise} from '../routine.utils';
-import {FormCheckOptionSelector, FormInput, FormRadioGroup} from '@consus/react-forms-v2';
-import {useStatics} from "../../../statics/static.hooks";
-import {ExerciseSet} from "../../../../../gym-api/src/routine/routine.interface";
-import {NormalExerciseGroupForm} from "./NormalExerciseGroupForm";
-import {SuperSerieExerciseGroupForm} from "./SuperSerieExerciseGroupForm";
-import {NewExerciseButton} from "./NewExerciseButton";
+import {FormInput, FormRadioGroup} from '@consus/react-forms-v2';
+import {ConventionalExercisesForm} from "./ConventionalExercisesForm";
+import {RoundExercisesForm} from "./RoundExercisesForm";
+import {renderSerieType} from "../../routine.utils";
+import {StandarValidations} from "../../../shared/lib/@consus/react-forms-v2/StandarValidations";
 
 const Container = styled.div`
   display: flex;
@@ -92,19 +89,45 @@ interface Props {
     equipments: Static[];
 }
 
-const ActionPanels = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+const SerieTypeContainer = styled.div`
+  display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
+  align-items: end;
+  flex-wrap: wrap;
+  ${mobileMediaQuery} {
+    & > * {
+      flex-grow: 1;
+    }
+  }
 `
 
-export const daysValidationSchema = Yup.object().shape({})
+export const daysValidationSchema = Yup.object().shape({
+    days: Yup.array().of(Yup.object().shape({
+        description: Yup.string().max(5000, 'La descripción debe tener un maximo de 5000 caractéres'),
+        exerciseGroups: Yup.array().of(Yup.object().shape({
+            type: Yup.string().required('Seleccione un tipo de grupo'),
+            exercises: Yup.array().of(Yup.object().shape({
+                sets: Yup.array().of(Yup.object().shape({
+                    quantity: Yup.string().max(10).required('Debe ingresar una cantidad'),
+                    type: Yup.string().required('Debe seleccionar un tipo de set'),
+                })),
+                description: Yup.string().max(1000, 'La descripción debe tener un maximo de 1000 caractéres'),
+            })),
+            rest: StandarValidations.numberWithEmpty(),
+        })),
+        rest: Yup.object().shape({
+            time: StandarValidations.numberWithEmpty(),
+            description: Yup.string().max(1000, 'La descripción debe tener un maximo de 1000 caractéres'),
+        }),
+        serieType: Yup.string().required('Seleccione un tipo de serie'),
+        //TODO
+        roundsQuantity: Yup.number(),
+    }))
+})
 
 const serieType = {
     options: ['conventional', 'rounds'],
-    render: (type: string) => {
-        return type === 'conventional' ? 'Convencional' : 'Rondas';
-    }
+    render: renderSerieType
 }
 
 //TODO: required equipment se calcula automaticamente segun los ejercicios
@@ -119,22 +142,35 @@ export const RoutineDaysForm = ({
             const exerciseGroup = {
                 type: 'normal',
                 exercises: [createRoutineExercise(exercises.find((exercise => exercise._id === id)) as Exercise)],
-                rest: '',
+                rest: null,
             };
             pushExerciseGroup(exerciseGroup);
         }
     }
 
-    const onAddSuperserieDrop = (pushExerciseGroup: any) => {
+    const onAddSuperSerieDrop = (pushExerciseGroup: any) => {
         return (event: any, id: string) => {
             const exerciseGroup = {
-                type: 'superserie',
+                type: 'superset',
                 exercises: [createRoutineExercise(exercises.find((exercise => exercise._id === id)) as Exercise)],
-                rest: '',
+                rest: null,
             };
             pushExerciseGroup(exerciseGroup);
         }
     }
+
+    const onAddRoundExerciseDrop = (pushExerciseGroup: any) => {
+        return (event: any, id: string) => {
+            const exerciseGroup = {
+                type: 'superset',
+                exercises: [createRoutineExercise(exercises.find((exercise => exercise._id === id)) as Exercise, 1)],
+                rest: null,
+            };
+            pushExerciseGroup(exerciseGroup);
+        }
+    }
+
+    const getSerieType = (values: any, dayIndex: number) => values.days[dayIndex].serieType;
 
     return (<Container>
         <ExerciseFiltersModal isOpen={modalOpen} onClose={turnOff}/>
@@ -147,48 +183,41 @@ export const RoutineDaysForm = ({
                         {
                             form.values.days.map((day: RoutineDay, dayIndex: number) => (
                                 <DayCard>
-                                    <InteractiveRemoveButton onClick={() => removeDay(dayIndex)} onCorner/>
+                                    <InteractiveRemoveButton onClick={() => removeDay(dayIndex)} onCorner type={'button'}/>
                                     <Collapse title={() => <DayTitle>
                                         <Text size={'xs'} weight={'semiBold'}>Día {dayIndex + 1}</Text>
                                     </DayTitle>} initialOpen={true}>
                                         <DayContainer>
+                                            <SerieTypeContainer>
+                                                <FormRadioGroup label={'Tipo de serie'}
+                                                                name={`days.${dayIndex}.serieType`}
+                                                                options={serieType.options} render={serieType.render}/>
+                                                {
+                                                    getSerieType(form.values, dayIndex) === 'rounds' &&
+                                                    <FormInput name={`days.${dayIndex}.roundsQuantity`}
+                                                               placeholder={'Cantidad de rondas'}
+                                                               type={'tel'}
+                                                               fast/>
+                                                }
+                                            </SerieTypeContainer>
                                             <FieldArray name={`days.${dayIndex}.exerciseGroups`}>
                                                 {
                                                     ({push: pushExerciseGroup, remove: removeExerciseGroup}) => (
-                                                        <>
-                                                            <ActionPanels>
-                                                                <DroppablePanel
-                                                                    onDrop={onAddExerciseDrop(pushExerciseGroup)}>
-                                                                    <NewExerciseButton
-                                                                        title={'Arrastra para agregar un ejercicio'}/>
-                                                                </DroppablePanel>
-                                                                <DroppablePanel
-                                                                    onDrop={onAddSuperserieDrop(pushExerciseGroup)}>
-                                                                    <NewExerciseButton
-                                                                        title={'Arrastra para crear una super serie'}/>
-                                                                </DroppablePanel>
-                                                            </ActionPanels>
-                                                            {
-                                                                form.values.days[dayIndex].exerciseGroups.map((exerciseGroup: ExerciseGroup, exerciseGroupIndex: number) => (
-                                                                    exerciseGroup.type === 'normal' ?
-                                                                        <NormalExerciseGroupForm
-                                                                            onRemove={() => removeExerciseGroup(exerciseGroupIndex)}
-                                                                            exerciseGroup={exerciseGroup}
-                                                                            dayIndex={dayIndex}
-                                                                            exerciseGroupIndex={exerciseGroupIndex}/> :
-                                                                        <SuperSerieExerciseGroupForm
-                                                                            exercises={exercises}
-                                                                            onRemove={() => removeExerciseGroup(exerciseGroupIndex)}
-                                                                            exerciseGroup={exerciseGroup}
-                                                                            dayIndex={dayIndex}
-                                                                            exerciseGroupIndex={exerciseGroupIndex}/>
-                                                                ))
-                                                            }
-                                                        </>
+                                                        getSerieType(form.values, dayIndex) === 'conventional' ?
+                                                        <ConventionalExercisesForm form={form} dayIndex={dayIndex}
+                                                                                   removeExerciseGroup={removeExerciseGroup}
+                                                                                   onAddExerciseDrop={onAddExerciseDrop(pushExerciseGroup)}
+                                                                                   onAddSuperserieDrop={onAddSuperSerieDrop(pushExerciseGroup)}
+                                                                                   exercises={exercises}/> : <RoundExercisesForm form={form}
+                                                                                                                                 dayIndex={dayIndex}
+                                                                                                                                 removeExerciseGroup={removeExerciseGroup}
+                                                                                                                                 onAddExerciseDrop={onAddRoundExerciseDrop(pushExerciseGroup)}
+                                                                                                                                 exercises={exercises}/>
                                                     )
                                                 }
                                             </FieldArray>
-                                            <FormInput name={`days.${dayIndex}.description`} placeholder={'Descripción del día'}
+                                            <FormInput name={`days.${dayIndex}.description`}
+                                                       placeholder={'Descripción del día'}
                                                        fast/>
                                             <Rest>
                                                 <Text size={'sm'}>Descanso</Text>
@@ -199,8 +228,6 @@ export const RoutineDaysForm = ({
                                                                placeholder={'Descripción'} type={'text'} fast/>
                                                 </div>
                                             </Rest>
-                                            <FormRadioGroup label={'Tipo de serie'} name={`days.${dayIndex}.serieType`}
-                                                            options={serieType.options} render={serieType.render} fast/>
                                         </DayContainer>
                                     </Collapse>
                                 </DayCard>

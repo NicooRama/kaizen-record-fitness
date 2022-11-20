@@ -37,7 +37,7 @@ export const NormalExerciseGroupForm = ({
     const baseExercise = exerciseGroup.exercises[exerciseIndex].base;
 
     return (<ExerciseGroupCard>
-        <InteractiveRemoveButton onClick={onRemove} onCorner/>
+        <InteractiveRemoveButton onClick={onRemove} onCorner type={'button'}/>
         <Collapse title={baseExercise.name} titleProps={{size: 'sm'} as any} initialOpen={true}>
             <Content>
                 <ExerciseContent>

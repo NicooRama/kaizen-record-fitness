@@ -17,15 +17,15 @@ export const createSet = () => (
     {quantity: '', type: 'quantity'}
 );
 
-export const createRoutineExercise = (exercise: Exercise) => (
-    {
+export const createRoutineExercise = (exercise: Exercise, setsCount = 4) => {
+    const sets = [];
+    for(let i=0; i<setsCount; i++) {
+        sets.push(createSet())
+    }
+
+    return {
         base: exercise,
-        sets: [
-            createSet(),
-            createSet(),
-            createSet(),
-            createSet(),
-        ],
+        sets,
         description: ''
     }
-)
+}

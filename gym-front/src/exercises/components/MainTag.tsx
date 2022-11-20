@@ -1,7 +1,7 @@
 import styled from "@emotion/styled";
 import {Tag} from "@consus/react-ui-v2";
 
-export const MainMuscleTag = styled(Tag)`
+export const MainTag = styled(Tag)`
   display: flex;
   align-items: center;
   width: fit-content;
@@ -10,4 +10,4 @@ export const MainMuscleTag = styled(Tag)`
   
 `
 
-MainMuscleTag.defaultProps = {color: 'primary.lightest'}
+MainTag.defaultProps = {color: 'primary.lightest'}

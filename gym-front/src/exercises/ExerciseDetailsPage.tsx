@@ -3,7 +3,7 @@ import styled from '@emotion/styled';
 import {useExercise, useRemoveExercise} from "./exercise.hooks";
 import {Link, useHistory, useParams} from "react-router-dom";
 import {
-    Card, ConfirmationPopoverButton,
+    ConfirmationPopoverButton,
     Container,
     Description,
     Divider,
@@ -14,17 +14,16 @@ import {
     VerticalDivider
 } from '@consus/react-ui-v2';
 import {ExerciseMedia} from "./components/ExerciseMedia";
-import {DetailsSection} from "../shared/lib/@consus/react-ui-v2/DetailsSection";
 import {toName} from "../statics/static.utils";
-import {StrUtils} from '../shared/lib/@consus/js-utils/StrUtils';
-import {MainMuscleTag} from "./components/MainMuscleTag";
-import {ExerciseSecondaryTag} from "./components/ExerciseSecondaryTag";
+import {MainTag} from "./components/MainTag";
+import {SecondaryTag} from "./components/SecondaryTag";
 import {Switcher} from "../shared/lib/@consus/react-ui-v2/Switcher";
 import {useCallback, useEffect, useState} from 'react';
 import {SimpleList} from "../shared/lib/@consus/react-ui-v2/SimpleList";
 import {useQueryParamValue} from "../core/router.hooks";
 import {queryParamsObjectToString} from "../core/router.utils";
-import {useRemoveStaticType} from "../statics/static.hooks";
+import {ExerciseInstructionsRow} from "./components/ExerciseInstructionsRow";
+import {ExerciseDataRow} from "./components/ExerciseDataRow";
 
 const StyledContainer = styled(Container)`
   display: flex;
@@ -57,32 +56,20 @@ const Information = styled.div`
   height: fit-content;
 `
 
-const DataRow = styled.div`
+const DescriptionRow = styled.div`
   display: flex;
   align-items: baseline;
   gap: ${({theme}: any) => theme.spacing.xs}px;
-
-  ${mobileMediaQuery} {
-    flex-direction: column;
-  }
+  flex-direction: column;
 
   p {
     flex-shrink: 0;
   }
-`
 
-const DescriptionRow = styled(DataRow)`
-  flex-direction: column;
 
   & > div > p {
     margin: 0;
   }
-`
-
-const InstructionsRow = styled(Card)`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
 `
 
 const TagsContainer = styled.div`
@@ -137,66 +124,81 @@ export const ExerciseDetailsPage = ({}: Props) => {
 
     const InformationDetails = () => (
         <>
-            <DataRow>
-                <Text size={'sm'}>Pertenece al grupo de </Text>
-                <MainMuscleTag render={'name'}>{toName(exercise.group)}</MainMuscleTag>
-            </DataRow>
+            {
+                exercise?.description && <>
+                    <DescriptionRow>
+                        <Text size={'sm'} weight={'bold'}>Descripción </Text>
+                        <Description content={exercise.description}/>
+                    </DescriptionRow>
+                    <Divider/>
+                </>
+            }
+            <ExerciseDataRow title={'Pertenece al grupo de '} showEmpty={!exercise.group}>
+                <MainTag render={'name'}>{toName(exercise.group)}</MainTag>
+            </ExerciseDataRow>
             <Divider/>
-            <DataRow>
-                <Text size={'sm'}>Trabaja principalmente </Text>
-                <MainMuscleTag render={'name'}>{toName(exercise.mainMuscle)}</MainMuscleTag>
-            </DataRow>
+            <ExerciseDataRow title={'Trabaja principalmente '} showEmpty={!exercise.mainMuscle}>
+                <MainTag render={'name'}>{toName(exercise.mainMuscle)}</MainTag>
+            </ExerciseDataRow>
             <Divider/>
-            <DataRow>
-                <Text size={'sm'}>Trabaja secundariamente </Text>
+            <ExerciseDataRow title={'Trabaja secundariamente '} showEmpty={exercise.secondaryMuscles.length === 0}>
                 <TagsContainer>
                     {
-                        exercise.secondaryMuscles.map((muscle) => <ExerciseSecondaryTag
-                            key={muscle._id}>{toName(muscle)}</ExerciseSecondaryTag>)
+                        exercise.secondaryMuscles.map((muscle) => <SecondaryTag
+                            key={muscle._id}>{toName(muscle)}</SecondaryTag>)
                     }
                 </TagsContainer>
-            </DataRow>
+            </ExerciseDataRow>
             <Divider/>
-            <DataRow>
-                <Text size={'sm'}>¿Donde puedo hacer este ejercicio?</Text>
+            <ExerciseDataRow title={'¿Que acción realiza? '} showEmpty={!exercise.action}>
+                <MainTag render={'name'}>{toName(exercise.action)}</MainTag>
+            </ExerciseDataRow>
+            <Divider/>
+            <ExerciseDataRow title={'¿Donde puedo hacer este ejercicio?'} showEmpty={exercise.modalities.length === 0}>
                 <TagsContainer>
                     {
-                        exercise.modalities.map((modality) => <ExerciseSecondaryTag
-                            key={modality._id}>{toName(modality)}</ExerciseSecondaryTag>)
+                        exercise.modalities.map((modality) => <SecondaryTag
+                            key={modality._id}>{toName(modality)}</SecondaryTag>)
                     }
                 </TagsContainer>
-            </DataRow>
+            </ExerciseDataRow>
             <Divider/>
-            <DataRow>
-                <Text size={'sm'}>¿Que necesito?</Text>
+            <ExerciseDataRow title={'¿Que necesito?'} showEmpty={exercise.requiredEquipments.length === 0}>
                 <TagsContainer>
                     {
-                        exercise.requiredEquipments.map((requiredEquipment) => <ExerciseSecondaryTag
-                            key={requiredEquipment._id}>{toName(requiredEquipment)}</ExerciseSecondaryTag>)
+                        exercise.requiredEquipments.map((requiredEquipment) => <SecondaryTag
+                            key={requiredEquipment._id}>{toName(requiredEquipment)}</SecondaryTag>)
                     }
                 </TagsContainer>
-            </DataRow>
+            </ExerciseDataRow>
         </>
     )
 
+    const shouldDo = exercise?.howTo?.shouldDo || [];
+    const shouldNotDo = exercise?.howTo?.shouldDo || [];
+
     const InstructionDetails = () => (
         <>
-            <InstructionsRow>
-                <Text size={'sm'} weight={'semiBold'}>Pasos</Text>
+            <ExerciseInstructionsRow title={'Pasos'}
+                                     showEmpty={exercise.steps.length === 0}
+            >
                 <SimpleList items={exercise.steps}/>
-            </InstructionsRow>
-            <InstructionsRow>
-                <Text size={'sm'} weight={'semiBold'}>Observaciones</Text>
+            </ExerciseInstructionsRow>
+            <ExerciseInstructionsRow title={'Observaciones'}
+                                     showEmpty={exercise.observations.length === 0}
+            >
                 <SimpleList items={exercise.observations} type={'unordered'}/>
-            </InstructionsRow>
-            <InstructionsRow>
-                <Text size={'sm'} weight={'semiBold'}>Como hacer el ejercicio</Text>
-                <SimpleList items={exercise.howTo.shouldDo} type={'unordered'}/>
-            </InstructionsRow>
-            <InstructionsRow>
-                <Text size={'sm'} weight={'semiBold'}>Error comunes</Text>
-                <SimpleList items={exercise.howTo.shouldNotDo} type={'unordered'}/>
-            </InstructionsRow>
+            </ExerciseInstructionsRow>
+            <ExerciseInstructionsRow title={'Como hacer el ejercicio'}
+                                     showEmpty={shouldDo.length === 0}
+            >
+                <SimpleList items={shouldDo} type={'unordered'}/>
+            </ExerciseInstructionsRow>
+            <ExerciseInstructionsRow title={'Errores comunes'}
+                                     showEmpty={shouldNotDo.length === 0}
+            >
+                <SimpleList items={shouldNotDo} type={'unordered'}/>
+            </ExerciseInstructionsRow>
         </>
     )
 
@@ -210,11 +212,12 @@ export const ExerciseDetailsPage = ({}: Props) => {
                         <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar el ejercicio?'}
                                                    onAccept={handleRemoveExercise}>
                             {
-                                ({onClick}) => <TrashButton circle onClick={onClick} />
+                                ({onClick}) => <TrashButton circle onClick={onClick}/>
                             }
                         </ConfirmationPopoverButton>
                         <Link to={`/ejercicios/${id}/editar`}>
-                            <EditButton circle onClick={() => {}}
+                            <EditButton circle onClick={() => {
+                            }}
                                         variant={'secondary'}/>
                         </Link>
                     </div>
@@ -222,11 +225,6 @@ export const ExerciseDetailsPage = ({}: Props) => {
                 <Content>
                     <Information>
                         <StyledExerciseMedia exercise={exercise}/>
-                        <Divider/>
-                        <DescriptionRow>
-                            <Text size={'sm'} weight={'bold'}>Descripción </Text>
-                            <Description content={exercise.description}/>
-                        </DescriptionRow>
                     </Information>
                     <VerticalDivider/>
                     <Information>

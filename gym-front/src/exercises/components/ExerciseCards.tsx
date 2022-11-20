@@ -16,7 +16,7 @@ const Container = styled(Grid({columns: '1fr 1fr 1fr', gap: 'xs'}))`
 
 interface Props {
     exercises: Exercise[];
-    onClick: (exercise: Exercise) => void;
+    onClick: (event: any, exercise: Exercise) => void;
 }
 
 export const ExerciseCards = ({exercises, onClick}: Props) => {

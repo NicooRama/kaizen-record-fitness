@@ -39,7 +39,7 @@ export const NewItemButtonCard = ({
                                       onClick,
                                       className = '',
                                   }: Props) => {
-    return (<Container role={'button'} onClick={!!onClick && onClick} className={className}>
+    return (<Container role={'button'} onClick={!!onClick ? onClick : undefined} className={className}>
         <div>
             <Text size={'md'} color={'fade'}>{title}</Text>
             <Icon icon={fontAwesomeToIcon(faPlus)}/>

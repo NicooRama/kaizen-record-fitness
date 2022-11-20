@@ -12,7 +12,7 @@ import {checkRoutineExists, routineValidationSchema} from "./routine.validation"
 import {routineMessages} from "./routine.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
-import {exerciseRouter} from "../exercise/exercise.router";
+import {calculateRequiredEquipment} from "./routine.middleware";
 
 export const routineRouter = Router();
 
@@ -23,7 +23,7 @@ const routineController = ApiController(RoutineModel, {
     notFound: routineMessages.NOT_FOUND,
 }, apiLogging(logger, 'Routine'));
 
-exerciseRouter.use(validateToken);
+routineRouter.use(validateToken);
 
 routineRouter.get('/:id', [
     parseQueryParams,
@@ -38,6 +38,7 @@ routineRouter.get('', [
 routineRouter.post('', [
     validateBody(routineValidationSchema(true)),
     addUserToBody,
+    calculateRequiredEquipment,
     checkRoutineExists,
 ], routineController.create);
 
@@ -45,6 +46,7 @@ routineRouter.patch('/:id', [
     validateBody(routineValidationSchema(false)),
     validateOwnership(RoutineModel),
     addUserToBody,
+    calculateRequiredEquipment,
     checkRoutineExists,
 ], routineController.update);
 

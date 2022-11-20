@@ -40,6 +40,7 @@ const RoutineDaySchema: Schema = new Schema(
         requiredEquipments: [StaticSchema],
         rest: RestSchema,
         serieType: String,
+        roundsQuantity: Number,
     }
 )
 
@@ -51,7 +52,8 @@ export const RoutineSchema: Schema = new Schema(
         goal: String,
         type: String,
         description: String,
-        days: [RoutineDaySchema]
+        days: [RoutineDaySchema],
+        modalities: [StaticSchema],
     }
 );
 

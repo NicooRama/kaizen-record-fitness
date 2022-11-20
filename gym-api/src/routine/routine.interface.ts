@@ -28,6 +28,7 @@ export interface RoutineDay {
         description: string;
     }
     serieType: 'conventional' | 'rounds';
+    roundsQuantity?: number;
 }
 
 export interface Routine {
