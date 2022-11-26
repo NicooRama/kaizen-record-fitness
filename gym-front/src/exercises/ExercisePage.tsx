@@ -57,10 +57,7 @@ export const ExercisePage = ({}: Props) => {
         equipments,
         muscles,
         secondaryMuscles,
-        loadingStatics
     } = useStatics();
-
-    const history = useHistory();
 
     const { cleanFilters, viewDetails } = usePageHooks('ejercicios');
 

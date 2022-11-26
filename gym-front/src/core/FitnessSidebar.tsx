@@ -4,15 +4,55 @@ import {useLocation} from 'react-router-dom';
 import {useIsAdmin, useLoggedIn} from '../authentication/authentication.hooks';
 import {faPlus} from "@fortawesome/free-solid-svg-icons";
 
+const exercisesId = 'exercises';
+const routinesId = 'routines';
+const trainingsId = 'trainings';
+
+const newEntityButtonMap = new Map([[
+    exercisesId, {
+        id: 'newExercise',
+        label: 'Nuevo ejercicio',
+        to: "/ejercicios/nuevo",
+        icon: fontAwesomeToIcon(faPlus),
+    },
+],
+    [
+        routinesId, {
+        id: 'newRoutine',
+        label: 'Nueva rutina',
+        to: "/rutinas/nuevo",
+        icon: fontAwesomeToIcon(faPlus),
+    }
+    ],
+    [
+        trainingsId, {
+        id: 'newTraining',
+        label: 'Nuevo entrenamiento',
+        to: "/entrenamientos/nuevo",
+        icon: fontAwesomeToIcon(faPlus),
+    }
+    ]
+])
+
 export const FitnessSidebar = () => {
     const {pathname} = useLocation();
     const isLoggedIn = useLoggedIn();
     const isAdmin = useIsAdmin();
 
-    const exercisesId = 'exercises';
-    const routinesId = 'routines';
 
     const sections = [
+        {
+            title: 'Seguimiento',
+            buttons: [
+                {
+                    id: trainingsId,
+                    to: '/entrenamientos',
+                    label: 'Entrenamientos',
+                    icon: {viewBox: '', path: ''},
+                    mustLogged: true,
+                },
+            ]
+        },
         {
             title: 'Información',
             buttons: [
@@ -81,20 +121,10 @@ export const FitnessSidebar = () => {
 
     const loggedInButtons = [logoutButton];
 
-    if (activeId === exercisesId) {
-        loggedInButtons.unshift({
-            id: 'newExercise',
-            label: 'Nuevo ejercicio',
-            to: "/ejercicios/nuevo",
-            icon: fontAwesomeToIcon(faPlus),
-        })
-    } else if (activeId === routinesId) {
-        loggedInButtons.unshift({
-            id: 'newRoutine',
-            label: 'Nueva rutina',
-            to: "/rutinas/nuevo",
-            icon: fontAwesomeToIcon(faPlus),
-        })
+    const newButton = newEntityButtonMap.get(activeId as string);
+
+    if(newButton) {
+        loggedInButtons.unshift(newButton)
     }
 
     const topButtons = (!isLoggedIn ? loggedOutButtons : loggedInButtons);

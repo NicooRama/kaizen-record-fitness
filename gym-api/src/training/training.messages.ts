@@ -1,6 +1,6 @@
 export const trainingMessages = {
-    SAVE_SUCCESSFULLY: '',
-    UPDATED_SUCCESSFULLY: '',
-    REMOVED_SUCCESSFULLY: '',
-    NOT_FOUND: ''
+    SAVE_SUCCESSFULLY: 'Entrenamiento guardado exitosamente',
+    UPDATED_SUCCESSFULLY: 'Entrenamiento modificado exitosamente',
+    REMOVED_SUCCESSFULLY: 'Entrenamiento eliminado exitosamente',
+    NOT_FOUND: 'Entrenamiento no encontrado'
 }

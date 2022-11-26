@@ -1,21 +1,21 @@
 /** @jsxImportSource @emotion/react */
-import {Button, CheckOptionsSelector, Collapse, ConsusTheme, RadioButtonGroup, Input} from '@consus/react-ui-v2';
+import {Button, CheckOptionsSelector, Collapse, RadioButtonGroup} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
 import {Static} from '../../statics/static.interfaces';
 import {
-    useSearchedName,
     useSelectedAction,
     useSelectedGroup,
-    useSelectedModality, useSelectedMuscles,
-    useSelectedRequiredEquipments, useSelectedSecondaryMuscles
+    useSelectedModality,
+    useSelectedMuscles,
+    useSelectedRequiredEquipments,
+    useSelectedSecondaryMuscles
 } from "../exercise.hooks";
 import {byName, toName} from "../../statics/static.utils";
 import {useHistory} from "react-router-dom";
 import {useQueryParams} from "../../core/router.hooks";
 import {queryParamsObjectToString} from "../../core/router.utils";
-import {useEffect, useState} from "react";
-import {useDebounce} from '../../shared/lib/@consus/react-ui-v2';
 import {scrollToTop} from '../../shared/lib/@consus/react-ui-v2';
+import {ExerciseFilterName} from "./ExerciseFilterName";
 
 const Container = styled.div`
   display: grid;
@@ -71,30 +71,6 @@ export const ExerciseFilters = ({
     const selectedSecondaryMuscles = useSelectedSecondaryMuscles(secondaryMuscles);
     const queryParams = useQueryParams();
     const history = useHistory();
-    const initialName = useSearchedName() as string;
-    const [name, setName] = useState(initialName as string);
-    const [debounceName, setDebounceName] = useDebounce<string>(name, 300)
-
-    useEffect(() => {
-        if (!initialName) {
-            setName(initialName);
-        }
-    }, [initialName])
-
-    useEffect(() => {
-        const key = 'name'
-        const updatedQueryParams = {...queryParams};
-        if (updatedQueryParams[key] !== debounceName &&
-            debounceName === name && debounceName) {
-            updatedQueryParams[key] = `contains:${debounceName}`;
-        } else {
-            delete updatedQueryParams[key];
-        }
-        history.push({
-            search: queryParamsObjectToString(updatedQueryParams)
-        });
-        scrollToTop();
-    }, [debounceName])
 
     const onRadioChange = (key: string) => {
         return (staticc: Static) => {
@@ -138,7 +114,7 @@ export const ExerciseFilters = ({
     const checkOptionComparator = (option: any) => ((selected: any) => selected.name === option.name);
 
     return (<Container>
-        <Input value={name} onTextChange={setName} placeholder={'Nombre...'}/>
+        <ExerciseFilterName />
         <FiltersCollapse title={'Modalidad'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
                 <RadioButtonGroup options={modalities}

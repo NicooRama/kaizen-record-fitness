@@ -4,17 +4,9 @@ import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms-v2/For
 import * as Yup from 'yup';
 import {FieldArray} from 'formik';
 import {Image} from "../../exercise.interface";
-import {
-    Card,
-    fontAwesomeToIcon,
-    Icon,
-    InteractiveRemoveButton,
-    mobileMediaQuery,
-    Text,
-} from "@consus/react-ui-v2";
+import {Card, InteractiveRemoveButton, mobileMediaQuery,} from "@consus/react-ui-v2";
 import {ExerciseImage} from "../ExerciseImage";
-import {faPlus} from "@fortawesome/free-solid-svg-icons";
-import { FormInput } from '@consus/react-forms-v2';
+import {FormInput} from '@consus/react-forms-v2';
 import {ExerciseVideo} from "./ExerciseVideo";
 import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
 
@@ -27,9 +19,6 @@ const MediaContainer = styled.div`
     grid-template-columns: 1fr;
   }
 `
-
-interface Props {
-}
 
 const StyledExerciseImage = styled(ExerciseImage)`
   border: ${({theme}: any) => theme.border};
@@ -68,7 +57,7 @@ export const mediaValidationSchema = Yup.object().shape({
     videos: Yup.array().max(10),
 })
 
-export const ExerciseMediasForm = ({}: Props) => {
+export const ExerciseMediasForm = () => {
     return (<>
         <MediaContainer>
             <FieldArray name={'images'}>

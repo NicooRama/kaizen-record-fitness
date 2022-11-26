@@ -30,7 +30,6 @@ export const ExerciseFiltersModal = ({isOpen, onClose}: Props) => {
         equipments,
         muscles,
         secondaryMuscles,
-        loadingStatics
     } = useStatics();
 
 

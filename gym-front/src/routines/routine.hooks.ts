@@ -88,6 +88,15 @@ export const useRoutines = () => {
     return [data || [], isLoading]
 }
 
+export const useSelectedRoutine = (id: string) => {
+    const {data, isLoading} = useQuery([key, id], () => {
+        if (!id) return Promise.resolve(null)
+        return RoutineService.find(id)
+    });
+    return [data, isLoading]
+}
+
+
 export const useSearchedName = () => {
     return (useQueryParamValue('name') as string)?.replace('contains:', '') || '';
 }

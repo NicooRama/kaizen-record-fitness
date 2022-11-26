@@ -85,11 +85,10 @@ export const ExerciseForm = ({
         equipments,
         muscles,
         secondaryMuscles,
-        loadingStatics
     } = useStatics();
 
-    const [saveExercise, saving] = useSaveExercise();
-    const [updateExercise, updating] = useUpdateExercise();
+    const [saveExercise] = useSaveExercise();
+    const [updateExercise] = useUpdateExercise();
 
     const stepInitialStatus = editMode ? 'completed' : 'uncompleted';
 

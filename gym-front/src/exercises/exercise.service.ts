@@ -1,16 +1,16 @@
-import {fitnessApiAxiosInstance} from "../core/axios";
+import {apiAxiosInstance} from "../core/axios";
 import {Exercise} from "./exercise.interface";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {ExerciseMessages} from "./exercise.messages";
 
 
 export const ExerciseService = {
-    delete: (id: string) => fitnessApiAxiosInstance.delete(`/exercises/${id}`),
-    update: (exercise: Exercise) => fitnessApiAxiosInstance.patch(`/exercises/${exercise._id}`, exercise),
-    create: (exercise: Exercise) => fitnessApiAxiosInstance.post(`/exercises`, exercise),
+    delete: (id: string) => apiAxiosInstance.delete(`/exercises/${id}`),
+    update: (exercise: Exercise) => apiAxiosInstance.patch(`/exercises/${exercise._id}`, exercise),
+    create: (exercise: Exercise) => apiAxiosInstance.post(`/exercises`, exercise),
     find: async (id: string, params = {}) => {
         try {
-            const response = await fitnessApiAxiosInstance.get(`/exercises/${id}`, {params})
+            const response = await apiAxiosInstance.get(`/exercises/${id}`, {params})
             return response.data;
         } catch (e) {
             console.log(e);
@@ -19,7 +19,7 @@ export const ExerciseService = {
     },
     all: async (params: any = {}) => {
         try {
-            const response = await fitnessApiAxiosInstance.get(`/exercises`, {params});
+            const response = await apiAxiosInstance.get(`/exercises`, {params});
             return response.data;
         } catch (e) {
             console.log(e);
@@ -31,7 +31,7 @@ export const ExerciseService = {
         const limit = 12;
         const offset = (pageNumber - 1) * limit;
         try {
-            const response = await fitnessApiAxiosInstance.get(`/exercises`, {params: {...queryParams, offset, limit}});
+            const response = await apiAxiosInstance.get(`/exercises`, {params: {...queryParams, offset, limit}});
             const totalCount = Number(response.headers['x-total-count']);
             const hasNextPage = (pageNumber * limit) < totalCount;
             return {

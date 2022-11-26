@@ -1,7 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import {SkeletonCard, swiperScrollBar} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
-import {Exercise} from '../exercise.interface';
 import {ExerciseCard} from "./ExerciseCard";
 import {useInView} from "react-intersection-observer";
 import {useInfiniteExercises} from "../exercise.hooks";
@@ -44,17 +43,13 @@ const Container = styled.div`
   }
 `
 
-interface Props {
-}
-
 export const SkeletonExerciseCard = styled(SkeletonCard)`
   height: auto;
   min-width: 250px;
   min-height: 325px;
 `
 
-export const ExercisesSwimlane = ({
-                                  }: Props) => {
+export const ExercisesSwimlane = () => {
     const [exercises,
         loading,
         fetchNextPage,

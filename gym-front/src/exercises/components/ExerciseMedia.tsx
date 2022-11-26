@@ -11,7 +11,7 @@ interface Props {
 
 export const ExerciseMedia = ({exercise, className = ''}: Props) => {
     const imagesMedia = exercise.images.map((image, i) => <ExerciseImage key={`${exercise.name + i}`} image={image} name={exercise.name}/>);
-    const videosMedia = exercise.videos.map((video, i) => <VideoFrame key={`${exercise.name + imagesMedia.length + i}`} videoUrl={video}/>);
+    const videosMedia = exercise.videos.map((video, i) => <VideoFrame key={`${exercise.name + imagesMedia.length + i}`} className={'exercise-video'} videoUrl={video}/>);
 
     const medias = [...imagesMedia, ...videosMedia];
 

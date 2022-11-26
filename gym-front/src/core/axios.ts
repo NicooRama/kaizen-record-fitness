@@ -23,11 +23,11 @@ if(token) {
     axiosConfigs.forEach(axiosConfig => setConfigAuthorizationHeader(axiosConfig));
 }
 
-export const fitnessApiAxiosInstance = axios.create(apiAxiosConfig);
+export const apiAxiosInstance = axios.create(apiAxiosConfig);
 
 export const authAxiosInstance = axios.create(authAxiosConfig);
 
-const axiosInstances = [fitnessApiAxiosInstance, authAxiosInstance];
+const axiosInstances = [apiAxiosInstance, authAxiosInstance];
 
 export const setAuthorizationHeader = (token: string) => {
     axiosInstances.forEach(axiosInstance => axiosInstance.defaults.headers.common.Authorization = `Bearer ${token}`);

@@ -2,7 +2,7 @@
 import { EntityListCard, Text } from "@consus/react-ui-v2";
 import {EntityCardsList} from "../../shared/components/apiList.layout";
 import {StaticType} from "../staticType.interface";
-import {StaticTypeEmptyMessage} from "./StaticTypeEmptyMessage";
+import {EmptyMessage} from "../../shared/components/EmptyMessage";
 
 interface Props {
     staticTypes: StaticType[];
@@ -33,7 +33,7 @@ export const StaticTypeList = ({
                                      <Text size={'xs'} color={'fade'}>{staticType.accessor}</Text>
                                  </EntityListCard>
                              )) as any}
-                             emptyMessage={<StaticTypeEmptyMessage />}
+                             emptyMessage={<EmptyMessage message={'Los tipos de estáticos que vayas creando se mostraran aquí'} />}
                              onClick={onStaticTypeClick}
     >
     </EntityCardsList>)

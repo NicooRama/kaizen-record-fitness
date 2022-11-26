@@ -1,5 +1,3 @@
-import {ObjectUtils} from "@consus/js-utils";
-
 export const isObject = (value: any) => typeof value === 'object' &&
     !Array.isArray(value) &&
     value !== null

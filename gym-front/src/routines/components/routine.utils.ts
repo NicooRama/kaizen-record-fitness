@@ -6,7 +6,7 @@ export const createDay = () => (
         exerciseGroups: [],
         requiredEquipments: [],
         rest: {
-            time: '',
+            time: null,
             description: '',
         },
         serieType: 'conventional',

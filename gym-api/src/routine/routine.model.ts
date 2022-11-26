@@ -3,14 +3,14 @@ import {Routine} from "./routine.interface";
 import {StaticSchema} from "../static/static.model";
 import {ExerciseSchema} from "../exercise/exercise.model";
 
-const ExerciseSetSchema: Schema = new Schema(
+export const ExerciseSetSchema: Schema = new Schema(
     {
         quantity: String,
         type: String,
     }
 )
 
-const RoutineExerciseSchema: Schema = new Schema(
+export const RoutineExerciseSchema: Schema = new Schema(
     {
         base: ExerciseSchema,
         sets: [ExerciseSetSchema],
@@ -18,7 +18,7 @@ const RoutineExerciseSchema: Schema = new Schema(
     }
 )
 
-const ExerciseGroupSchema: Schema = new Schema(
+export const ExerciseGroupSchema: Schema = new Schema(
     {
         type: String,
         exercises: [RoutineExerciseSchema],
@@ -26,14 +26,14 @@ const ExerciseGroupSchema: Schema = new Schema(
     }
 )
 
-const RestSchema: Schema = new Schema(
+export const RestSchema: Schema = new Schema(
     {
         time: Number,
         description: String,
     }
 )
 
-const RoutineDaySchema: Schema = new Schema(
+export const RoutineDaySchema: Schema = new Schema(
     {
         description: String,
         exerciseGroups: [ExerciseGroupSchema],

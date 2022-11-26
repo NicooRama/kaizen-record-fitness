@@ -19,10 +19,14 @@ const StyledCard = styled(Card)`
   }
 `
 
-export const StaticTypeEmptyMessage = () => {
+interface Props {
+    message: string;
+}
+
+export const EmptyMessage = ({message}: Props) => {
     return (<StyledCard>
         <Text size={'md'} weight={'semiBold'} color={'fade'}>
-            Los tipos de estáticos que vayas creando se mostraran aquí
+            {message}
         </Text>
     </StyledCard>)
 };

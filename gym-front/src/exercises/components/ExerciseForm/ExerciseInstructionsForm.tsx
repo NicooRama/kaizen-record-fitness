@@ -1,17 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {Image} from "../../exercise.interface";
-import {
-    PlusButton,
-    fontAwesomeToIcon,
-    Icon,
-    InteractiveRemoveButton,
-    Text,
-    TrashButton,
-    Card,
-    Divider,
-    VerticalDivider, mobileMediaQuery
-} from "@consus/react-ui-v2";
+import {Card, mobileMediaQuery, PlusButton, Text, TrashButton} from "@consus/react-ui-v2";
 import {FieldArray} from "formik";
 import {FormInput} from '@consus/react-forms-v2';
 
@@ -27,10 +16,6 @@ const StyledPlusButton = styled(PlusButton)`
   padding: 0;
   align-self: end;
 `
-
-interface Props {
-
-}
 
 export const instructionsValidationSchema = Yup.object().shape({})
 
@@ -65,7 +50,7 @@ export const HowToContainer = styled.div`
   }
 `;
 
-export const ExerciseInstructionsForm = ({}: Props) => {
+export const ExerciseInstructionsForm = () => {
     return (<Container>
         { /** generalizar **/ }
         <FieldArray name={'steps'}>

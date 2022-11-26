@@ -6,32 +6,30 @@ import {metadataSchema, timemstampSchema} from "@consus/node-core";
 import {exerciseValidationSchema} from "../exercise/exercise.validation";
 import {staticValidationSchema} from "../static/static.validation";
 
-const requiredFields = [];
-
 export const checkRoutineExists = checkExistsInUserOrSystem(RoutineModel, 'name');
 export const checkSystemRoutineExists = checkExistsInSystem(RoutineModel, 'name');
 
-const exerciseSetSchema = Joi.object({
+export const exerciseSetSchema = Joi.object({
     _id: Joi.string(),
     quantity: Joi.string().max(10),
     type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
 })
 
-const routineExerciseSchema = Joi.object({
+export const routineExerciseSchema = Joi.object({
     _id: Joi.string(),
     base: exerciseValidationSchema(true),
     sets: Joi.array().items(exerciseSetSchema),
     description: Joi.string().allow('').max(1000),
 })
 
-const exerciseGroupSchema = Joi.object({
+export const exerciseGroupSchema = Joi.object({
     _id: Joi.string(),
     type: Joi.string().valid('normal', 'superset'),
     exercises: Joi.array().items(routineExerciseSchema),
     rest: Joi.number().allow(null),
 });
 
-const routineDaySchema = Joi.object({
+export const routineDaySchema = Joi.object({
     _id: Joi.string(),
     description: Joi.string().allow('').max(5000),
     exerciseGroups: Joi.array().items(exerciseGroupSchema),
@@ -44,6 +42,8 @@ const routineDaySchema = Joi.object({
     serieType: Joi.string().valid('conventional', 'rounds'),
     roundsQuantity: Joi.number(),
 });
+
+const requiredFields = ['name', 'type', 'days'];
 
 const schemaToUpdate = Joi.object({
     _id: Joi.string(),

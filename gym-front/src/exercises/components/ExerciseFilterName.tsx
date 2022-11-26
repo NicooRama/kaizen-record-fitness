@@ -1,21 +1,42 @@
 /** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
 import {useSearchedName} from "../exercise.hooks";
-import {useState} from "react";
-import {useDebounce} from "../../shared/lib/@consus/react-ui-v2";
+import {useEffect, useState} from "react";
+import {scrollToTop, useDebounce} from "../../shared/lib/@consus/react-ui-v2";
+import {queryParamsObjectToString} from "../../core/router.utils";
+import {useHistory} from "react-router-dom";
+import {useQueryParams} from "../../core/router.hooks";
+import {Input} from "@consus/react-ui-v2";
 
-const Container = styled.div`
-
-`
-
-interface Props {
-}
-
-export const ExerciseFilterName = ({}: Props) => {
+export const ExerciseFilterName = () => {
     const initialName = useSearchedName() as string;
     const [name, setName] = useState(initialName as string);
-    const [debounceName, setDebounceName] = useDebounce<string>(name, 300)
+    const [debounceName] = useDebounce<string>(name, 300)
+    const queryParams = useQueryParams();
+    const history = useHistory();
 
-    return (<Container>
-    </Container>)
+    useEffect(() => {
+        if (!initialName) {
+            setName(initialName);
+        }
+    }, [initialName])
+
+    useEffect(() => {
+        const key = 'name'
+        const updatedQueryParams = {...queryParams};
+        if (updatedQueryParams[key] !== debounceName &&
+            debounceName === name && debounceName) {
+            updatedQueryParams[key] = `contains:${debounceName}`;
+        } else {
+            delete updatedQueryParams[key];
+        }
+        history.push({
+            search: queryParamsObjectToString(updatedQueryParams)
+        });
+        scrollToTop();
+    }, [debounceName])
+
+
+    return (
+        <Input value={name} onTextChange={setName} placeholder={'Nombre...'}/>
+    )
 };

@@ -12,10 +12,7 @@ const Container = styled(Grid({columns: '1fr 1fr 1fr', gap: 'xs'}))`
   }
 `
 
-interface Props {
-}
-
-export const SkeletonExerciseCards = ({}: Props) => {
+export const SkeletonExerciseCards = () => {
     return (<Container>
         <SkeletonExerciseCard />
         <SkeletonExerciseCard />

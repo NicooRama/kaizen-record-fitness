@@ -1,29 +1,53 @@
 /** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {useRoutines} from "./routine.hooks";
+import {useRemoveRoutine, useRoutines, useSelectedRoutine} from "./routine.hooks";
 import {Routine} from "./routine.interface";
 import {RoutineCard} from "./components/RoutineCard";
 import {usePageHooks} from "../core/page.hooks";
-import {Container} from '@consus/react-ui-v2';
+import {Container, SkeletonLoader} from '@consus/react-ui-v2';
+import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
+import {useParams} from "react-router-dom";
+import {history} from "../shared/history";
+import {RoutineList} from "./components/RoutineList";
 
-const Content = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
-`
-
-interface Props {
-}
-
-export const RoutinePage = ({}: Props) => {
+export const RoutinePage = () => {
+    const params = useParams<{ id: string }>();
     const [routines, loading] = useRoutines();
-    const { cleanFilters, viewDetails } = usePageHooks('rutinas');
+    const {cleanFilters, viewDetails} = usePageHooks('rutinas');
+    const [selectedRoutine, loadingRoutine] = useSelectedRoutine(params.id);
+    const [removeRoutine] = useRemoveRoutine();
+
+    const selectRoutine = (routine: Routine) => {
+        history.push(`/rutinas/${routine._id}`)
+    };
+
+    const handleRemoveRoutine = async (routine: Routine) => {
+        await removeRoutine(routine._id as string);
+        history.push(`/rutinas`)
+    }
+
+    const onDetailsClick = () => {
+        history.push(`/rutinas/${selectedRoutine._id}/detalle`);
+    }
 
     return (<Container>
-        <Content>
-            {
-                routines.map((routine: Routine) => <RoutineCard routine={routine} onClick={viewDetails}/>)
-            }
-        </Content>
+        <ApiPageContainer>
+            <SkeletonLoader loading={loading} skeleton={<div></div>}>
+                <RoutineList routines={routines}
+                             onRoutineClick={selectRoutine}
+                             selectedRoutine={selectedRoutine}
+                             onRemoveRoutineClick={handleRemoveRoutine}
+                />
+            </SkeletonLoader>
+            <SkeletonLoader loading={loadingRoutine} skeleton={<div/>}>
+                <EntityDetails>
+                    {
+                        selectedRoutine && <RoutineCard routine={selectedRoutine}
+                                                        onDetailsClick={onDetailsClick}
+                                                        onRemove={handleRemoveRoutine}
+                        />
+                    }
+                </EntityDetails>
+            </SkeletonLoader>
+        </ApiPageContainer>
     </Container>)
 };

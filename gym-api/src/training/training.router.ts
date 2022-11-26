@@ -1,11 +1,12 @@
 import {Router} from "express";
-import {validateBody} from "@consus/node-core";
+import {validateBody, validateOwnership, validateOwnershipOrSystem} from "@consus/node-core";
 import {parseQueryParams} from "@consus/node-core";
 import {ApiController, apiLogging} from "@consus/node-core";
 import {TrainingModel} from "./training.model";
-import {trainingValidationSchema} from "./training.validation";
+import {checkTrainingExists, trainingValidationSchema} from "./training.validation";
 import {trainingMessages} from "./training.messages";
 import {logger} from "../core/logger";
+import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
 
 export const trainingRouter = Router();
 
@@ -16,8 +17,31 @@ const trainingController = ApiController(TrainingModel, {
     notFound: trainingMessages.NOT_FOUND,
 }, apiLogging(logger, 'Training'));
 
-trainingRouter.post('', [validateBody(trainingValidationSchema(true))], trainingController.create);
-trainingRouter.get('', [parseQueryParams], trainingController.all);
-trainingRouter.get('/:id', [parseQueryParams], trainingController.find);
-trainingRouter.patch('/:id', [validateBody(trainingValidationSchema(false))], trainingController.update);
-trainingRouter.delete('/:id', [], trainingController.remove);
+trainingRouter.use(validateToken);
+
+trainingRouter.get('/:id', [
+    parseQueryParams,
+    validateOwnershipOrSystem(TrainingModel),
+], trainingController.find);
+
+trainingRouter.get('', [
+    parseQueryParams,
+    addUserIdToQuery,
+], trainingController.all);
+
+trainingRouter.post('', [
+    validateBody(trainingValidationSchema(true)),
+    addUserToBody,
+    checkTrainingExists,
+], trainingController.create);
+
+trainingRouter.patch('/:id', [
+    validateBody(trainingValidationSchema(false)),
+    validateOwnership(TrainingModel),
+    addUserToBody,
+    checkTrainingExists,
+], trainingController.update);
+
+trainingRouter.delete('/:id', [
+    validateOwnership(TrainingModel)
+], trainingController.remove);

@@ -13,6 +13,8 @@ interface Props {
     exerciseGroupIndex: number,
     exerciseGroup: ExerciseGroup,
     onRemove: () => void;
+    onSortUp: () => void;
+    onSortDown: () => void;
 }
 
 
@@ -22,6 +24,8 @@ export const SuperSerieExerciseGroupForm = ({
                                                 dayIndex,
                                                 exerciseGroupIndex,
                                                 onRemove,
+                                                onSortUp,
+                                                onSortDown,
                                             }: Props) => {
     const createRoutineSuperserieExercise = (id: string) => createRoutineExercise(exercises.find((exercise => exercise._id === id)) as Exercise, 4);
 
@@ -34,6 +38,9 @@ export const SuperSerieExerciseGroupForm = ({
                            exerciseGroupIndex={exerciseGroupIndex}
                            onCreateRoutineExercise={createRoutineSuperserieExercise as any}
                            exerciseGroup={exerciseGroup}
-                           onRemove={onRemove} />
+                           onRemove={onRemove}
+                           onSortUp={onSortUp}
+                           onSortDown={onSortDown}
+        />
     )
 };

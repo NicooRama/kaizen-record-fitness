@@ -1,14 +1,13 @@
 /** @jsxImportSource @emotion/react */
 
-import {Card, DraggableCard, Tag, Text} from "@consus/react-ui-v2";
+import {Card, DraggableCard, Text} from "@consus/react-ui-v2";
 import styled from "@emotion/styled";
 import {Exercise} from "../exercise.interface";
-import {ModalityIcon} from "./ModalityIcon";
 import {toName} from "../../statics/static.utils";
 import {ExerciseMedia} from "./ExerciseMedia";
 import {MainTag} from "./MainTag";
 import {SecondaryTag} from "./SecondaryTag";
-import { css } from "@emotion/react";
+import {css} from "@emotion/react";
 import {CardHeader} from "../../core/components/CardHeader";
 
 interface Props {

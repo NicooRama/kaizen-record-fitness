@@ -1,27 +1,17 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {
-    Card,
-    Collapse,
-    DroppablePanel,
-    fontAwesomeToIcon,
-    Icon,
-    InteractiveRemoveButton,
-    Text
-} from "@consus/react-ui-v2";
+import {Card, Collapse, DroppablePanel, Icon, InteractiveRemoveButton, Text} from "@consus/react-ui-v2";
 import {FormInput} from "@consus/react-forms-v2";
 import {ExerciseGroup, RoutineExercise} from "../../routine.interface";
 import {ExerciseSetsForm} from "./ExerciseSetsForm";
 import {NewExerciseButton} from "./NewExerciseButton";
 import {FieldArray} from "formik";
-import {createRoutineExercise} from "../routine.utils";
-import {Exercise} from "../../../exercises/exercise.interface";
-import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
-import {ExerciseImage} from "../../../exercises/components/ExerciseImage";
 import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
 import {ExerciseContent} from "./containers/ExerciseContent";
 import {ExerciseFormInputsContainer} from "./containers/ExerciseFormInputsContainer";
 import {ExerciseGroupCard} from "./containers/ExerciseGroupCard";
+import {SortableTitle} from "./SortableTitle";
+import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms-v2/form.utils";
 
 const Content = styled.div`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;
@@ -77,6 +67,8 @@ interface Props {
     exerciseGroup: ExerciseGroup,
     onRemove: () => void;
     onCreateRoutineExercise: (id: string) => RoutineExercise;
+    onSortUp: () => void;
+    onSortDown: () => void;
 }
 
 export const ExerciseGroupForm = ({
@@ -88,7 +80,9 @@ export const ExerciseGroupForm = ({
                                       dayIndex,
                                       exerciseGroupIndex,
                                       onRemove,
-                                     onCreateRoutineExercise,
+                                      onCreateRoutineExercise,
+                                      onSortUp,
+                                      onSortDown,
                                   }: Props) => {
     const onAddExerciseDrop = (pushExercise: any) => {
         return (event: any, id: string) => {
@@ -98,16 +92,19 @@ export const ExerciseGroupForm = ({
 
     return (<StyledCard color={color}>
         <InteractiveRemoveButton onClick={onRemove} onCorner type={'button'}/>
-        <Collapse title={() => <Title>
-            <Text size='sm' weight="semiBold">{title}</Text>
-            {
-                icon && <Icon icon={icon}/>
-            }
-        </Title>} initialOpen={true}>
+        <Collapse title={
+            () => <SortableTitle onSortUp={onSortUp}
+                                 onSortDown={onSortDown}>
+                <Title>
+                    <Text size='sm' weight="semiBold">{title}</Text>
+                    {icon && <Icon icon={icon}/> }
+                </Title>
+            </SortableTitle>
+        } initialOpen={true}>
             <Content>
                 <FieldArray name={`days.${dayIndex}.exerciseGroups.${exerciseGroupIndex}.exercises`}>
                     {
-                        ({push: pushExercise, remove: removeExercise}) => (
+                        ({push: pushExercise, remove: removeExercise, move: moveExercise}) => (
                             <>
                                 <DroppablePanel
                                     onDrop={onAddExerciseDrop(pushExercise)}>
@@ -118,8 +115,13 @@ export const ExerciseGroupForm = ({
                                     {
                                         exerciseGroup.exercises.map((exercise, exerciseIndex) => (
                                             <ExerciseContainer>
-                                                <ExerciseName
-                                                    size={'sm'}>{exerciseGroup.exercises[exerciseIndex].base.name}</ExerciseName>
+                                                <SortableTitle
+                                                    onSortUp={() => moveUp(moveExercise, exerciseIndex)}
+                                                    onSortDown={() => moveDown(moveExercise, exerciseIndex, exerciseGroup.exercises.length)}
+                                                >
+                                                    <ExerciseName
+                                                        size={'sm'}>{exerciseGroup.exercises[exerciseIndex].base.name}</ExerciseName>
+                                                </SortableTitle>
                                                 <ExerciseContent>
                                                     <ExerciseMedia exercise={exercise.base}/>
                                                     <ExerciseFormInputsContainer>

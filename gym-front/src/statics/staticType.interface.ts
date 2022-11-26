@@ -1,6 +1,6 @@
 import {Static} from "./static.interfaces";
 
-export interface StaticType{
+export interface StaticType {
     _id?: string,
     name: string,
     accessor: string,

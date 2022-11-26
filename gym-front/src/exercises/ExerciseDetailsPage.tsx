@@ -82,7 +82,7 @@ const TagsContainer = styled.div`
 const Header = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.sm}px;
-  align-items: baseline;
+  align-items: center;
 
   & > div {
     display: flex;
@@ -95,13 +95,9 @@ const StyledSwitcher = styled(Switcher)`
   margin-bottom: ${({theme}: any) => theme.spacing.xxs}px;
 `
 
-interface Props {
-}
-
-
-export const ExerciseDetailsPage = ({}: Props) => {
+export const ExerciseDetailsPage = () => {
     const {id} = useParams<{ id: string }>();
-    const [exercise, isLoading] = useExercise(id);
+    const [exercise] = useExercise(id);
     const history = useHistory();
     const viewType = useQueryParamValue('viewType') as 'details' | 'instructions' | undefined;
     const [detailsView, setDetailsView] = useState('details');

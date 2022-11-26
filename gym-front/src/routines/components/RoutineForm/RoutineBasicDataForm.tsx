@@ -4,13 +4,6 @@ import * as Yup from 'yup';
 import {FormInput, FormRadioGroup, FormRichInput} from "@consus/react-forms-v2";
 import {renderType} from "../../routine.utils";
 
-const Container = styled.div`
-
-`
-
-interface Props {
-}
-
 export const basicDataValidationSchema = Yup.object().shape({
     name: Yup.string().max(250).required('Ingrese un nombre'),
     goal: Yup.string().max(250),
@@ -23,7 +16,7 @@ const routineType = {
     render: renderType,
 }
 
-export const RoutineBasicDataForm = ({}: Props) => {
+export const RoutineBasicDataForm = () => {
     return (<>
         <FormInput name={'name'} label={'Nombre'} />
         <FormInput name={'goal'} label={'Objetivo'} />

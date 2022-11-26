@@ -6,6 +6,7 @@ import {ExerciseGroup} from "../../routine.interface";
 import {NormalExerciseGroupForm} from "./NormalExerciseGroupForm";
 import {SuperSerieExerciseGroupForm} from "./SuperSerieExerciseGroupForm";
 import {Exercise} from '../../../exercises/exercise.interface';
+import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms-v2/form.utils";
 
 const ActionPanels = styled.div`
   display: grid;
@@ -20,6 +21,7 @@ interface Props {
     onAddExerciseDrop: (event: any, id: string) => void;
     onAddSuperserieDrop: (event: any, id: string) => void;
     exercises: Exercise[];
+    move: (from: number, to: number) => void;
 }
 
 export const ConventionalExercisesForm = ({
@@ -29,7 +31,10 @@ export const ConventionalExercisesForm = ({
                                               onAddExerciseDrop,
                                               onAddSuperserieDrop,
                                               exercises,
+                                              move,
                                           }: Props) => {
+    const exerciseGroups = form.values.days[dayIndex].exerciseGroups;
+
     return (<>
         <ActionPanels>
             <DroppablePanel
@@ -44,19 +49,25 @@ export const ConventionalExercisesForm = ({
             </DroppablePanel>
         </ActionPanels>
         {
-            form.values.days[dayIndex].exerciseGroups.map((exerciseGroup: ExerciseGroup, exerciseGroupIndex: number) => (
+            exerciseGroups.map((exerciseGroup: ExerciseGroup, exerciseGroupIndex: number) => (
                 exerciseGroup.type === 'normal' ?
                     <NormalExerciseGroupForm
                         onRemove={() => removeExerciseGroup(exerciseGroupIndex)}
                         exerciseGroup={exerciseGroup}
                         dayIndex={dayIndex}
-                        exerciseGroupIndex={exerciseGroupIndex}/> :
+                        exerciseGroupIndex={exerciseGroupIndex}
+                        onSortUp={() => moveUp(move, exerciseGroupIndex)}
+                        onSortDown={() => moveDown(move, exerciseGroupIndex, exerciseGroups.length)}
+                    /> :
                     <SuperSerieExerciseGroupForm
                         exercises={exercises}
                         onRemove={() => removeExerciseGroup(exerciseGroupIndex)}
                         exerciseGroup={exerciseGroup}
                         dayIndex={dayIndex}
-                        exerciseGroupIndex={exerciseGroupIndex}/>
+                        exerciseGroupIndex={exerciseGroupIndex}
+                        onSortUp={() => moveUp(move, exerciseGroupIndex)}
+                        onSortDown={() => moveDown(move, exerciseGroupIndex, exerciseGroups.length)}
+                    />
             ))
         }
     </>)

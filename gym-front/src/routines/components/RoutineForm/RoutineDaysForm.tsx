@@ -24,6 +24,7 @@ import {ConventionalExercisesForm} from "./ConventionalExercisesForm";
 import {RoundExercisesForm} from "./RoundExercisesForm";
 import {renderSerieType} from "../../routine.utils";
 import {StandarValidations} from "../../../shared/lib/@consus/react-forms-v2/StandarValidations";
+import {ExerciseFilterName} from "../../../exercises/components/ExerciseFilterName";
 
 const Container = styled.div`
   display: flex;
@@ -79,6 +80,23 @@ const Rest = styled.div`
   }
 `
 
+const FiltersContainer = styled.div`
+  display: flex;
+  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
+  input {
+    width: fill-available;
+  }
+  button {
+    width: fit-content;
+    flex-wrap: nowrap;
+    ${mobileMediaQuery} {
+      &.with-children{
+        width: fit-content;  
+      }
+    }
+  }
+`
+
 interface Props {
     exercises: Exercise[];
     modalities: Static[];
@@ -94,6 +112,7 @@ const SerieTypeContainer = styled.div`
   gap: ${({theme}: any) => theme.spacing.xs}px;
   align-items: end;
   flex-wrap: wrap;
+
   ${mobileMediaQuery} {
     & > * {
       flex-grow: 1;
@@ -174,7 +193,10 @@ export const RoutineDaysForm = ({
 
     return (<Container>
         <ExerciseFiltersModal isOpen={modalOpen} onClose={turnOff}/>
-        <IconButton icon={faFilter} onClick={toggle} variant={'secondary'}>Filtrar</IconButton>
+        <FiltersContainer>
+            <ExerciseFilterName/>
+            <IconButton icon={faFilter} onClick={toggle} variant={'secondary'}>Filtrar</IconButton>
+        </FiltersContainer>
         <ExercisesSwimlane/>
         <FieldArray name={'days'}>
             {
@@ -183,7 +205,8 @@ export const RoutineDaysForm = ({
                         {
                             form.values.days.map((day: RoutineDay, dayIndex: number) => (
                                 <DayCard>
-                                    <InteractiveRemoveButton onClick={() => removeDay(dayIndex)} onCorner type={'button'}/>
+                                    <InteractiveRemoveButton onClick={() => removeDay(dayIndex)} onCorner
+                                                             type={'button'}/>
                                     <Collapse title={() => <DayTitle>
                                         <Text size={'xs'} weight={'semiBold'}>Día {dayIndex + 1}</Text>
                                     </DayTitle>} initialOpen={true}>
@@ -202,17 +225,22 @@ export const RoutineDaysForm = ({
                                             </SerieTypeContainer>
                                             <FieldArray name={`days.${dayIndex}.exerciseGroups`}>
                                                 {
-                                                    ({push: pushExerciseGroup, remove: removeExerciseGroup}) => (
+                                                    ({push: pushExerciseGroup, remove: removeExerciseGroup, move: moveExerciseGroup}) => (
                                                         getSerieType(form.values, dayIndex) === 'conventional' ?
-                                                        <ConventionalExercisesForm form={form} dayIndex={dayIndex}
-                                                                                   removeExerciseGroup={removeExerciseGroup}
-                                                                                   onAddExerciseDrop={onAddExerciseDrop(pushExerciseGroup)}
-                                                                                   onAddSuperserieDrop={onAddSuperSerieDrop(pushExerciseGroup)}
-                                                                                   exercises={exercises}/> : <RoundExercisesForm form={form}
-                                                                                                                                 dayIndex={dayIndex}
-                                                                                                                                 removeExerciseGroup={removeExerciseGroup}
-                                                                                                                                 onAddExerciseDrop={onAddRoundExerciseDrop(pushExerciseGroup)}
-                                                                                                                                 exercises={exercises}/>
+                                                            <ConventionalExercisesForm form={form} dayIndex={dayIndex}
+                                                                                       removeExerciseGroup={removeExerciseGroup}
+                                                                                       onAddExerciseDrop={onAddExerciseDrop(pushExerciseGroup)}
+                                                                                       onAddSuperserieDrop={onAddSuperSerieDrop(pushExerciseGroup)}
+                                                                                       exercises={exercises}
+                                                                                       move={moveExerciseGroup}
+                                                            /> :
+                                                            <RoundExercisesForm form={form}
+                                                                                dayIndex={dayIndex}
+                                                                                removeExerciseGroup={removeExerciseGroup}
+                                                                                onAddExerciseDrop={onAddRoundExerciseDrop(pushExerciseGroup)}
+                                                                                exercises={exercises}
+                                                                                move={moveExerciseGroup}
+                                                            />
                                                     )
                                                 }
                                             </FieldArray>

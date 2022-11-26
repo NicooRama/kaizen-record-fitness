@@ -22,7 +22,7 @@ interface Props {
     editMode?: boolean;
 }
 
-const initialValues = ({}: any, routine?: Routine) => {
+const initialValues = (routine?: Routine) => {
     if (!routine) {
         return {
             name: '',
@@ -32,11 +32,8 @@ const initialValues = ({}: any, routine?: Routine) => {
             days: [],
         }
     }
-    const formRoutine = {
-        ...routine,
-    }
 
-    return formRoutine;
+    return {...routine};
 }
 
 export const RoutineForm = ({
@@ -44,10 +41,9 @@ export const RoutineForm = ({
                                 editMode,
                             }: Props) => {
 
-    const [saveRoutine, saving] = useSaveRoutine();
-    const [updateRoutine, updating] = useUpdateRoutine();
-    const [exercises, fetching,
-        fetchNextPage] = useInfiniteExercises();
+    const [saveRoutine] = useSaveRoutine();
+    const [updateRoutine] = useUpdateRoutine();
+    const [exercises] = useInfiniteExercises();
 
     const {
         modalities,
@@ -56,7 +52,6 @@ export const RoutineForm = ({
         equipments,
         muscles,
         secondaryMuscles,
-        loadingStatics
     } = useStatics();
 
     const stepInitialStatus = editMode ? 'completed' : 'uncompleted';
@@ -129,9 +124,10 @@ export const RoutineForm = ({
     }
 
     return (<Container>
-        <Formik initialValues={initialValues({}, routine)}
+        <Formik initialValues={initialValues(routine)}
                 onSubmit={handleSubmit}
                 validationSchema={validationSchema}
+                validateOnChange={false}
                 enableReinitialize={true}
         >
             {({isSubmitting}) => (
