@@ -16,6 +16,7 @@ export const TrainingDetailsPage = () => {
 
     return (<Container>
         <Content>
+
         </Content>
     </Container>)
 };

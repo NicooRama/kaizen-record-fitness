@@ -12,6 +12,7 @@ export interface Training {
 
 export interface PerformedSet extends ExerciseSet {
     value: number;
+    weight: number;
 }
 
 export interface TrainingExercise extends RoutineExercise {

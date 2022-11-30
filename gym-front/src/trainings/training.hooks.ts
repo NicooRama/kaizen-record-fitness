@@ -51,7 +51,7 @@ export const useRemoveTraining = (): [(id: string) => Promise<AxiosResponse>, bo
     return [mutation.mutateAsync, mutation.isLoading]
 }
 
-export const useUpdateTraining = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
+export const useUpdateTraining = (redirect = true): [(values: any) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient();
     const history = useHistory();
     const mutation = useMutation(TrainingService.update, {
@@ -59,7 +59,9 @@ export const useUpdateTraining = (): [(values: any) => Promise<AxiosResponse>, b
             const training = res.data.data;
             queryClient.invalidateQueries(key);
             queryClient.invalidateQueries([key, training._id]);
-            history.push(`/entrenamientos/${training._id}`);
+            if(redirect) {
+                history.push(`/entrenamientos/${training._id}`);
+            }
         },
         onError: async(error: any) => {
             const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;

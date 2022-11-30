@@ -41,3 +41,5 @@ export const deleteUndefinedProps = (object: any) => {
     });
     return normalizedObject;
 }
+
+export const clone = (object: any) => JSON.parse(JSON.stringify(object));

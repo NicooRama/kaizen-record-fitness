@@ -7,15 +7,16 @@ export interface Training {
     startDate: Date;
     endDate: Date;
     routine: Routine;
-    days: TrainingDay[][];
+    days: TrainingDay[];
 }
 
 export interface PerformedSet extends ExerciseSet {
-    value: number;
+    value: string;
+    weight: number;
 }
 
 export interface TrainingExercise extends RoutineExercise {
-    nextSet: 'increase' | 'decrease' | 'keep',
+    nextSet?: 'increase' | 'decrease' | 'keep',
     observations: string[];
     performedSets: PerformedSet[]
 }
@@ -25,6 +26,6 @@ export interface TrainingExerciseGroup extends ExerciseGroup {
 }
 
 export interface TrainingDay extends RoutineDay{
-    date: Date;
+    date?: Date;
     exerciseGroups: TrainingExerciseGroup[];
 }

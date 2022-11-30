@@ -4,7 +4,7 @@ import {useRoutines} from "../routine.hooks";
 import {RoutineCard} from "./RoutineCard";
 import {Routine} from "../routine.interface";
 import {history} from "../../shared/history";
-import { swiperScrollBar } from '@consus/react-ui-v2';
+import {swiperScrollBar} from '@consus/react-ui-v2';
 
 const Container = styled.div`
   display: flex;
@@ -17,17 +17,19 @@ const Container = styled.div`
 `
 
 const StyledRoutineCard = styled(RoutineCard)`
-  height: fill-available;    
-  
+  height: fill-available;
+
   & > div:first-of-type {
     height: 100%;
   }
 `
 
 interface Props {
+    onClick: (routine: Routine) => void;
+    selectedRoutine: Routine | null;
 }
 
-export const RoutineSwimlane = ({}: Props) => {
+export const RoutineSwimlane = ({onClick, selectedRoutine}: Props) => {
     const [routines, loading] = useRoutines();
 
     const onDetailsClick = (routine: Routine) => {
@@ -37,9 +39,12 @@ export const RoutineSwimlane = ({}: Props) => {
     return (<Container>
         {
             routines.map((routine: Routine) => <StyledRoutineCard routine={routine}
-                                                            onRemove={async () => {}}
-                                                            showControlButtons={false}
-                                                            onDetailsClick={() => onDetailsClick(routine)}/>)
+                                                                  active={routine === selectedRoutine}
+                                                                  onBodyClick={() => onClick(routine)}
+                                                                  onRemove={async () => {
+                                                                  }}
+                                                                  showControlButtons={false}
+                                                                  onDetailsClick={() => onDetailsClick(routine)}/>)
         }
     </Container>)
 };

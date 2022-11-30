@@ -11,7 +11,8 @@ import {
 const PerformedSet = new Schema(
     {
         ...ExerciseSetSchema.obj,
-        value: Number,
+        value: String,
+        weight: Number,
     }
 )
 
@@ -45,7 +46,7 @@ export const TrainingSchema: Schema = new Schema(
         startDate: Date,
         endDate: Date,
         routine: RoutineSchema,
-        days: [[TrainingDaySchema]]
+        days: [TrainingDaySchema]
     }
 );
 

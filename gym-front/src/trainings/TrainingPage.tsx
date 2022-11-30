@@ -25,8 +25,8 @@ export const TrainingPage = () => {
         history.push(`/entrenamientos`)
     }
 
-    const onDetailsClick = () => {
-        history.push(`/entrenamientos/${selectedTraining._id}/detalle`);
+    const onContinueClick = () => {
+        history.push(`/entrenamientos/${selectedTraining._id}/seguimiento`);
     }
 
     return (<Container>
@@ -42,7 +42,7 @@ export const TrainingPage = () => {
                 <EntityDetails>
                     {
                         selectedTraining && <TrainingCard training={selectedTraining}
-                                                        onDetailsClick={onDetailsClick}
+                                                        onContinueClick={onContinueClick}
                                                         onRemove={handleRemoveTraining}
                         />
                     }

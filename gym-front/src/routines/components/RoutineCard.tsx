@@ -1,5 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import {Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui-v2';
+import {ActiveIndicator, Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
 import {Routine, RoutineDay} from '../routine.interface';
 import {ExerciseGroupType, renderExerciseGroupType, renderType} from "../routine.utils";
@@ -9,6 +9,7 @@ import {Sets} from "./Sets";
 import {css} from "@emotion/react";
 import {DayHeader} from "./details/DayHeader";
 import {PrincipalDivider} from "./details/PrincipalDivider";
+import {RoutineDays} from "./RoutineDays";
 
 const StyledCard = styled(Card)`
   padding: 0;
@@ -16,10 +17,19 @@ const StyledCard = styled(Card)`
   flex-direction: column;
 `
 
-const Container = styled.div`
+const StyledActiveIndicator = styled(ActiveIndicator)`
+  position: absolute;
+  margin: 0;
+  height: calc(100% + ${({theme}: any) => theme.spacing.lg}px);
+  left: -${({theme}: any) => theme.spacing.md}px;
+  top: -${({theme}: any) => theme.spacing.md}px;
+`
+
+const Container = styled.div<{clickeable: boolean}>`
   overflow-y: auto;
   overflow-x: hidden;
-  
+  position: relative;
+
   display: flex;
   padding: ${({theme}: any) => theme.spacing.md}px;
   gap: ${({theme}: any) => theme.spacing.xs}px;
@@ -28,6 +38,13 @@ const Container = styled.div`
   & > div > p {
     margin: 0;
   }
+  
+    ${({ clickeable }) =>
+        clickeable &&
+        css`
+          cursor: pointer;
+        `}
+  
 `
 
 const Tags = styled.div`
@@ -40,73 +57,12 @@ const Tags = styled.div`
   }
 `
 
-const DaysContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-`
-
-const DayContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-
-  border: ${({theme}: any) => theme.border};
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
-  padding: ${({theme}: any) => theme.spacing.xs}px;
-`
-
-const ExerciseGroupsContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-`
-
-const ExerciseGroupContainer = styled.div<{ type: ExerciseGroupType }>`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-  position: relative;
-
-  & > p {
-    display: none;
-  }
-
-  ${({type, theme}: any) =>
-          type === ExerciseGroupType.SUPER_SET &&
-          css`
-            margin-top: ${theme.spacing.xxs}px;
-            margin-left: -${theme.spacing.xs}px;
-            margin-right: -${theme.spacing.xs}px;
-            border-top: ${theme.border};
-            border-bottom: ${theme.border};
-            padding: ${theme.spacing.xs}px;
-            padding-top: ${theme.spacing.sm}px;
-
-            & > p {
-              display: inherit;
-            }
-          `}
-`
-
-const BorderTitle = styled(Text)`
-  position: absolute;
-  background-color: white;
-  top: -8px;
-`
-
-const ExerciseContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: row;
-`
-
-const StyledSets = styled(Sets)`
-  flex-shrink: 0;
-  margin-left: auto;
-`
-
 const HeaderContainer = styled.div`
+  position: relative;
+  display: flex;
+`
+
+const HeaderContent = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-direction: row;
@@ -116,10 +72,11 @@ const HeaderContainer = styled.div`
   p {
     cursor: pointer;
   }
-  
+
   ${mobileMediaQuery} {
     flex-direction: column;
     align-items: self-start;
+
     & > div {
       margin-left: 0;
     }
@@ -129,60 +86,43 @@ const HeaderContainer = styled.div`
 interface Props {
     routine: Routine;
     onDetailsClick: () => void;
+    onBodyClick?: () => void;
     onRemove: (routine: Routine) => Promise<void>;
     showControlButtons?: boolean;
     className?: string;
+    active?: boolean,
 }
 
 export const RoutineCard = ({
+                                active = false,
                                 routine,
                                 onDetailsClick,
+                                onBodyClick,
                                 showControlButtons = true,
                                 onRemove,
-    className = '',
-}: Props) => {
+                                className = '',
+                            }: Props) => {
     return (<StyledCard className={`routine-card ${className}`}>
-        <Container>
+        <Container onClick={!!onBodyClick ? onBodyClick : undefined} clickeable={!!onBodyClick}>
             <HeaderContainer>
-                <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
-                <Tags>
-                    <MainTag>
-                        {routine.goal}
-                    </MainTag>
-                    <SecondaryTag>
-                        {renderType(routine.type)}
-                    </SecondaryTag>
-                </Tags>
+                <StyledActiveIndicator active={active}/>
+                <HeaderContent>
+                    <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
+                    <Tags>
+                        <MainTag>
+                            {routine.goal}
+                        </MainTag>
+                        <SecondaryTag>
+                            {renderType(routine.type)}
+                        </SecondaryTag>
+                    </Tags>
+                </HeaderContent>
             </HeaderContainer>
             <PrincipalDivider/>
             {
                 routine.description && <Description content={routine.description}/>
             }
-            <DaysContainer>
-                {
-                    routine.days.map((day: RoutineDay, index: number) => <DayContainer key={`day${index}`}>
-                        <DayHeader day={day} index={index} />
-                        <ExerciseGroupsContainer>
-                            {
-                                day.exerciseGroups.map((exerciseGroup) => (
-                                    <ExerciseGroupContainer type={exerciseGroup.type as ExerciseGroupType}>
-                                        <BorderTitle
-                                            size={'xxs'}>{renderExerciseGroupType(exerciseGroup.type)}</BorderTitle>
-                                        {exerciseGroup.exercises.map((exercise) => (
-                                            <ExerciseContainer>
-                                                <Text size={'xs'}>
-                                                    {exercise.base.name}
-                                                </Text>
-                                                <StyledSets sets={exercise.sets}/>
-                                            </ExerciseContainer>
-                                        ))}
-                                    </ExerciseGroupContainer>
-                                ))
-                            }
-                        </ExerciseGroupsContainer>
-                    </DayContainer>)
-                }
-            </DaysContainer>
+            <RoutineDays days={routine.days} />
         </Container>
         <CardFooter editLink={`/rutinas/${routine._id}/editar`}
                     actionText={'Ver detalle'}
@@ -190,6 +130,7 @@ export const RoutineCard = ({
                     showRemoveButton={showControlButtons}
                     onActionClick={onDetailsClick}
                     confirmationRemoveMessage={'¿Estás seguro que querés eliminar la rutina?'}
-                    editTitle={"Editar rutina"} removeTitle={"Eliminar rutina"} onClickRemove={async() => await onRemove(routine)}/>
+                    editTitle={"Editar rutina"} removeTitle={"Eliminar rutina"}
+                    onClickRemove={async () => await onRemove(routine)}/>
     </StyledCard>)
 };

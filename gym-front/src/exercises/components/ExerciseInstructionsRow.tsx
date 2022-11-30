@@ -21,7 +21,6 @@ export const ExerciseInstructionsRow = ({
     children,
     showEmpty,
 }: Props) => {
-    console.log(children)
     return (<Container>
         <Text size={'sm'} weight={'semiBold'}>{title}</Text>
         {!!children && !showEmpty ? children : <Text size={'sm'} color={'fade'}>{emptyText}</Text>}

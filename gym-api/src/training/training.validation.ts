@@ -7,27 +7,51 @@ import {
     routineExerciseSchema,
     routineValidationSchema
 } from "../routine/routine.validation";
+import {staticValidationSchema} from "../static/static.validation";
+import {exerciseValidationSchema} from "../exercise/exercise.validation";
 
 export const checkTrainingExists = checkExistsInUserOrSystem(TrainingModel, 'name');
 export const checkSystemTrainingExists = checkExistsInSystem(TrainingModel, 'name');
 
-const trainingExerciseSetSchema = exerciseSetSchema.concat(Joi.object({
-    value: Joi.number(),
-}))
+const trainingExerciseSetSchema = Joi.object({
+    _id: Joi.string(),
+    quantity: Joi.string().max(10),
+    type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
+    value: Joi.string().allow(''),
+    weight: Joi.number().allow(''),
+})
 
-const trainingExerciseSchema = routineExerciseSchema.concat(Joi.object({
-    nextSet: Joi.string().valid('increase', 'decrease', 'keep'),
+const trainingExerciseSchema = Joi.object({
+    _id: Joi.string(),
+    base: exerciseValidationSchema(true),
+    sets: Joi.array().items(exerciseSetSchema),
+    description: Joi.string().allow('').max(1000),
+    nextSet: Joi.string().allow(null).valid('increase', 'decrease', 'keep'),
     observations: Joi.array().items(Joi.string().max(1000)),
     performedSets: Joi.array().items(trainingExerciseSetSchema),
-}))
+})
 
-const trainingExerciseGroupSchema = exerciseGroupSchema.concat(Joi.object({
+const trainingExerciseGroupSchema = Joi.object({
+    date: Joi.date().allow(null),
+    _id: Joi.string(),
+    type: Joi.string().valid('normal', 'superset'),
+    rest: Joi.number().allow(null),
     exercises: Joi.array().items(trainingExerciseSchema),
-}))
+})
 
-const trainingDaySchema = routineDaySchema.concat(Joi.object({
+const trainingDaySchema = Joi.object({
+    _id: Joi.string(),
+    description: Joi.string().allow('').max(5000),
+    requiredEquipments: Joi.array().items(staticValidationSchema(true)),
+    rest: Joi.object({
+        _id: Joi.string(),
+        time: Joi.number().allow(null),
+        description: Joi.string().allow('').max(1000)
+    }),
+    serieType: Joi.string().valid('conventional', 'rounds'),
+    roundsQuantity: Joi.number(),
     exerciseGroups: Joi.array().items(trainingExerciseGroupSchema),
-}));
+});
 
 const requiredFields = ['name', 'routine'];
 
@@ -38,7 +62,7 @@ const schemaToUpdate = Joi.object({
     startDate: Joi.date(),
     endDate: Joi.date(),
     routine: routineValidationSchema(true),
-    days: Joi.array().items(Joi.array().items(trainingDaySchema)),
+    days: Joi.array().items(trainingDaySchema),
     ...metadataSchema,
     ...timemstampSchema,
 });
