@@ -3,7 +3,7 @@ import {Button, ModalHeader, Text} from '@consus/react-ui-v2';
 import Modal from 'react-modal';
 import styled from '@emotion/styled';
 import {useStatics} from "../../statics/static.hooks";
-import {ExerciseFilters} from "./ExerciseFilters";
+import {ExerciseFilters} from "./ExerciseFilters/ExerciseFilters";
 
 interface Props {
     isOpen: boolean;

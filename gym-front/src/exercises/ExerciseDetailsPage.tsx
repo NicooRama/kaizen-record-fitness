@@ -4,11 +4,9 @@ import {useExercise, useRemoveExercise} from "./exercise.hooks";
 import {Link, useHistory, useParams} from "react-router-dom";
 import {
     ConfirmationPopoverButton,
-    Container,
     Description,
     Divider,
     EditButton,
-    mobileMediaQuery,
     Text,
     TrashButton,
     VerticalDivider
@@ -24,51 +22,18 @@ import {useQueryParamValue} from "../core/router.hooks";
 import {queryParamsObjectToString} from "../core/router.utils";
 import {ExerciseInstructionsRow} from "./components/ExerciseInstructionsRow";
 import {ExerciseDataRow} from "./components/ExerciseDataRow";
-
-const StyledContainer = styled(Container)`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.md}px;
-  flex-direction: column;
-`
-
-const Content = styled.div`
-  display: grid;
-  grid-template-columns: minmax(350px, 1fr) auto 1fr;
-  gap: ${({theme}: any) => theme.spacing.md}px;
-
-  ${mobileMediaQuery} {
-    grid-template-columns: 1fr;
-  }
-`
+import {ExerciseDetailsPageContainer} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
+import {ExerciseDetailsPageContent} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContent";
+import {ExerciseDetailsPageInformation} from "./components/ExerciseDetailsPage/ExerciseDetailsPageInformation";
+import {ExerciseDetailsPageHeader} from './components/ExerciseDetailsPage/ExerciseDetailsPageHeader';
+import {ExerciseDetailsPageSkeleton} from "./components/ExerciseDetailsPage/ExerciseDetailsPageSkeleton";
+import {ExerciseDetailsPageDescriptionRow} from './components/ExerciseDetailsPage/ExerciseDetailsPageDescriptionRow';
 
 const StyledExerciseMedia = styled(ExerciseMedia)`
   .slide {
     display: flex;
     place-items: center;
     place-content: center;
-  }
-`
-
-const Information = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  height: fit-content;
-`
-
-const DescriptionRow = styled.div`
-  display: flex;
-  align-items: baseline;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-
-  p {
-    flex-shrink: 0;
-  }
-
-
-  & > div > p {
-    margin: 0;
   }
 `
 
@@ -79,25 +44,13 @@ const TagsContainer = styled.div`
   flex-wrap: wrap;
 `
 
-const Header = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.sm}px;
-  align-items: center;
-
-  & > div {
-    display: flex;
-    gap: ${({theme}: any) => theme.spacing.xs}px;
-    margin-left: auto;
-  }
-`
-
 const StyledSwitcher = styled(Switcher)`
   margin-bottom: ${({theme}: any) => theme.spacing.xxs}px;
 `
 
 export const ExerciseDetailsPage = () => {
     const {id} = useParams<{ id: string }>();
-    const [exercise] = useExercise(id);
+    const [exercise, loading] = useExercise(id);
     const history = useHistory();
     const viewType = useQueryParamValue('viewType') as 'details' | 'instructions' | undefined;
     const [detailsView, setDetailsView] = useState('details');
@@ -122,10 +75,10 @@ export const ExerciseDetailsPage = () => {
         <>
             {
                 exercise?.description && <>
-                    <DescriptionRow>
+                    <ExerciseDetailsPageDescriptionRow>
                         <Text size={'sm'} weight={'bold'}>Descripción </Text>
                         <Description content={exercise.description}/>
-                    </DescriptionRow>
+                    </ExerciseDetailsPageDescriptionRow>
                     <Divider/>
                 </>
             }
@@ -198,45 +151,44 @@ export const ExerciseDetailsPage = () => {
         </>
     )
 
-    return (<StyledContainer>
-        {
-            exercise && <>
-                <Header>
-                    <Text size={'lg'} weight={'semiBold'}>{exercise.name}</Text>
-                    <div>
+    if (loading) return <ExerciseDetailsPageSkeleton/>
+    if (!exercise) return <></>
 
-                        <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar el ejercicio?'}
-                                                   onAccept={handleRemoveExercise}>
-                            {
-                                ({onClick}) => <TrashButton circle onClick={onClick}/>
-                            }
-                        </ConfirmationPopoverButton>
-                        <Link to={`/ejercicios/${id}/editar`}>
-                            <EditButton circle onClick={() => {
-                            }}
-                                        variant={'secondary'}/>
-                        </Link>
-                    </div>
-                </Header>
-                <Content>
-                    <Information>
-                        <StyledExerciseMedia exercise={exercise}/>
-                    </Information>
-                    <VerticalDivider/>
-                    <Information>
-                        <StyledSwitcher title={'Információn'}
-                                        secondaryTitle={'Instrucciones'}
-                                        onChange={changeDetailsView}
-                                        state={detailsView}
-                                        primary={'details'}
-                                        secondary={'instructions'}
-                        />
-                        {
-                            detailsView === 'details' ? <InformationDetails/> : <InstructionDetails/>
-                        }
-                    </Information>
-                </Content>
-            </>
-        }
-    </StyledContainer>)
+    return (<ExerciseDetailsPageContainer>
+        <ExerciseDetailsPageHeader>
+            <Text size={'lg'} weight={'semiBold'}>{exercise.name}</Text>
+            <div>
+
+                <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar el ejercicio?'}
+                                           onAccept={handleRemoveExercise}>
+                    {
+                        ({onClick}) => <TrashButton circle onClick={onClick}/>
+                    }
+                </ConfirmationPopoverButton>
+                <Link to={`/ejercicios/${id}/editar`}>
+                    <EditButton circle onClick={() => {
+                    }}
+                                variant={'secondary'}/>
+                </Link>
+            </div>
+        </ExerciseDetailsPageHeader>
+        <ExerciseDetailsPageContent>
+            <ExerciseDetailsPageInformation>
+                <StyledExerciseMedia exercise={exercise}/>
+            </ExerciseDetailsPageInformation>
+            <VerticalDivider/>
+            <ExerciseDetailsPageInformation>
+                <StyledSwitcher title={'Információn'}
+                                secondaryTitle={'Instrucciones'}
+                                onChange={changeDetailsView}
+                                state={detailsView}
+                                primary={'details'}
+                                secondary={'instructions'}
+                />
+                {
+                    detailsView === 'details' ? <InformationDetails/> : <InstructionDetails/>
+                }
+            </ExerciseDetailsPageInformation>
+        </ExerciseDetailsPageContent>
+    </ExerciseDetailsPageContainer>)
 };

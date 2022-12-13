@@ -1,13 +1,11 @@
 /** @jsxImportSource @emotion/react */
 import {ActiveIndicator, Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
-import {Routine, RoutineDay} from '../routine.interface';
-import {ExerciseGroupType, renderExerciseGroupType, renderType} from "../routine.utils";
+import {Routine} from '../routine.interface';
+import {renderType} from "../routine.utils";
 import {SecondaryTag} from "../../exercises/components/SecondaryTag";
 import {MainTag} from "../../exercises/components/MainTag";
-import {Sets} from "./Sets";
 import {css} from "@emotion/react";
-import {DayHeader} from "./details/DayHeader";
 import {PrincipalDivider} from "./details/PrincipalDivider";
 import {RoutineDays} from "./RoutineDays";
 

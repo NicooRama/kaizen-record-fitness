@@ -5,16 +5,12 @@ import styled from "@emotion/styled";
 import {Grid} from "../shared/lib/layout";
 import {ExerciseCards} from "./components/ExerciseCards";
 import {useInfiniteExercises} from "./exercise.hooks";
-import {ExerciseFilters} from "./components/ExerciseFilters";
+import {ExerciseFilters} from "./components/ExerciseFilters/ExerciseFilters";
 import {useStatics} from "../statics/static.hooks";
 import {useEffect} from "react";
 import {SkeletonExerciseCards} from "./components/SkeletonExerciseCards";
-import {useHistory} from "react-router-dom";
 import {useInView} from "react-intersection-observer";
 import {usePageHooks} from "../core/page.hooks";
-
-interface Props {
-}
 
 export const Content = styled(Grid({
     columns: '1fr 3fr',
@@ -41,7 +37,7 @@ const EmptyState = styled.div`
   min-height: 250px;
 `
 
-export const ExercisePage = ({}: Props) => {
+export const ExercisePage = () => {
     const [exercises,
         fetching,
         fetchNextPage,

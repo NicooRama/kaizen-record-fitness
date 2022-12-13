@@ -1,10 +1,10 @@
 /** @jsxImportSource @emotion/react */
-import {useSearchedName} from "../exercise.hooks";
+import {useSearchedName} from "../../exercise.hooks";
 import {useEffect, useState} from "react";
-import {scrollToTop, useDebounce} from "../../shared/lib/@consus/react-ui-v2";
-import {queryParamsObjectToString} from "../../core/router.utils";
+import {scrollToTop, useDebounce} from "../../../shared/lib/@consus/react-ui-v2";
+import {queryParamsObjectToString} from "../../../core/router.utils";
 import {useHistory} from "react-router-dom";
-import {useQueryParams} from "../../core/router.hooks";
+import {useQueryParams} from "../../../core/router.hooks";
 import {Input} from "@consus/react-ui-v2";
 
 export const ExerciseFilterName = () => {

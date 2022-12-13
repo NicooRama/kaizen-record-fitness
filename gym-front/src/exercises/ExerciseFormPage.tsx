@@ -13,9 +13,6 @@ export const ExerciseFormPage = ({editMode = false}: Props) => {
     const [exercise, isLoading] = useExercise(id);
 
     return (<Container>
-        {
-            isLoading ? <div></div> :
-                <ExerciseForm exercise={editMode ? exercise : undefined} editMode={editMode} />
-        }
+        <ExerciseForm exercise={editMode ? exercise : undefined} editMode={editMode} loading={isLoading} />
     </Container>)
 };

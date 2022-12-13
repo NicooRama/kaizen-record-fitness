@@ -24,7 +24,7 @@ import {ConventionalExercisesForm} from "./ConventionalExercisesForm";
 import {RoundExercisesForm} from "./RoundExercisesForm";
 import {renderSerieType} from "../../routine.utils";
 import {StandarValidations} from "../../../shared/lib/@consus/react-forms-v2/StandarValidations";
-import {ExerciseFilterName} from "../../../exercises/components/ExerciseFilterName";
+import {ExerciseFilterName} from "../../../exercises/components/ExerciseFilters/ExerciseFilterName";
 
 const Container = styled.div`
   display: flex;

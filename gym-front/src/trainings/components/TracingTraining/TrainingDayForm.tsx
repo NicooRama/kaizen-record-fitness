@@ -1,61 +1,18 @@
-import {Button, Divider, LoaderWrapper, Text} from "@consus/react-ui-v2"
+import {Button, Divider, LoaderWrapper} from "@consus/react-ui-v2"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import PropTypes from 'prop-types';
-import {FormInput, StandardValidations} from "@consus/react-forms-v2";
 import styled from '@emotion/styled';
 import {TrainingDay} from "../../training.interface";
-import {ExerciseGroupType, renderExerciseGroupType} from "../../../routines/routine.utils";
-import {css} from "@emotion/react";
-import {Sets} from "../../../routines/components/Sets";
-import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
+import {ExerciseGroupType} from "../../../routines/routine.utils";
 import {TrainingNormalExerciseGroupForm} from "./TrainingNormalExerciseGroupForm";
-import { clone } from "../../../shared/lib/@consus/js-utils/ObjectUtils";
+import {clone} from "../../../shared/lib/@consus/js-utils/ObjectUtils";
+import {TrainingSuperSetExerciseGroupForm} from "./TrainingSuperSetExerciseGroupForm";
 
 /** @jsxImportSource @emotion/react */
 const Container = styled.div`
   display: grid;
   grid-template-columns: 1fr;
   grid-gap: ${({theme}: any) => theme.spacing.md}px;
-`
-
-const ExerciseGroupContainer = styled.div<{ type: ExerciseGroupType }>`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-  position: relative;
-
-  & > p {
-    display: none;
-  }
-
-  ${({type, theme}: any) =>
-          type === ExerciseGroupType.SUPER_SET &&
-          css`
-            margin-top: ${theme.spacing.xxs}px;
-            margin-left: -${theme.spacing.xs}px;
-            margin-right: -${theme.spacing.xs}px;
-            border-top: ${theme.border};
-            border-bottom: ${theme.border};
-            padding: ${theme.spacing.xs}px;
-            padding-top: ${theme.spacing.sm}px;
-
-            & > p {
-              display: inherit;
-            }
-          `}
-`
-
-const BorderTitle = styled(Text)`
-  position: absolute;
-  background-color: white;
-  top: -8px;
-`
-
-const ExerciseContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: row;
 `
 
 const ExerciseGroupsContainer = styled.div`
@@ -92,6 +49,16 @@ export const TrainingDayForm = ({
         setSubmitting(false);
     }
 
+    const showDivider = (exerciseGroupIndex: number) => {
+        const exerciseGroups = day.exerciseGroups;
+        const nextGroup = exerciseGroups[exerciseGroupIndex + 1];
+        if (exerciseGroups[exerciseGroupIndex].type === ExerciseGroupType.SUPER_SET) return false;
+        if (exerciseGroups.length - 1 === exerciseGroupIndex) return false;
+        if (nextGroup && nextGroup.type === ExerciseGroupType.SUPER_SET) return false;
+
+        return true;
+    }
+
     return <Formik
         initialValues={clone(day)}
         validationSchema={validationSchema()}
@@ -111,9 +78,11 @@ export const TrainingDayForm = ({
                                     {
                                         exerciseGroup.type === 'normal' ? <TrainingNormalExerciseGroupForm
                                             name={`exerciseGroups.${exerciseGroupIndex}`}
-                                            exerciseGroup={exerciseGroup}/> : <div></div>
+                                            exerciseGroup={exerciseGroup}/> : <TrainingSuperSetExerciseGroupForm
+                                            name={`exerciseGroups.${exerciseGroupIndex}`}
+                                            exerciseGroup={exerciseGroup}/>
                                     }
-                                    <Divider />
+                                    {showDivider(exerciseGroupIndex) && <Divider/>}
                                 </>
                             ))
                         }

@@ -1,14 +1,22 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {Link, useHistory, useParams} from "react-router-dom";
+import {Link, useParams} from "react-router-dom";
 import {useSelectedRoutine} from "./routine.hooks";
-import {Card, Container, Description, Divider, EditButton, mobileMediaQuery, Text, VerticalDivider} from "@consus/react-ui-v2";
+import {
+    Card,
+    Container,
+    Description,
+    Divider,
+    EditButton,
+    mobileMediaQuery,
+    Text,
+    VerticalDivider
+} from "@consus/react-ui-v2";
 import {MainTag} from "../exercises/components/MainTag";
 import {SecondaryTag} from "../exercises/components/SecondaryTag";
 import {ExerciseGroupType, renderExerciseGroupType, renderType} from "./routine.utils";
-import { RoutineDay } from './routine.interface';
+import {RoutineDay} from './routine.interface';
 import {DayHeader} from "./components/details/DayHeader";
-import { byName } from '@consus/js-utils';
 import {toName} from "../statics/static.utils";
 import {PrincipalDivider} from "./components/details/PrincipalDivider";
 import {Sets} from "./components/Sets";

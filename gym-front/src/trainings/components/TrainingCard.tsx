@@ -1,11 +1,7 @@
 /** @jsxImportSource @emotion/react */
-import {Button, Card, CardFooter, Collapse, Description, Divider, mobileMediaQuery, Text} from '@consus/react-ui-v2';
+import {Card, CardFooter, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
 import {Training} from '../training.interface';
-import {css} from "@emotion/react";
-import {RoutineDays} from "../../routines/components/RoutineDays";
-import { useHistory } from 'react-router-dom';
-import {isMiddleClick} from "../../shared/lib/@consus/js-utils/EventUtils";
 import {RoutineDaysCollapse} from "../../routines/components/RoutineDaysCollapse";
 
 const StyledCard = styled(Card)`

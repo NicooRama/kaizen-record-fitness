@@ -1,0 +1,153 @@
+/** @jsxImportSource @emotion/react */
+import styled from '@emotion/styled';
+import {TrainingExercise, TrainingExerciseGroup} from "../../training.interface";
+import {useSwitchView} from "./useSwitchView";
+import {FieldArray, getIn} from "formik";
+import {Divider, fontAwesomeToIcon, Icon, mobileMediaQuery, Text} from "@consus/react-ui-v2";
+import {ExerciseContent} from "../../../routines/components/RoutineForm/containers/ExerciseContent";
+import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
+import {Link} from "react-router-dom";
+import {exerciseFormViews, SwitchFormViewButton} from "./SwitchFormViewButton";
+import {ExerciseMediaContainer} from "./ExerciseMediaContainer";
+import {TrainingExerciseInstructions} from "./TrainingExerciseInstructions";
+import {ExerciseControlHeader} from "./ExerciseControlHeader";
+import {RestDescription} from "./RestDescription";
+import {Sets} from "../../../routines/components/Sets";
+import {PerformedSetsForm} from "./PerformedSetsForm";
+import {NextTimeForm} from "./NextTimeForm";
+import {getNames} from "./tracingTraining.utils";
+import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
+
+const Container = styled.div`
+  border-top: ${({theme}: any) => theme.border};
+  border-bottom: ${({theme}: any) => theme.border};
+  border-color: ${({theme}: any) => theme.colors.primary.normal};
+  margin: 0 -${({theme}: any) => theme.spacing.md}px;
+  padding: ${({theme}: any) => theme.spacing.xs}px ${({theme}: any) => theme.spacing.md}px;
+  padding-top: ${({theme}: any) => theme.spacing.sm}px;
+  margin-top: ${({theme}: any) => theme.spacing.sm}px;
+  position: relative;
+`
+
+const ExerciseHeader = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+
+  a {
+    text-decoration: none;
+  }
+
+  & button {
+    margin-left: auto;
+  }
+`
+
+const ExerciseViewContainer = styled.div`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  flex-direction: column;
+
+  & > button {
+    margin-left: auto;
+
+    ${mobileMediaQuery} {
+      margin-left: 0;
+    }
+  }
+`
+
+const ExercisesContainer = styled.div`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  flex-direction: column;
+`
+
+const ExerciseViewOptionContainer = styled.div`
+  display: flex;
+  gap: ${({theme}: any) => theme.spacing.xs}px;
+  flex-direction: column;
+`
+
+const Title = styled.div`
+  border: ${({theme}: any) => theme.border};
+  border-radius: ${({theme}: any) => theme.borderRadius}px;
+  border-color: ${({theme}: any) => theme.colors.primary.normal};
+  background-color: white;
+  display: flex;
+  flex-direction: row;
+  gap: ${({theme}: any) => theme.spacing.xxs}px;
+  align-items: center;
+  width: fit-content;
+  padding: ${({theme}: any) => theme.spacing.xxs}px;
+  position: absolute;
+  top: -${({theme}: any) => theme.spacing.md}px;
+  left: ${({theme}: any) => theme.spacing.md}px;
+`
+
+
+interface Props {
+    name: string;
+    exerciseGroup: TrainingExerciseGroup;
+}
+
+export const TrainingSuperSetExerciseGroupForm = ({name, exerciseGroup}: Props) => {
+    const [exerciseView, changeExerciseView] = useSwitchView(exerciseFormViews, exerciseFormViews.form);
+
+    return (<Container>
+        <Title>
+            <Text size='xs'>Super serie</Text>
+            <Icon icon={fontAwesomeToIcon(faFireAlt)} width={12} height={12}/>
+        </Title>
+        <FieldArray name={`${name}.exercises`}>
+            {
+                ({form: {values}, push: pushExercise, remove: removeExercise, move: moveExercise}) => (
+                    <ExercisesContainer>
+                        {
+                            getIn(values, `${name}.exercises`).map((exercise: TrainingExercise, exerciseIndex: number) => {
+                                const baseExercise = exercise.base;
+                                const {
+                                    performedSetsName,
+                                    nextSetName,
+                                } = getNames(name, exerciseIndex);
+                                return (
+                                    <>
+                                        <ExerciseHeader>
+                                            <Link to={`/ejercicios/${baseExercise._id}`}>
+                                                <Text size={'sm'} weight={'semiBold'}>{baseExercise.name}</Text>
+                                            </Link>
+                                            <SwitchFormViewButton type={'button'} icon={exerciseView.icon}
+                                                                  onClick={changeExerciseView}
+                                                                  variant={'tertiary'}>{exerciseView.text}</SwitchFormViewButton>
+                                        </ExerciseHeader>
+                                        <ExerciseContent>
+                                            <ExerciseMediaContainer>
+                                                <ExerciseMedia exercise={baseExercise}/>
+                                            </ExerciseMediaContainer>
+                                            <ExerciseViewContainer>
+                                                <ExerciseViewOptionContainer>
+                                                    {
+                                                        exerciseView.id === 'form' ? <>
+                                                                <ExerciseControlHeader>
+                                                                    <RestDescription rest={exerciseGroup.rest}/>
+                                                                    <Sets size={'sm'} sets={exercise.sets}/>
+                                                                </ExerciseControlHeader>
+                                                                <PerformedSetsForm name={performedSetsName}/>
+                                                                <NextTimeForm name={nextSetName}/>
+                                                            </> :
+                                                            <TrainingExerciseInstructions trainingExercise={exercise}/>
+                                                    }
+                                                </ExerciseViewOptionContainer>
+                                            </ExerciseViewContainer>
+                                        </ExerciseContent>
+                                        {getIn(values, `${name}.exercises`).length - 1 !== exerciseIndex && <Divider />}
+                                    </>
+                                )
+                            })
+                        }
+                    </ExercisesContainer>
+                )
+            }
+        </FieldArray>
+    </Container>)
+};

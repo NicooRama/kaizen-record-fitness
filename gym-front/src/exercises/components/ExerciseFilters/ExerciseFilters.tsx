@@ -1,7 +1,7 @@
 /** @jsxImportSource @emotion/react */
 import {Button, CheckOptionsSelector, Collapse, RadioButtonGroup} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
-import {Static} from '../../statics/static.interfaces';
+import {Static} from '../../../statics/static.interfaces';
 import {
     useSelectedAction,
     useSelectedGroup,
@@ -9,40 +9,17 @@ import {
     useSelectedMuscles,
     useSelectedRequiredEquipments,
     useSelectedSecondaryMuscles
-} from "../exercise.hooks";
-import {byName, toName} from "../../statics/static.utils";
+} from "../../exercise.hooks";
+import {byName, toName} from "../../../statics/static.utils";
 import {useHistory} from "react-router-dom";
-import {useQueryParams} from "../../core/router.hooks";
-import {queryParamsObjectToString} from "../../core/router.utils";
-import {scrollToTop} from '../../shared/lib/@consus/react-ui-v2';
+import {useQueryParams} from "../../../core/router.hooks";
+import {queryParamsObjectToString} from "../../../core/router.utils";
+import {scrollToTop} from '../../../shared/lib/@consus/react-ui-v2';
 import {ExerciseFilterName} from "./ExerciseFilterName";
-
-const Container = styled.div`
-  display: grid;
-  grid-template-rows: min-content;
-  grid-gap: ${({theme}: any) => theme.spacing.md}px;
-  height: fit-content;
-`
-
-const ClearButton = styled(Button)`
-  width: fit-content;
-`
-ClearButton.defaultProps = {
-    variant: 'secondary',
-}
-
-const FiltersCollapse = ({title, children, initialOpen = false}: any) => (
-    <Collapse title={title} titleProps={{size: 'xs', weight: 'semiBold'} as any} initialOpen={initialOpen}>
-        {children}
-    </Collapse>
-)
-
-const FiltersContainer = styled.div`
-  padding-top: ${({theme}: any) => theme.spacing.xs}px;
-  display: flex;
-  flex-direction: column;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-`
+import { ExerciseFiltersContainer } from './ExerciseFiltersContainer';
+import { FiltersCollapse } from './FiltersCollapse';
+import { FiltersContainer } from './FiltersContainer';
+import { CleanButton } from './CleanButton';
 
 interface Props {
     modalities: Static[];
@@ -113,7 +90,7 @@ export const ExerciseFilters = ({
 
     const checkOptionComparator = (option: any) => ((selected: any) => selected.name === option.name);
 
-    return (<Container>
+    return (<ExerciseFiltersContainer>
         <ExerciseFilterName />
         <FiltersCollapse title={'Modalidad'} initialOpen={initialOpenGroups}>
             <FiltersContainer>
@@ -139,7 +116,7 @@ export const ExerciseFilters = ({
                                       render={"name"}
                                       comparator={checkOptionComparator}
                                       onChange={onCheckChange('muscles', '|')}/>
-                <ClearButton onClick={() => clearFilterGroup('muscles')}>Limpiar</ClearButton>
+                <CleanButton onClick={() => clearFilterGroup('muscles')}>Limpiar</CleanButton>
             </FiltersContainer>
         </FiltersCollapse>
         <FiltersCollapse title={'Músculos secundarios'} initialOpen={initialOpenGroups}>
@@ -149,7 +126,7 @@ export const ExerciseFilters = ({
                                       render={"name"}
                                       comparator={checkOptionComparator}
                                       onChange={onCheckChange('secondaryMuscles', '|')}/>
-                <ClearButton onClick={() => clearFilterGroup('secondaryMuscles')}>Limpiar</ClearButton>
+                <CleanButton onClick={() => clearFilterGroup('secondaryMuscles')}>Limpiar</CleanButton>
             </FiltersContainer>
         </FiltersCollapse>
         <FiltersCollapse title={'Acción'} initialOpen={initialOpenGroups}>
@@ -167,8 +144,8 @@ export const ExerciseFilters = ({
                                       render={"name"}
                                       comparator={checkOptionComparator}
                                       onChange={onCheckChange('requiredEquipments', '|')}/>
-                <ClearButton onClick={() => clearFilterGroup('requiredEquipments')}>Limpiar</ClearButton>
+                <CleanButton onClick={() => clearFilterGroup('requiredEquipments')}>Limpiar</CleanButton>
             </FiltersContainer>
         </FiltersCollapse>
-    </Container>)
+    </ExerciseFiltersContainer>)
 };

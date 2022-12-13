@@ -18,7 +18,7 @@ const trainingExerciseSetSchema = Joi.object({
     quantity: Joi.string().max(10),
     type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
     value: Joi.string().allow(''),
-    weight: Joi.number().allow(''),
+    weight: Joi.number().allow(null, ''),
 })
 
 const trainingExerciseSchema = Joi.object({

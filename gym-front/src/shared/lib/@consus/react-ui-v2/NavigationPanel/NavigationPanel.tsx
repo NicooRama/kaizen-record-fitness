@@ -1,21 +1,11 @@
 import {Button, Divider, LoaderWrapper, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import styled from "@emotion/styled";
+import {NavigationButtonsContainer} from "./NavigationButtonsContainer";
 
 /** @jsxImportSource @emotion/react */
 
 const Container = styled.div`
   margin-bottom: ${({theme}: any) => theme.spacing.lg}px;
-`
-
-const NavigationButtons = styled.div`
-  display: grid;
-  grid-template-columns: 200px auto 200px;
-  align-items: center;
-
-  ${mobileMediaQuery} {
-    grid-template-columns: 1fr;
-    grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  }
 `
 
 const NavigationDivider = styled(Divider as any)`
@@ -77,7 +67,7 @@ export const NavigationPanel = ({
                                 }: Props) => {
     return (<Container>
         <NavigationDivider/>
-        <NavigationButtons>
+        <NavigationButtonsContainer>
             <PrevButton onClick={onBack} disabled={!showPrev}>{prevText}</PrevButton>
             <StepsText size={'xs'}>Paso {actualStep} de {totalSteps}</StepsText>
             <StyledLoaderWrapper loading={isSubmitting} size={32}>
@@ -85,6 +75,6 @@ export const NavigationPanel = ({
                     {nextText}
                 </NextButton>
             </StyledLoaderWrapper>
-        </NavigationButtons>
+        </NavigationButtonsContainer>
     </Container>)
 };

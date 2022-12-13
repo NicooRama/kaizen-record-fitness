@@ -4,7 +4,7 @@ import {Stepper} from '../../../shared/lib/@consus/react-ui-v2/Stepper/Stepper';
 import {Form, Formik} from 'formik';
 import {basicDataValidationSchema, ExerciseBasicDataForm} from "./ExerciseBasicDataForm";
 import {useStatics} from "../../../statics/static.hooks";
-import {NavigationPanel} from "../../../shared/lib/@consus/react-ui-v2/NavigationPanel";
+import {NavigationPanel} from "../../../shared/lib/@consus/react-ui-v2/NavigationPanel/NavigationPanel";
 import {ExerciseMediasForm, mediaValidationSchema} from "./ExerciseMediasForm";
 import {
     additionalInformationValidationSchema,
@@ -16,6 +16,7 @@ import {Exercise} from '../../exercise.interface';
 import {byId} from '@consus/js-utils';
 import {bySomeId} from '../../../shared/lib/@consus/js-utils/FuncUtils';
 import {useSteps} from '../../../shared/lib/@consus/react-forms-v2/useSteps';
+import {ExerciseFormSkeleton} from "./ExerciseFormSkeleton";
 
 const Container = styled.div`
   display: grid;
@@ -26,6 +27,7 @@ const Container = styled.div`
 interface Props {
     exercise?: Exercise;
     editMode?: boolean;
+    loading: boolean;
 }
 
 const initialValues = ({
@@ -76,6 +78,7 @@ const initialValues = ({
 export const ExerciseForm = ({
                                  exercise,
                                  editMode,
+                                 loading,
                              }: Props) => {
     const {
         modalities,
@@ -158,7 +161,7 @@ export const ExerciseForm = ({
 
     const handleSubmit = async (values: any, {setTouched, setSubmitting}: any) => {
         if (isLastStep) {
-            if(!editMode) {
+            if (!editMode) {
                 await saveExercise(values);
             } else {
                 await updateExercise(values);
@@ -170,6 +173,8 @@ export const ExerciseForm = ({
             setSubmitting(false);
         }
     }
+
+
 
     return (<Container>
         <Formik initialValues={initialValues({
@@ -188,18 +193,20 @@ export const ExerciseForm = ({
             {({isSubmitting}) => (
                 <Container>
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
-                    <Form>
-                        <Container>
-                            {step}
-                            <NavigationPanel showPrev={isFirstStep}
-                                             actualStep={activeStep}
-                                             totalSteps={stepsCount}
-                                             isSubmitting={isSubmitting}
-                                             onBack={goBack}
-                                             nextText={isLastStep ? 'Guardar' : 'Siguiente'}
-                            />
-                        </Container>
-                    </Form>
+                    {
+                        (loading) ? <ExerciseFormSkeleton /> : <Form>
+                            <Container>
+                                {step}
+                                <NavigationPanel showPrev={isFirstStep}
+                                                 actualStep={activeStep}
+                                                 totalSteps={stepsCount}
+                                                 isSubmitting={isSubmitting}
+                                                 onBack={goBack}
+                                                 nextText={isLastStep ? 'Guardar' : 'Siguiente'}
+                                />
+                            </Container>
+                        </Form>
+                    }
                 </Container>
             )}
         </Formik>

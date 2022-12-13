@@ -1,5 +1,20 @@
 import {ExerciseGroup, RoutineDay, RoutineExercise} from "../routines/routine.interface";
-import {TrainingDay} from "./training.interface";
+import {PerformedSet, Training, TrainingDay} from "./training.interface";
+
+export const splitDaysInWeeks = (training: Training) => {
+    const totalDays = training?.routine?.days.length;
+    const weeks = [];
+
+    if(totalDays === 0) return [];
+
+    const weekSize = totalDays;
+    for (let i = 0; i < training.days.length; i += weekSize) {
+        const week = training.days.slice(i, i + weekSize);
+        weeks.push(week)
+    }
+
+    return weeks;
+}
 
 export const createTrainingDays = (routineDay: RoutineDay[]) => {
     return routineDay.map(createTrainingDay);
@@ -23,6 +38,14 @@ export const createTrainingDay = (routineDay: RoutineDay): TrainingDay => {
         }
     ));
     return day;
+}
+
+export const createPerformedSet = (example: PerformedSet) => {
+    return {
+        ...example,
+        value: '',
+        weight: '',
+    };
 }
 
 export enum NextSet {
