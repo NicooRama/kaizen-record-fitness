@@ -4,12 +4,13 @@ import {useQueryParams, useQueryParamValue} from "../core/router.hooks";
 import {Static} from "../statics/static.interfaces";
 import {RoutineService} from "./routine.service";
 import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js-utils/ObjectUtils";
-import {ObjectUtils} from "@consus/js-utils";
+import {byId, ObjectUtils} from "@consus/js-utils";
 import {Routine} from "./routine.interface";
 import {AxiosResponse} from "axios";
 import {useHistory} from "react-router-dom";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {RoutineMessages} from "./routine.messages";
+import {updateById} from "@consus/js-utils";
 
 const key = 'routines';
 
@@ -54,13 +55,22 @@ export const useRemoveRoutine = (): [(id: string) => Promise<AxiosResponse>, boo
 }
 
 export const useUpdateRoutine = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
+    const {name} = useQueryParams();
+    const filters: any = deleteUndefinedProps({
+        name: name || undefined,
+    });
+
     const queryClient = useQueryClient();
     const history = useHistory();
     const mutation = useMutation(RoutineService.update, {
         onSuccess: async (res) => {
             const routine = res.data.data;
-            queryClient.invalidateQueries(key);
+            //TODO: buscar metodo que invalide todas las queries que empiecen con la key
+            await queryClient.cancelQueries([key, {filters}])
             queryClient.invalidateQueries([key, routine._id]);
+            queryClient.setQueryData([key, {filters}], (routines: Routine[] = []) => {
+                return updateById(routines, routine, routine._id);
+            })
             history.push(`/rutinas/${routine._id}`);
         },
         onError: async(error: any) => {

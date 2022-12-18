@@ -26,6 +26,7 @@ export interface TrainingExerciseGroup extends ExerciseGroup {
 }
 
 export interface TrainingDay extends RoutineDay{
+    _id?: string;
     date: Date;
     exerciseGroups: TrainingExerciseGroup[];
 }

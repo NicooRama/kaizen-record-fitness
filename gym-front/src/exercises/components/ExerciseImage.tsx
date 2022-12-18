@@ -57,6 +57,7 @@ export const ExerciseImage = ({image, name, className}: Props) => {
                      alt={name}
                      onLoad={() => setImageLoaded(true)}
                      onError={() => setImageLoaded(false)}
+                     onClick={() => console.log('cliick')}
         >
         </StyledImage>
     </Container>)

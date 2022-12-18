@@ -4,16 +4,13 @@ import {useSelectedTraining, useUpdateTraining} from "./training.hooks";
 import {useParams} from "react-router-dom";
 import {Collapse, Container, Divider, PlusButton, Text} from '@consus/react-ui-v2';
 import {RoutineDaysCollapse} from "../routines/components/RoutineDaysCollapse";
-import {createTrainingDays, splitDaysInWeeks} from "./training.utils";
+import {createTrainingDays, getPreviousDays, splitDaysInWeeks} from "./training.utils";
 import {clone} from '../shared/lib/@consus/js-utils/ObjectUtils';
 import {TrainingDay} from "./training.interface";
 import {TracingDay} from "./components/TracingTraining/TracingDay";
-
-const Content = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({theme}: any) => theme.spacing.sm}px;
-`
+import {WeekTitleSkeleton} from "./components/WeekTitleSkeleton";
+import { TracingTrainingPageContent } from './components/TracingTrainingPage/TracingTrainingPageContent';
+import {TracingTrainingPageSkeleton} from "./components/TracingTrainingPage/TracingTrainingPageSkeleton";
 
 const StyledRoutineDaysCollapse = styled(RoutineDaysCollapse)`
   background-color: white;
@@ -23,7 +20,7 @@ const StyledPlusButton = styled(PlusButton)`
   width: fit-content;
 `
 
-const TracingDayContainer = styled(Content)`
+const TracingDayContainer = styled(TracingTrainingPageContent)`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;
 
 `
@@ -50,7 +47,7 @@ const WeekHeader = ({weekIndex}: { weekIndex: number }) => (
 
 export const TracingTrainingPage = () => {
     const params = useParams<{ id: string }>();
-    const [training, loading] = useSelectedTraining(params.id);
+    const [training, loading, fetching] = useSelectedTraining(params.id);
     const [updateTraining, updating] = useUpdateTraining(false);
 
     const addCyclicDays = async () => {
@@ -65,13 +62,15 @@ export const TracingTrainingPage = () => {
         await updateTraining(updatedTraining);
     }
 
+    if(loading) return <TracingTrainingPageSkeleton />;
+
     if (!training) return <div></div>;
 
     const weeks = splitDaysInWeeks(training);
     const daysPerWeek = training?.routine?.days.length;
 
     return (<Container>
-        <Content>
+        <TracingTrainingPageContent>
             <Text size={'sm'} weight={'semiBold'}>{training.name}</Text>
             <StyledRoutineDaysCollapse routine={training.routine}/>
             <StyledPlusButton variant={'secondary'} onClick={addCyclicDays}>Agregar semana</StyledPlusButton>
@@ -82,7 +81,9 @@ export const TracingTrainingPage = () => {
                             <TracingDayContainer>
                                 {
                                     week.map((trainingDay: TrainingDay, dayIndex: number) => (
-                                        <TracingDay trainingDay={trainingDay} index={dayIndex}
+                                        <TracingDay previousDays={getPreviousDays(training.days, trainingDay)}
+                                                    trainingDay={trainingDay}
+                                                    index={dayIndex}
                                                     saveDay={saveDay(dayIndex + (weekIndex * daysPerWeek))}/>
                                     ))
                                 }
@@ -91,6 +92,7 @@ export const TracingTrainingPage = () => {
                     </WeekContainer>
                 ))
             }
-        </Content>
+            { (updating || fetching) && <WeekTitleSkeleton /> }
+        </TracingTrainingPageContent>
     </Container>)
 };

@@ -89,11 +89,11 @@ export const useTrainings = () => {
 }
 
 export const useSelectedTraining = (id: string) => {
-    const {data, isLoading} = useQuery([key, id], () => {
+    const {data, isLoading, isFetching } = useQuery([key, id], () => {
         if (!id) return Promise.resolve(null)
         return TrainingService.find(id)
     });
-    return [data, isLoading]
+    return [data, isLoading, isFetching]
 }
 
 export const useSearchedName = () => {

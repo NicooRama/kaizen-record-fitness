@@ -9,13 +9,10 @@ interface Props {
 }
 
 export const RoutineFormPage = ({editMode = false}: Props) => {
-    const {id} = useParams<{id: string}>();
+    const {id} = useParams<{ id: string }>();
     const [routine, isLoading] = useRoutine(id);
 
     return (<Container>
-        {
-            isLoading ? <div></div> :
-                <RoutineForm routine={editMode ? routine : undefined} editMode={editMode}/>
-        }
+        <RoutineForm routine={editMode ? routine : undefined} editMode={editMode} loading={isLoading}/>
     </Container>)
 };

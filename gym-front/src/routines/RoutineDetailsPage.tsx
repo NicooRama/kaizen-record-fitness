@@ -21,40 +21,10 @@ import {toName} from "../statics/static.utils";
 import {PrincipalDivider} from "./components/details/PrincipalDivider";
 import {Sets} from "./components/Sets";
 import {ExerciseMedia} from "../exercises/components/ExerciseMedia";
-
-const Tags = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-wrap: wrap;
-
-  button {
-    padding: ${({theme}: any) => theme.spacing.xxs}px;
-  }
-`
-
-const Header = styled.div`
-  display: flex;
-  grid-template-columns: 1fr auto;
-  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
-  align-items: center;
-  
-  & > div {
-    display: flex;
-    gap: ${({theme}: any) => theme.spacing.sm}px;
-    flex-direction: column;
-  }
-  
-  & > a {
-    margin-left: auto;
-    height: fit-content;
-  }
-`
-
-const Content = styled.div`
-    display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
-`
+import { RoutineDetailsHeader } from './components/RoutineDetailsPage/RoutineDetailsHeader';
+import {RoutineDetailsTags} from "./components/RoutineDetailsPage/RoutineDetailsTags";
+import { RoutineDetailsContent } from './components/RoutineDetailsPage/RoutineDetailsContent';
+import {RoutineDetailsPageSkeleton} from "./components/RoutineDetailsPage/RoutineDetailsPageSkeleton";
 
 const DaysContainer = styled.div`
   display: flex;
@@ -182,28 +152,29 @@ interface Props {
 
 export const RoutineDetailsPage = ({}: Props) => {
     const {id} = useParams<{ id: string }>();
-    const [routine] = useSelectedRoutine(id);
+    const [routine, loading] = useSelectedRoutine(id);
 
+    if (loading) return <RoutineDetailsPageSkeleton />;
     if (!routine) return <div></div>;
 
     return (<Container>
-        <Content>
-            <Header>
+        <RoutineDetailsContent>
+            <RoutineDetailsHeader>
                 <div>
                     <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
-                    <Tags>
+                    <RoutineDetailsTags>
                         <MainTag>
                             {routine.goal}
                         </MainTag>
                         <SecondaryTag>
                             {renderType(routine.type)}
                         </SecondaryTag>
-                    </Tags>
+                    </RoutineDetailsTags>
                 </div>
                 <Link to={`/rutinas/${routine._id}/editar`}>
                     <EditButton onClick={() => {}} circle variant={'secondary'}/>
                 </Link>
-            </Header>
+            </RoutineDetailsHeader>
             <Divider />
             {
                 routine.description && <Card>
@@ -218,12 +189,12 @@ export const RoutineDetailsPage = ({}: Props) => {
                         {
                             day.requiredEquipments?.length > 0 && <RequiredEquipments>
                                 <Text size={'xs'}>Vas a necesitar:</Text>
-                                <Tags>
+                                <RoutineDetailsTags>
                                     {
                                         day.requiredEquipments.sort((a, b) => a.name.localeCompare(b.name))
                                             .map((requiredEquipment, requiredIndex) => <SecondaryTag key={`day${index}equipment${requiredIndex}`}>{toName(requiredEquipment)}</SecondaryTag>)
                                     }
-                                </Tags>
+                                </RoutineDetailsTags>
                             </RequiredEquipments>
                         }
                         {day.description && <Text size={'sm'}>{day.description}</Text>}
@@ -268,6 +239,6 @@ export const RoutineDetailsPage = ({}: Props) => {
                     </DayContainer>)
                 }
             </DaysContainer>
-        </Content>
+        </RoutineDetailsContent>
     </Container>)
 };

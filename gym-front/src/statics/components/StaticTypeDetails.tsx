@@ -14,7 +14,7 @@ interface Props {
 }
 
 const Header = styled.div`
-    display: flex;
+  display: flex;
   gap: ${({theme}: any) => theme.spacing.xxs}px;
   flex-direction: row;
   align-items: baseline;
@@ -22,13 +22,18 @@ const Header = styled.div`
 
 //TOOD: pasar a libreria
 const StyledSubstractButton = styled(SubstractButton)`
-    &.circle.mini {
-      padding: 3px 3.75px;
-    }
+  &.circle.mini {
+    padding: 3px 3.75px;
+  }
 `
 
 const Container = Grid({gap: 'sm'});
 const ValuesContainer = Grid({gap: 'xs'});
+const Values = styled(Grid({gap: 'xs'}))`
+  max-height: 536px;
+  overflow-y: auto;
+`;
+
 const StaticValueContainer = Grid({
     columns: '1fr auto',
     gap: 'xs',
@@ -53,19 +58,21 @@ export const StaticTypeDetails = ({
             {staticType.description && <Text size={'sm'}>{staticType.description}</Text>}
             <ValuesContainer>
                 <Text size={'sm'} weight={'semiBold'}>Valores</Text>
-                {
-                    staticType.values?.map((value: Static) => <StaticValueContainer>
-                        <Text size={'sm'}>{value.name}</Text>
-                        <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar este valor?'}
-                                                   positions={['left', 'bottom', 'top', 'right']}
-                                                   onAccept={() => onRemoveStaticValue(value)}>
-                            {
-                                ({onClick}) => <StyledSubstractButton circle mini onClick={onClick} />
-                            }
-                        </ConfirmationPopoverButton>
-                    </StaticValueContainer>)
-                }
-                <StaticValueForm onSubmit={handleStaticValueSubmit} />
+                <Values>
+                    {
+                        staticType.values?.map((value: Static) => <StaticValueContainer>
+                            <Text size={'sm'}>{value.name}</Text>
+                            <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar este valor?'}
+                                                       positions={['left', 'bottom', 'top', 'right']}
+                                                       onAccept={() => onRemoveStaticValue(value)}>
+                                {
+                                    ({onClick}) => <StyledSubstractButton circle mini onClick={onClick}/>
+                                }
+                            </ConfirmationPopoverButton>
+                        </StaticValueContainer>)
+                    }
+                </Values>
+                <StaticValueForm onSubmit={handleStaticValueSubmit}/>
             </ValuesContainer>
         </Container>
     </Card>)

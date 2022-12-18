@@ -61,15 +61,17 @@ const initialValues = ({
             steps: [],
         }
     }
+
     const formExercise = {
         ...exercise,
         mainMuscle: muscles.find(byId(exercise.mainMuscle)),
         group: groups.find(byId(exercise.group)),
         secondaryMuscles: secondaryMuscles.filter(bySomeId(exercise.secondaryMuscles)),
-        action: exercise.action ? actions.find(byId(exercise.action)) : '',
+        action: exercise.action ? actions.find(byId(exercise.action)) : null,
         plans: plans.filter(bySomeId(exercise.plans)),
         requiredEquipments: equipments.filter(bySomeId(exercise.requiredEquipments)),
         modalities: modalities.filter(bySomeId(exercise.modalities)),
+        howTo: exercise.howTo || {shouldDo: [],shouldNotDo: []}
     }
 
     return formExercise;
@@ -194,7 +196,7 @@ export const ExerciseForm = ({
                 <Container>
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
                     {
-                        (loading) ? <ExerciseFormSkeleton /> : <Form>
+                        loading ? <ExerciseFormSkeleton /> : <Form>
                             <Container>
                                 {step}
                                 <NavigationPanel showPrev={isFirstStep}

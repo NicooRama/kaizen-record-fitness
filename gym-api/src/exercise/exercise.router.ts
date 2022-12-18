@@ -22,10 +22,10 @@ exerciseRouter.use(validateToken);
 
 exerciseRouter.get('/:id', [
     parseQueryParams,
-    validateOwnershipOrSystem(ExerciseModel)
+    // validateOwnershipOrSystem(ExerciseModel)
 ], exerciseController.find);
 
-//corregir para q muestro los del usuario o los del sistema
+//TODO: corregir para q muestro los del usuario o los del sistema
 exerciseRouter.get('', [
     parseQueryParams,
     // addUserIdToQuery
@@ -40,10 +40,13 @@ exerciseRouter.post('', [
 
 exerciseRouter.patch('/:id', [
     validateBody(exerciseValidationSchema(false)),
-    validateOwnership(ExerciseModel),
-    addUserToBody,
+    // validateOwnership(ExerciseModel),
+    //TODO: descomentar luego de la edicion masiva
+    // addUserToBody,
     checkExerciseExists,
     uploadImages,
 ], exerciseController.update);
 
-exerciseRouter.delete('/:id', [validateOwnership(ExerciseModel)], exerciseController.remove);
+exerciseRouter.delete('/:id', [
+    // validateOwnership(ExerciseModel)
+], exerciseController.remove);

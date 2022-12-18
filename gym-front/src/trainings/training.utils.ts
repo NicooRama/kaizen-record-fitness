@@ -37,7 +37,10 @@ export const createTrainingDay = (routineDay: RoutineDay): TrainingDay => {
             }))
         }
     ));
-    return day;
+    return {
+        ...day,
+        _id: undefined,
+    };
 }
 
 export const createPerformedSet = (example: PerformedSet) => {
@@ -46,6 +49,14 @@ export const createPerformedSet = (example: PerformedSet) => {
         value: '',
         weight: '',
     };
+}
+
+export const getPreviousDays = (days: TrainingDay[], actualDay: TrainingDay) => {
+    const index = days.findIndex(day => day._id === actualDay._id);
+    if(index < 1) {
+        return [];
+    }
+    return days.slice(0, index);
 }
 
 export enum NextSet {

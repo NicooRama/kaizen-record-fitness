@@ -10,6 +10,7 @@ import {useSteps} from '../../../shared/lib/@consus/react-forms-v2/useSteps';
 import {daysValidationSchema, RoutineDaysForm} from "./RoutineDaysForm";
 import {useInfiniteExercises} from "../../../exercises/exercise.hooks";
 import {useStatics} from "../../../statics/static.hooks";
+import { RoutineFormSkeleton } from './RoutineFormSkeleton';
 
 const Container = styled.div`
   display: flex;
@@ -20,6 +21,7 @@ const Container = styled.div`
 interface Props {
     routine?: Routine;
     editMode?: boolean;
+    loading: boolean;
 }
 
 const initialValues = (routine?: Routine) => {
@@ -39,6 +41,7 @@ const initialValues = (routine?: Routine) => {
 export const RoutineForm = ({
                                 routine,
                                 editMode,
+                                loading
                             }: Props) => {
 
     const [saveRoutine] = useSaveRoutine();
@@ -132,18 +135,20 @@ export const RoutineForm = ({
             {({isSubmitting}) => (
                 <Container>
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
-                    <Form>
-                        <Container>
-                            {step}
-                            <NavigationPanel showPrev={isFirstStep}
-                                             actualStep={activeStep}
-                                             totalSteps={stepsCount}
-                                             isSubmitting={isSubmitting}
-                                             onBack={goBack}
-                                             nextText={isLastStep ? 'Guardar' : 'Siguiente'}
-                            />
-                        </Container>
-                    </Form>
+                    {
+                        loading ? <RoutineFormSkeleton /> : <Form>
+                            <Container>
+                                {step}
+                                <NavigationPanel showPrev={isFirstStep}
+                                                 actualStep={activeStep}
+                                                 totalSteps={stepsCount}
+                                                 isSubmitting={isSubmitting}
+                                                 onBack={goBack}
+                                                 nextText={isLastStep ? 'Guardar' : 'Siguiente'}
+                                />
+                            </Container>
+                        </Form>
+                    }
                 </Container>
             )}
         </Formik>

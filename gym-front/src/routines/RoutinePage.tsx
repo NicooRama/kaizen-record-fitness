@@ -3,11 +3,12 @@ import {useRemoveRoutine, useRoutines, useSelectedRoutine} from "./routine.hooks
 import {Routine} from "./routine.interface";
 import {RoutineCard} from "./components/RoutineCard";
 import {usePageHooks} from "../core/page.hooks";
-import {Container, SkeletonLoader} from '@consus/react-ui-v2';
+import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui-v2';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
 import {RoutineList} from "./components/RoutineList";
+import {CardListSkeleton} from "../shared/lib/@consus/react-ui-v2/CardListSkeleton";
 
 export const RoutinePage = () => {
     const params = useParams<{ id: string }>();
@@ -31,14 +32,14 @@ export const RoutinePage = () => {
 
     return (<Container>
         <ApiPageContainer>
-            <SkeletonLoader loading={loading} skeleton={<div></div>}>
+            <SkeletonLoader loading={loading} skeleton={<CardListSkeleton quantity={7} cardHeight={'66px'} />}>
                 <RoutineList routines={routines}
                              onRoutineClick={selectRoutine}
                              selectedRoutine={selectedRoutine}
                              onRemoveRoutineClick={handleRemoveRoutine}
                 />
             </SkeletonLoader>
-            <SkeletonLoader loading={loadingRoutine} skeleton={<div/>}>
+            <SkeletonLoader loading={loadingRoutine} skeleton={<SkeletonCard height={'500px'}/>}>
                 <EntityDetails>
                     {
                         selectedRoutine && <RoutineCard routine={selectedRoutine}

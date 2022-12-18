@@ -1,8 +1,11 @@
 /** @jsxImportSource @emotion/react */
-import {Card, CardFooter, mobileMediaQuery, Text} from '@consus/react-ui-v2';
+import {Card, CardFooter, Divider, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import styled from '@emotion/styled';
-import {Training} from '../training.interface';
+import {Training, TrainingDay} from '../training.interface';
 import {RoutineDaysCollapse} from "../../routines/components/RoutineDaysCollapse";
+import {splitDaysInWeeks} from "../training.utils";
+import {TrainingDayDetails} from "./TracingTraining/TrainingDayDetails";
+import {TrainingWeekDetails} from "./TrainingWeekDetails";
 
 const StyledCard = styled(Card)`
   padding: 0;
@@ -40,6 +43,11 @@ const HeaderContainer = styled.div`
   }
 `
 
+const WeekDivider = styled(Divider)`
+  width: calc(100% + ${({theme}: any) => theme.spacing.md * 2}px);
+  margin-left: -${({theme}: any) => theme.spacing.md}px;
+`
+
 interface Props {
     training: Training;
     onContinueClick: () => void;
@@ -51,12 +59,23 @@ export const TrainingCard = ({
                                  onContinueClick,
                                  onRemove
                              }: Props) => {
+    const weeks = splitDaysInWeeks(training);
+
     return (<StyledCard>
         <Container>
             <HeaderContainer>
                 <Text size={'sm'} weight={'semiBold'}>{training.name}</Text>
             </HeaderContainer>
             <RoutineDaysCollapse routine={training.routine} />
+            {
+                weeks.map((week: any, weekIndex: number) => (
+                    <>
+                        <WeekDivider />
+                        <TrainingWeekDetails week={week} number={weekIndex+1} initialOpen={weekIndex === weeks.length - 1} />
+                        <WeekDivider />
+                    </>
+                ))
+            }
         </Container>
         <CardFooter editLink={`/entrenamientos/${training._id}/editar`}
                     actionText={'Continuar'}

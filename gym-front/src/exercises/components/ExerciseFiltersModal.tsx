@@ -1,9 +1,10 @@
 /** @jsxImportSource @emotion/react */
-import {Button, ModalHeader, Text} from '@consus/react-ui-v2';
+import {Button, ModalHeader, SkeletonLoader, Text} from '@consus/react-ui-v2';
 import Modal from 'react-modal';
 import styled from '@emotion/styled';
 import {useStatics} from "../../statics/static.hooks";
 import {ExerciseFilters} from "./ExerciseFilters/ExerciseFilters";
+import {ExerciseFiltersSkeleton} from "./ExerciseFilters/ExerciseFiltersSkeleton";
 
 interface Props {
     isOpen: boolean;
@@ -30,6 +31,7 @@ export const ExerciseFiltersModal = ({isOpen, onClose}: Props) => {
         equipments,
         muscles,
         secondaryMuscles,
+        loadingStatics
     } = useStatics();
 
 
@@ -47,13 +49,15 @@ export const ExerciseFiltersModal = ({isOpen, onClose}: Props) => {
             <ModalHeader onClose={onClose}>
                 <Text weight={'semiBold'} size={'md'}>Filtrar ejercicios</Text>
             </ModalHeader>
-            <ExerciseFilters groups={groups}
-                             actions={actions}
-                             equipments={equipments}
-                             modalities={modalities}
-                             muscles={muscles}
-                             secondaryMuscles={secondaryMuscles}
-            />
+            <SkeletonLoader loading={loadingStatics} skeleton={<ExerciseFiltersSkeleton />}>
+                <ExerciseFilters groups={groups}
+                                 actions={actions}
+                                 equipments={equipments}
+                                 modalities={modalities}
+                                 muscles={muscles}
+                                 secondaryMuscles={secondaryMuscles}
+                />
+            </SkeletonLoader>
             <Button onClick={onClose}>Cerrar</Button>
         </ModalContainer>
     </Modal>)

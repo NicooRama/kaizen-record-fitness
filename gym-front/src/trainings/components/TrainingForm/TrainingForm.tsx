@@ -1,11 +1,12 @@
-import {LoaderWrapper, PlusButton} from "@consus/react-ui-v2"
+import {LoaderWrapper, PlusButton, SkeletonLoader} from "@consus/react-ui-v2"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
 import {FormControlWrapper, FormInput} from "@consus/react-forms-v2";
 import styled from '@emotion/styled';
-import {Training} from "../../training.interface";
-import {RoutineSwimlane} from "../../../routines/components/RoutineSwimlane";
+import {RoutineSwimlane} from "../../../routines/components/RoutineSwimlane/RoutineSwimlane";
 import {Routine} from "../../../routines/routine.interface";
+import {useRoutines} from "../../../routines/routine.hooks";
+import {RoutineSwimlaneSkeleton} from "../../../routines/components/RoutineSwimlane/RoutineSwimlaneSkeleton";
 
 /** @jsxImportSource @emotion/react */
 const Container = styled.div`
@@ -21,8 +22,6 @@ const StyledLoaderWrapper = styled(LoaderWrapper as any)`
 `
 
 interface TrainingFormProps {
-    editMode?: boolean,
-    training?: Training,
     onSubmit: (values: any) => Promise<void>;
 }
 
@@ -37,10 +36,10 @@ const initialValues = () => ({
 });
 
 export const TrainingForm = ({
-                                 editMode,
-                                 training,
                                  onSubmit,
                              }: TrainingFormProps) => {
+    const [routines, loadingRoutines] = useRoutines();
+
     const handleSubmit = async (values: any, {setSubmitting}: any) => {
         setSubmitting(true);
         try {
@@ -70,8 +69,11 @@ export const TrainingForm = ({
                     <FormInput label={'Nombre'} name={'name'}/>
                     <FormControlWrapper label={'Rutina del entrenamiento'} name={'routine'}>
                         {
-                            () => <RoutineSwimlane selectedRoutine={values.routine}
-                                                   onClick={(routine: Routine) => setFieldValue('routine', routine)}/>
+                            () => <SkeletonLoader loading={loadingRoutines} skeleton={<RoutineSwimlaneSkeleton />}>
+                                <RoutineSwimlane routines={routines}
+                                                 selectedRoutine={values.routine}
+                                                 onClick={(routine: Routine) => setFieldValue('routine', routine)}/>
+                            </SkeletonLoader>
                         }
                     </FormControlWrapper>
                     <StyledLoaderWrapper loading={isSubmitting} center={false}>

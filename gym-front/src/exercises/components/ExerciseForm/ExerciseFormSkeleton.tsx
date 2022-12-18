@@ -19,7 +19,7 @@ export const ExerciseFormSkeleton = () => (
         <FormInputSkeleton/>
         <FormRadioGroupSkeleton quantity={10}/>
         <FormRadioGroupSkeleton quantity={10}/>
-        <FormCheckGroupSkeleton quantity={14}/>
+        <FormInputSkeleton/>
         <FormRichInputSkeleton/>
         <Divider/>
         <NavigationPanelSkeleton/>

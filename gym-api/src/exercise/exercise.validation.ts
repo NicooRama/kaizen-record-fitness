@@ -46,7 +46,7 @@ const schemaToUpdate = Joi.object({
        shouldNotDo: Joi.array().items(Joi.string().max(1000)),
     }),
     plans: Joi.array().items(staticValidation),
-    action: staticValidation,
+    action: staticValidation.allow(null),
     requiredEquipments: Joi.array().items(staticValidation),
     modalities: Joi.array().items(staticValidation),
     tags: Joi.array().items(staticValidation),

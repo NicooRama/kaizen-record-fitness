@@ -1,11 +1,10 @@
 import legacyExercisesJson from './data/exercises.json';
 import axios, {AxiosResponse} from 'axios';
-import {ApiLogger} from "@consus/node-core";
 import {Static} from "../static/static.interface";
 import fs from "fs";
 
 const token = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2MzU0MTIwOTBmMDg1YjAyNzFiMTQ3YWUiLCJ1c2VybmFtZSI6Im5pY29sYXNlemVxdWllbHJhbWFAZ21haWwuY29tIiwiaWF0IjoxNjY2NDU1MDY1LCJleHAiOjE2OTgwMTI2NjV9.pGQZFV6f1UrPmPf_LzV2iOOBVyfP-svSlwuN0OQIPZY';
-const xApiKey = 'm5sfxVp9bIKLtuJlPhfCkLk6Ti0SUNLe';
+const xApiKey = 'YBiIiNAnp9IMIhwFCjnl7b4QCwSRpmLE';
 
 const Authorization = `Bearer ${token}`
 

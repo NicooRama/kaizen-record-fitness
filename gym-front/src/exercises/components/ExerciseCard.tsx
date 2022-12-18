@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 
-import {Card, DraggableCard, Text} from "@consus/react-ui-v2";
+import {Card, DraggableCard, If, Text} from "@consus/react-ui-v2";
 import styled from "@emotion/styled";
 import {Exercise} from "../exercise.interface";
 import {toName} from "../../statics/static.utils";
@@ -9,6 +9,7 @@ import {MainTag} from "./MainTag";
 import {SecondaryTag} from "./SecondaryTag";
 import {css} from "@emotion/react";
 import {CardHeader} from "../../core/components/CardHeader";
+import {ExerciseSecondaryMusclesButton} from "./ExerciseSecondaryMusclesButton";
 
 interface Props {
     exercise: Exercise;
@@ -56,11 +57,9 @@ export const ExerciseCard = ({exercise, draggable = false, className = '', onCli
             <TagContainer>
                 {/** @ts-ignore **/}
                 <MainTag>{exercise.mainMuscle.name}</MainTag>
-                {
-                    /** @ts-ignore **/
-                    exercise.secondaryMuscles.map((secondaryMuscle) => <SecondaryTag
-                        key={secondaryMuscle.name}>{secondaryMuscle.name}</SecondaryTag>)
-                }
+                <If condition={exercise.secondaryMuscles.length > 0}>
+                    <ExerciseSecondaryMusclesButton secondaryMuscles={exercise.secondaryMuscles} />
+                </If>
             </TagContainer>
             {
                 /** @ts-ignore **/

@@ -6,6 +6,7 @@ import {css} from "@emotion/react";
 import {fontAwesomeToIcon, Icon, mobileMediaQuery, Text, ThemeColorIndex} from "@consus/react-ui-v2";
 import {PerformedSets} from "./PerformedSets";
 import {NextSetButtons} from "./NextSetButtons";
+import { Link } from 'react-router-dom';
 
 const Container = styled.div`
   display: flex;
@@ -67,6 +68,14 @@ const ExerciseNameContainer = styled.div`
     display: flex;
   align-items: center;
   gap: ${({theme}: any) => theme.spacing.xxs}px;
+  
+  a {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: ${({theme}: any) => theme.colors.primary.normal};
+    }
+  }
 `
 
 const StyledPerformedSets = styled(PerformedSets)`
@@ -96,9 +105,11 @@ export const TrainingDayDetails = ({trainingDay, className = ''}: Props) => {
                             return (
                                 <ExerciseContainer>
                                     <ExerciseNameContainer>
-                                        <Text size={'xs'}>
-                                            {exercise.base.name}
-                                        </Text>
+                                        <Link to={`/ejercicios/${exercise.base._id}`}>
+                                            <Text size={'xs'}>
+                                                {exercise.base.name}
+                                            </Text>
+                                        </Link>
                                         {
                                             nextSetButtonConfig && <Icon icon={fontAwesomeToIcon(nextSetButtonConfig.icon)}
                                                                          color={nextSetButtonConfig.color as ThemeColorIndex}

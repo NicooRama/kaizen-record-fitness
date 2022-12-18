@@ -2,11 +2,17 @@
 import {useRemoveTraining, useSelectedTraining, useTrainings} from "./training.hooks";
 import {Training} from "./training.interface";
 import {TrainingCard} from "./components/TrainingCard";
-import {Container, SkeletonLoader} from '@consus/react-ui-v2';
+import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui-v2';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
 import {TrainingList} from "./components/TrainingList";
+import styled from "@emotion/styled";
+import {CardListSkeleton} from "../shared/lib/@consus/react-ui-v2/CardListSkeleton";
+
+const StyledApiPageContainer = styled(ApiPageContainer)`
+    grid-template-columns: 1fr 2fr;
+`
 
 export const TrainingPage = () => {
     const params = useParams<{ id: string }>();
@@ -28,15 +34,15 @@ export const TrainingPage = () => {
     }
 
     return (<Container>
-        <ApiPageContainer>
-            <SkeletonLoader loading={loading} skeleton={<div></div>}>
+        <StyledApiPageContainer>
+            <SkeletonLoader loading={loading} skeleton={<CardListSkeleton quantity={7} cardHeight={'54px'} />}>
                 <TrainingList trainings={trainings}
                              onTrainingClick={selectTraining}
                              selectedTraining={selectedTraining}
                              onRemoveTrainingClick={handleRemoveTraining}
                 />
             </SkeletonLoader>
-            <SkeletonLoader loading={loadingTraining} skeleton={<div/>}>
+            <SkeletonLoader loading={loadingTraining} skeleton={<SkeletonCard height={'500px'}/>}>
                 <EntityDetails>
                     {
                         selectedTraining && <TrainingCard training={selectedTraining}
@@ -46,6 +52,6 @@ export const TrainingPage = () => {
                     }
                 </EntityDetails>
             </SkeletonLoader>
-        </ApiPageContainer>
+        </StyledApiPageContainer>
     </Container>)
 };

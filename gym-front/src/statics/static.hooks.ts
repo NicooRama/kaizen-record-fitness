@@ -11,10 +11,11 @@ import {history} from "../shared/history";
 import {StaticTypeAccessors} from "./static.enums";
 import {byAccessor} from "./static.utils";
 
+const staticQueryKey = 'statics';
 const staticTypeQueryKey = 'staticTypes';
 
 export const useStatics = () => {
-    const {data = [], isLoading} = useQuery(staticTypeQueryKey, StaticService.all);
+    const {data = [], isLoading} = useQuery(staticQueryKey, StaticService.all);
     return {
         modalities: data.filter(byAccessor(StaticTypeAccessors.modality)),
         groups: data.filter(byAccessor(StaticTypeAccessors.group)),

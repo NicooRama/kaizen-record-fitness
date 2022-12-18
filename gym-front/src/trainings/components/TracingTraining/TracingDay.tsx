@@ -24,6 +24,7 @@ const DayContent = styled.div`
 `
 
 interface Props {
+    previousDays: TrainingDay[];
     trainingDay: TrainingDay;
     index: number;
     saveDay: (values: any) => Promise<void>;
@@ -43,7 +44,7 @@ export const views = {
     }
 }
 
-export const TracingDay = ({trainingDay, index, saveDay}: Props) => {
+export const TracingDay = ({previousDays, trainingDay, index, saveDay}: Props) => {
     const [view, changeView] = useSwitchView(views, views.details);
 
     const handleChangeView = (e: any) => {

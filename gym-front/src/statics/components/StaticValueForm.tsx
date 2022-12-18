@@ -48,7 +48,7 @@ export const StaticValueForm = ({
           }) => (
             <Form>
                 <Container>
-                    <FormInput name={'name'} />
+                    <FormInput name={'name'} autoFocus />
                     <LoaderWrapper loading={isSubmitting} center={true}>
                         <PlusButton type={'submit'} variant={'secondary'} onClick={handleSubmit}>Agregar</PlusButton>
                     </LoaderWrapper>

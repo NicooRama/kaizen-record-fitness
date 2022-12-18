@@ -1,7 +1,7 @@
 /** @jsxImportSource @emotion/react */
-import {FormCheckOptionSelector, FormInput, FormRadioGroup, FormRichInput } from '@consus/react-forms-v2';
+import {FormCheckOptionSelector, FormInput, FormRadioGroup, FormRichInput, FormTypeahead} from '@consus/react-forms-v2';
 import * as Yup from 'yup';
-import { Static } from '../../../statics/static.interfaces';
+import {Static} from '../../../statics/static.interfaces';
 
 interface Props {
     muscles: Static[];
@@ -17,15 +17,21 @@ export const basicDataValidationSchema = Yup.object().shape({
 })
 
 export const ExerciseBasicDataForm = ({
-    muscles,
-    groups,
-    secondaryMuscles,
+                                          muscles,
+                                          groups,
+                                          secondaryMuscles,
                                       }: Props) => {
     return (<>
-        <FormInput name={'name'} label={'Nombre'} />
-        <FormRadioGroup label={'Grupo'} name={'group'} options={groups} render={'name'} />
-        <FormRadioGroup label={'Músculo principal'} name={'mainMuscle'} options={muscles} render={'name'} />
-        <FormCheckOptionSelector label={'Músculos secundarios'} name={'secondaryMuscles'} options={secondaryMuscles} render={'name'} />
-        <FormRichInput name={'description'} label={'Descripción'} />
+        <FormInput name={'name'} label={'Nombre'}/>
+        <FormRadioGroup label={'Grupo'} name={'group'} options={groups} render={'name'}/>
+        <FormRadioGroup label={'Músculo principal'} name={'mainMuscle'} options={muscles} render={'name'}/>
+        {/** @ts-ignore **/}
+        <FormTypeahead labelKey={'name'}
+                       label={'Músculos secundarios'} name={'secondaryMuscles'}
+                       clearButton={true}
+                       options={secondaryMuscles}
+                       multiple={true}
+        />
+        <FormRichInput name={'description'} label={'Descripción'}/>
     </>)
 };

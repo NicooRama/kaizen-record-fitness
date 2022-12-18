@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 
-import {Button, Container, mobileMediaQuery, Text} from "@consus/react-ui-v2";
+import {Button, Container, mobileMediaQuery, SkeletonLoader, Text} from "@consus/react-ui-v2";
 import styled from "@emotion/styled";
 import {Grid} from "../shared/lib/layout";
 import {ExerciseCards} from "./components/ExerciseCards";
@@ -11,6 +11,7 @@ import {useEffect} from "react";
 import {SkeletonExerciseCards} from "./components/SkeletonExerciseCards";
 import {useInView} from "react-intersection-observer";
 import {usePageHooks} from "../core/page.hooks";
+import {ExerciseFiltersSkeleton} from "./components/ExerciseFilters/ExerciseFiltersSkeleton";
 
 export const Content = styled(Grid({
     columns: '1fr 3fr',
@@ -53,6 +54,7 @@ export const ExercisePage = () => {
         equipments,
         muscles,
         secondaryMuscles,
+        loadingStatics
     } = useStatics();
 
     const { cleanFilters, viewDetails } = usePageHooks('ejercicios');
@@ -65,13 +67,15 @@ export const ExercisePage = () => {
 
     return (<Container>
         <Content>
-            <ExerciseFilters groups={groups}
-                             actions={actions}
-                             equipments={equipments}
-                             modalities={modalities}
-                             muscles={muscles}
-                             secondaryMuscles={secondaryMuscles}
-            />
+            <SkeletonLoader loading={loadingStatics} skeleton={<ExerciseFiltersSkeleton />}>
+                <ExerciseFilters groups={groups}
+                                 actions={actions}
+                                 equipments={equipments}
+                                 modalities={modalities}
+                                 muscles={muscles}
+                                 secondaryMuscles={secondaryMuscles}
+                />
+            </SkeletonLoader>
             <ExerciseCardsContainer>
                 <ExerciseCards exercises={exercises} onClick={viewDetails}/>
                 {
