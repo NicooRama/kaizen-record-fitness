@@ -41,6 +41,7 @@ const trainingExerciseGroupSchema = Joi.object({
 
 const trainingDaySchema = Joi.object({
     _id: Joi.string(),
+    date: Joi.date().allow(null),
     description: Joi.string().allow('').max(5000),
     requiredEquipments: Joi.array().items(staticValidationSchema(true)),
     rest: Joi.object({

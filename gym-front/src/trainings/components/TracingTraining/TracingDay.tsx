@@ -61,7 +61,10 @@ export const TracingDay = ({previousDays, trainingDay, index, saveDay}: Props) =
                     { trainingDay.date }
                 </Text>
                 {
-                    view.id === 'details' ? <TrainingDayDetails trainingDay={trainingDay} /> : <TrainingDayForm day={trainingDay} onSubmit={saveDay} />
+                    view.id === 'details' ? <TrainingDayDetails trainingDay={trainingDay} /> :
+                        <TrainingDayForm day={trainingDay} onSubmit={saveDay}
+                        previousDays={previousDays}
+                        />
                 }
             </DayContent>
         </Collapse>

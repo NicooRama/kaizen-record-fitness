@@ -1,5 +1,6 @@
 import {ExerciseGroup, RoutineDay, RoutineExercise} from "../routines/routine.interface";
-import {PerformedSet, Training, TrainingDay} from "./training.interface";
+import {PerformedSet, Training, TrainingDay, TrainingExercise, TrainingExerciseGroup} from "./training.interface";
+import {Exercise} from "../exercises/exercise.interface";
 
 export const splitDaysInWeeks = (training: Training) => {
     const totalDays = training?.routine?.days.length;
@@ -57,6 +58,26 @@ export const getPreviousDays = (days: TrainingDay[], actualDay: TrainingDay) => 
         return [];
     }
     return days.slice(0, index);
+}
+
+export const getPreviousExercise = (previousDays: TrainingDay[], exercise: TrainingExercise): TrainingExercise | undefined => {
+    const exercises = getExercisesFromDays(previousDays);
+    const prevExercise = exercises.reverse().find((foundExercise: TrainingExercise) => isRelatedExercise(exercise.base, foundExercise.base));
+    return prevExercise;
+};
+
+export const isRelatedExercise = (exercise: Exercise, matchExercise: Exercise) => {
+    return exercise._id === matchExercise._id
+        || !!exercise.baseId && exercise.baseId === matchExercise._id
+        || !!exercise.baseId && exercise.baseId === matchExercise.baseId
+}
+
+const getExercisesFromDays = (trainingDays: TrainingDay[]) => {
+    const exercises = trainingDays.map((trainingDay) => trainingDay.exerciseGroups)
+        .flat()
+        .map(exerciseGroup => exerciseGroup.exercises)
+        .flat();
+    return exercises;
 }
 
 export enum NextSet {

@@ -29,6 +29,7 @@ const StyledLoaderWrapper = styled(LoaderWrapper as any)`
 
 interface TrainingDayFormProps {
     day: TrainingDay;
+    previousDays: TrainingDay[];
     onSubmit: (values: any) => Promise<void>;
 }
 
@@ -36,6 +37,7 @@ const validationSchema = () => Yup.object().shape({});
 
 export const TrainingDayForm = ({
                                     day,
+                                    previousDays,
                                     onSubmit,
                                 }: TrainingDayFormProps) => {
     const handleSubmit = async (values: any, {setSubmitting}: any) => {
@@ -78,9 +80,13 @@ export const TrainingDayForm = ({
                                     {
                                         exerciseGroup.type === 'normal' ? <TrainingNormalExerciseGroupForm
                                             name={`exerciseGroups.${exerciseGroupIndex}`}
-                                            exerciseGroup={exerciseGroup}/> : <TrainingSuperSetExerciseGroupForm
+                                            exerciseGroup={exerciseGroup}
+                                            previousDays={previousDays}
+                                        /> : <TrainingSuperSetExerciseGroupForm
                                             name={`exerciseGroups.${exerciseGroupIndex}`}
-                                            exerciseGroup={exerciseGroup}/>
+                                            exerciseGroup={exerciseGroup}
+                                            previousDays={previousDays}
+                                        />
                                     }
                                     {showDivider(exerciseGroupIndex) && <Divider/>}
                                 </>

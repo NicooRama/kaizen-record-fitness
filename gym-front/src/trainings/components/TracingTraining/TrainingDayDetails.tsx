@@ -7,6 +7,8 @@ import {fontAwesomeToIcon, Icon, mobileMediaQuery, Text, ThemeColorIndex} from "
 import {PerformedSets} from "./PerformedSets";
 import {NextSetButtons} from "./NextSetButtons";
 import { Link } from 'react-router-dom';
+import {NextTimeIcon} from "../NextTimeIcon";
+import { ExerciseNameContainer } from './ExerciseNameContainer';
 
 const Container = styled.div`
   display: flex;
@@ -64,20 +66,6 @@ const ExerciseContainer = styled.div`
   }
 `
 
-const ExerciseNameContainer = styled.div`
-    display: flex;
-  align-items: center;
-  gap: ${({theme}: any) => theme.spacing.xxs}px;
-  
-  a {
-    text-decoration: none;
-    &:hover {
-      text-decoration: underline;
-      text-decoration-color: ${({theme}: any) => theme.colors.primary.normal};
-    }
-  }
-`
-
 const StyledPerformedSets = styled(PerformedSets)`
   flex-shrink: 0;
   margin-left: auto;
@@ -111,12 +99,7 @@ export const TrainingDayDetails = ({trainingDay, className = ''}: Props) => {
                                             </Text>
                                         </Link>
                                         {
-                                            nextSetButtonConfig && <Icon icon={fontAwesomeToIcon(nextSetButtonConfig.icon)}
-                                                                         color={nextSetButtonConfig.color as ThemeColorIndex}
-                                                                         width={16}
-                                                                         height={16}
-                                                                         title={`La siguiente vez que hagas este ejercicio ${nextSetButtonConfig.text.toLowerCase()} el peso`}
-                                            />
+                                            nextSetButtonConfig && <NextTimeIcon {...nextSetButtonConfig} />
                                         }
                                     </ExerciseNameContainer>
                                     <StyledPerformedSets sets={exercise.performedSets}/>

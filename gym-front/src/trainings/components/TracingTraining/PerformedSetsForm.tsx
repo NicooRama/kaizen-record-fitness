@@ -1,17 +1,15 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
 import {FieldArray, getIn} from "formik";
-import {PerformedSet} from "../../training.interface";
+import {PerformedSet, TrainingExercise} from "../../training.interface";
 import {MinusButton, PlusButton, Text} from "@consus/react-ui-v2";
 import {FormInput} from "@consus/react-forms-v2";
 import {createPerformedSet} from "../../training.utils";
 
 const PerformedSetsContainer = styled.div`
-  padding-top: ${({theme}: any) => theme.spacing.md}px;
   display: grid;
   align-items: center;
-  grid-column-gap: ${({theme}: any) => theme.spacing.xs}px;
-  grid-row-gap: ${({theme}: any) => theme.spacing.lg}px;
+  grid-gap: ${({theme}: any) => theme.spacing.xs}px;
   grid-template-columns: repeat(auto-fill, 150px);
 `
 
@@ -20,6 +18,7 @@ const PerformedSetContainer = styled.div`
   align-items: center;
   gap: ${({theme}: any) => theme.spacing.xxs}px;
   padding: ${({theme}: any) => theme.spacing.xs}px;
+  margin-top: ${({theme}: any) => theme.spacing.md}px;
   border: ${({theme}: any) => theme.border};
   position: relative;
 `
@@ -49,10 +48,11 @@ const ControlButton = styled.div`
 `
 
 interface Props {
-    name: string
+    name: string;
+    previousExercise?: TrainingExercise | undefined;
 }
 
-export const PerformedSetsForm = ({name}: Props) => {
+export const PerformedSetsForm = ({name, previousExercise}: Props) => {
     return (<FieldArray name={name}>
         {
             ({
@@ -74,26 +74,31 @@ export const PerformedSetsForm = ({name}: Props) => {
                     <>
                         <PerformedSetsContainer>
                             {
-                                performedSets.map((performedSet: PerformedSet, performedSetIndex: number) => (
-                                    <PerformedSetContainer>
-                                        <SetNumber size={'xs'}>{performedSetIndex + 1}</SetNumber>
-                                        <FormInputSet
-                                            name={`${name}.${performedSetIndex}.value`}
-                                            fast/>
-                                        <Text size={'xs'}>de</Text>
-                                        <FormInputSet
-                                            name={`${name}.${performedSetIndex}.weight`}
-                                            min={0}
-                                            type={'number'}
-                                            fast/>
-                                    </PerformedSetContainer>
-                                ))
+                                performedSets.map((performedSet: PerformedSet, performedSetIndex: number) => {
+                                    const prevExercisePerformedSet = previousExercise?.performedSets[performedSetIndex];
+                                    return (
+                                        <PerformedSetContainer>
+                                            <SetNumber size={'xs'}>{performedSetIndex + 1}</SetNumber>
+                                            <FormInputSet
+                                                name={`${name}.${performedSetIndex}.value`}
+                                                placeholder={prevExercisePerformedSet?.value}
+                                                fast/>
+                                            <Text size={'xs'}>de</Text>
+                                            <FormInputSet
+                                                name={`${name}.${performedSetIndex}.weight`}
+                                                placeholder={prevExercisePerformedSet?.weight}
+                                                min={0}
+                                                type={'number'}
+                                                fast/>
+                                        </PerformedSetContainer>
+                                    )
+                                })
                             }
-                            <ControlButton>
-                                <PlusButton type={'button'} color={'success.normal'} variant={'secondary'} onClick={addPerformedSet}/>
-                                <MinusButton type={'button'} color={'error.normal'} variant={'secondary'} onClick={removePerformedSet}/>
-                            </ControlButton>
                         </PerformedSetsContainer>
+                        <ControlButton>
+                            <PlusButton type={'button'} color={'success.normal'} variant={'secondary'} onClick={addPerformedSet}/>
+                            <MinusButton type={'button'} color={'error.normal'} variant={'secondary'} onClick={removePerformedSet}/>
+                        </ControlButton>
                     </>
                 )
             }

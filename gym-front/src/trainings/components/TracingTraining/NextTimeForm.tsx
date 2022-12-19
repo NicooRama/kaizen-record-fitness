@@ -11,6 +11,18 @@ const Container = styled.div`
   flex-wrap: wrap;
 `
 
+const StyledIconButton = styled(IconButton)`
+  &.circle {
+    padding: 0;
+    border: 0;
+    gap: 4px;
+    align-items: center;
+    border-radius: 4px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+`
+
 interface Props {
     name: string;
 }
@@ -26,14 +38,14 @@ export const NextTimeForm = ({name}: Props) => {
 
     return(<Container>
         <Text size={'sm'}>
-            La siguiente vez que hagas este ejercicio
+            La próxima vez que hagas este ejercicio
         </Text>
         {
             NextSetButtons.map((config) => (
-                <IconButton icon={config.icon} circle color={config.color as ThemeColorIndex}
+                <StyledIconButton icon={config.icon} circle color={config.color as ThemeColorIndex}
                             variant={'secondary'}
                             onClick={() => setNextTime(config.value)}
-                            active={actualValue === config.value}>{config.text}</IconButton>
+                            active={actualValue === config.value}>{config.text}</StyledIconButton>
             ))
         }
         <Text size={'sm'}>

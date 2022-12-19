@@ -58,7 +58,10 @@ export const TracingTrainingPage = () => {
 
     const saveDay = (dayIndex: number) => async (values: any) => {
         const updatedTraining = clone(training);
-        updatedTraining.days[dayIndex] = values;
+        updatedTraining.days[dayIndex] = {
+            ...values,
+            date: new Date(),
+        };
         await updateTraining(updatedTraining);
     }
 

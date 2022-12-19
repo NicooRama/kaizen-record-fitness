@@ -1,7 +1,13 @@
 import {faArrowCircleDown, faArrowCircleUp, faMinusCircle} from "@fortawesome/free-solid-svg-icons";
 import {NextSet} from "../../training.utils";
+import {ThemeColorIndex} from "@consus/react-ui-v2";
 
-export const NextSetButtons = [
+export const NextSetButtons: {
+    icon: any;
+    color: ThemeColorIndex;
+    value: NextSet;
+    text: string;
+}[] = [
     {
         icon: faArrowCircleUp,
         color: 'success.normal',

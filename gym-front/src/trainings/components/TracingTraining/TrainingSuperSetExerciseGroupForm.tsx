@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {TrainingExercise, TrainingExerciseGroup} from "../../training.interface";
+import {TrainingDay, TrainingExercise, TrainingExerciseGroup} from "../../training.interface";
 import {useSwitchView} from "./useSwitchView";
 import {FieldArray, getIn} from "formik";
 import {Divider, fontAwesomeToIcon, Icon, mobileMediaQuery, Text} from "@consus/react-ui-v2";
@@ -17,6 +17,10 @@ import {PerformedSetsForm} from "./PerformedSetsForm";
 import {NextTimeForm} from "./NextTimeForm";
 import {getNames} from "./tracingTraining.utils";
 import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
+import {getPreviousExercise} from "../../training.utils";
+import {ExerciseNameContainer} from "./ExerciseNameContainer";
+import {NextTimeIcon} from "../NextTimeIcon";
+import {NextSetButtons} from "./NextSetButtons";
 
 const Container = styled.div`
   border-top: ${({theme}: any) => theme.border};
@@ -89,9 +93,14 @@ const Title = styled.div`
 interface Props {
     name: string;
     exerciseGroup: TrainingExerciseGroup;
+    previousDays: TrainingDay[];
 }
 
-export const TrainingSuperSetExerciseGroupForm = ({name, exerciseGroup}: Props) => {
+export const TrainingSuperSetExerciseGroupForm = ({
+                                                      name,
+                                                      exerciseGroup,
+                                                      previousDays
+                                                  }: Props) => {
     const [exerciseView, changeExerciseView] = useSwitchView(exerciseFormViews, exerciseFormViews.form);
 
     return (<Container>
@@ -110,12 +119,21 @@ export const TrainingSuperSetExerciseGroupForm = ({name, exerciseGroup}: Props) 
                                     performedSetsName,
                                     nextSetName,
                                 } = getNames(name, exerciseIndex);
+
+                                const previousExercise = getPreviousExercise(previousDays, exercise);
+                                const nextSetButtonConfig = previousExercise?.nextSet && NextSetButtons.find(config => config.value === previousExercise.nextSet);
+
                                 return (
                                     <>
                                         <ExerciseHeader>
-                                            <Link to={`/ejercicios/${baseExercise._id}`}>
-                                                <Text size={'sm'} weight={'semiBold'}>{baseExercise.name}</Text>
-                                            </Link>
+                                            <ExerciseNameContainer>
+                                                <Link to={`/ejercicios/${baseExercise._id}`}>
+                                                    <Text size={'sm'} weight={'semiBold'}>{baseExercise.name}</Text>
+                                                </Link>
+                                                {
+                                                    nextSetButtonConfig && <NextTimeIcon {...nextSetButtonConfig} />
+                                                }
+                                            </ExerciseNameContainer>
                                             <SwitchFormViewButton type={'button'} icon={exerciseView.icon}
                                                                   onClick={changeExerciseView}
                                                                   variant={'tertiary'}>{exerciseView.text}</SwitchFormViewButton>
@@ -132,7 +150,7 @@ export const TrainingSuperSetExerciseGroupForm = ({name, exerciseGroup}: Props) 
                                                                     <RestDescription rest={exerciseGroup.rest}/>
                                                                     <Sets size={'sm'} sets={exercise.sets}/>
                                                                 </ExerciseControlHeader>
-                                                                <PerformedSetsForm name={performedSetsName}/>
+                                                                <PerformedSetsForm name={performedSetsName} previousExercise={previousExercise}/>
                                                                 <NextTimeForm name={nextSetName}/>
                                                             </> :
                                                             <TrainingExerciseInstructions trainingExercise={exercise}/>
