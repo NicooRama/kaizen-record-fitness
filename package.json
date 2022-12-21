@@ -1,0 +1,21 @@
+{
+  "name": "fitness-kaizen-record",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "fast-deploy": "npm run build:deploy && npm run deploy",
+    "deploy": "git add . && git commit -m \"fast deploy\" && git push origin master",
+    "start": "node server/dist/app.js",
+    "build": "cd ./server/dist && npm install",
+    "build:deploy": "cd ./server && npm run build && cd ../client && npm run build && cd ../"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://NicooRama@bitbucket.org/NicooRama/kaizen-record-fitness.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "homepage": "https://bitbucket.org/NicooRama/kaizen-record-fitness#readme"
+}
