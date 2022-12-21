@@ -1,9 +1,9 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {ExerciseInstructionsSection} from "./ExerciseInstructionsSection";
-import {SimpleList} from "../../../shared/lib/@consus/react-ui-v2/SimpleList";
+import {SimpleList} from "../../../../../shared/lib/@consus/react-ui-v2/SimpleList";
 import {Divider, mobileMediaQuery, VerticalDivider} from "@consus/react-ui-v2";
-import {TrainingExercise} from "../../training.interface";
+import {TrainingExercise} from "../../../../training.interface";
+import {ExerciseInstructionsSection} from "./ExerciseInstructionsSection";
 
 const ExerciseInstructionsTable = styled.div`
   display: grid;

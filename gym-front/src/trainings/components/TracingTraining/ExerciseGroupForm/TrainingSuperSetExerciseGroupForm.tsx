@@ -1,26 +1,30 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {TrainingDay, TrainingExercise, TrainingExerciseGroup} from "../../training.interface";
-import {useSwitchView} from "./useSwitchView";
+import {TrainingDay, TrainingExercise, TrainingExerciseGroup} from "../../../training.interface";
+import {useSwitchView} from "../useSwitchView";
 import {FieldArray, getIn} from "formik";
-import {Divider, fontAwesomeToIcon, Icon, mobileMediaQuery, Text} from "@consus/react-ui-v2";
-import {ExerciseContent} from "../../../routines/components/RoutineForm/containers/ExerciseContent";
-import {ExerciseMedia} from "../../../exercises/components/ExerciseMedia";
+import {Divider, fontAwesomeToIcon, Icon, Text} from "@consus/react-ui-v2";
+import {ExerciseContent} from "../../../../routines/components/RoutineForm/containers/ExerciseContent";
+import {ExerciseMedia} from "../../../../exercises/components/ExerciseMedia";
 import {Link} from "react-router-dom";
-import {exerciseFormViews, SwitchFormViewButton} from "./SwitchFormViewButton";
-import {ExerciseMediaContainer} from "./ExerciseMediaContainer";
-import {TrainingExerciseInstructions} from "./TrainingExerciseInstructions";
-import {ExerciseControlHeader} from "./ExerciseControlHeader";
-import {RestDescription} from "./RestDescription";
-import {Sets} from "../../../routines/components/Sets";
-import {PerformedSetsForm} from "./PerformedSetsForm";
-import {NextTimeForm} from "./NextTimeForm";
-import {getNames} from "./tracingTraining.utils";
+import {exerciseFormViews, SwitchFormViewButton} from "./components/SwitchFormViewButton";
+import {ExerciseMediaContainer} from "./components/ExerciseMediaContainer";
+import {TrainingExerciseInstructions} from "./components/TrainingExerciseInstructions";
+import {ExerciseControlHeader} from "./components/ExerciseControlHeader";
+import {RestDescription} from "./components/RestDescription";
+import {Sets} from "../../../../routines/components/Sets";
+import {PerformedSetsForm} from "./components/PerformedSetsForm";
+import {NextTimeForm} from "./components/NextTimeForm";
+import {getNames} from "../tracingTraining.utils";
 import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
-import {getPreviousExercise} from "../../training.utils";
-import {ExerciseNameContainer} from "./ExerciseNameContainer";
-import {NextTimeIcon} from "../NextTimeIcon";
-import {NextSetButtons} from "./NextSetButtons";
+import {getPreviousExercise, getPreviousExercises} from "../../../training.utils";
+import {ExerciseNameContainer} from "../ExerciseNameContainer";
+import {NextTimeIcon} from "../../NextTimeIcon";
+import {NextSetButtons} from "../NextSetButtons";
+import {ExerciseHeader} from "./components/ExerciseHeader";
+import {ExerciseHistoryIcon} from "./components/ExerciseHistoryIcon";
+import {ExerciseViewContainer} from './components/ExerciseViewContainer';
+import {ExerciseViewOptionContainer} from './components/ExerciseViewOptionContainer';
 
 const Container = styled.div`
   border-top: ${({theme}: any) => theme.border};
@@ -33,41 +37,7 @@ const Container = styled.div`
   position: relative;
 `
 
-const ExerciseHeader = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-
-  a {
-    text-decoration: none;
-  }
-
-  & button {
-    margin-left: auto;
-  }
-`
-
-const ExerciseViewContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-
-  & > button {
-    margin-left: auto;
-
-    ${mobileMediaQuery} {
-      margin-left: 0;
-    }
-  }
-`
-
 const ExercisesContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-`
-
-const ExerciseViewOptionContainer = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-direction: column;
@@ -121,6 +91,7 @@ export const TrainingSuperSetExerciseGroupForm = ({
                                 } = getNames(name, exerciseIndex);
 
                                 const previousExercise = getPreviousExercise(previousDays, exercise);
+                                const previousExercises = getPreviousExercises(previousDays, exercise);
                                 const nextSetButtonConfig = previousExercise?.nextSet && NextSetButtons.find(config => config.value === previousExercise.nextSet);
 
                                 return (
@@ -132,6 +103,9 @@ export const TrainingSuperSetExerciseGroupForm = ({
                                                 </Link>
                                                 {
                                                     nextSetButtonConfig && <NextTimeIcon {...nextSetButtonConfig} />
+                                                }
+                                                {
+                                                    previousExercises.length > 0 && <ExerciseHistoryIcon exercises={previousExercises}/>
                                                 }
                                             </ExerciseNameContainer>
                                             <SwitchFormViewButton type={'button'} icon={exerciseView.icon}

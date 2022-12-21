@@ -21,7 +21,7 @@ trainingRouter.use(validateToken);
 
 trainingRouter.get('/:id', [
     parseQueryParams,
-    validateOwnershipOrSystem(TrainingModel),
+    validateOwnership(TrainingModel),
 ], trainingController.find);
 
 trainingRouter.get('', [

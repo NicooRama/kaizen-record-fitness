@@ -25,14 +25,16 @@ export const useSaveTraining = (): [(values: any) => Promise<AxiosResponse>, boo
     const mutation = useMutation(TrainingService.create, {
         onSuccess: async (res) => {
             const training = res.data.data;
-            queryClient.invalidateQueries(key);
+            queryClient.invalidateQueries({ queryKey: [key] });
             history.push(`/entrenamientos/${training._id}`);
         },
         onError: async(error: any) => {
             const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
             if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
                 NotifierService.showError(invalidBodyAttributes[0].name === 'name' && TrainingMessages.NAME_ALREADY_IN_USE);
+                return;
             }
+            NotifierService.showError(TrainingMessages.SAVE_ERROR);
         }
     })
     return [mutation.mutateAsync, mutation.isLoading];
@@ -42,11 +44,11 @@ export const useRemoveTraining = (): [(id: string) => Promise<AxiosResponse>, bo
     const queryClient = useQueryClient()
     const mutation = useMutation(TrainingService.delete, {
         onSuccess: async (res, id) => {
-            await queryClient.cancelQueries(key)
-            //para que se limpie si esta seleccionado
-            queryClient.invalidateQueries([key, id]);
-            queryClient.setQueryData(key, (response: Training[] = []) => response.filter(ex => ex._id !== id))
+            queryClient.invalidateQueries({ queryKey: [key] });
         },
+        onError: async () => {
+            NotifierService.showError(TrainingMessages.REMOVE_ERROR);
+        }
     });
     return [mutation.mutateAsync, mutation.isLoading]
 }
@@ -57,8 +59,7 @@ export const useUpdateTraining = (redirect = true): [(values: any) => Promise<Ax
     const mutation = useMutation(TrainingService.update, {
         onSuccess: async (res) => {
             const training = res.data.data;
-            queryClient.invalidateQueries(key);
-            queryClient.invalidateQueries([key, training._id]);
+            queryClient.invalidateQueries({ queryKey: [key] });
             if(redirect) {
                 history.push(`/entrenamientos/${training._id}`);
             }
@@ -67,7 +68,9 @@ export const useUpdateTraining = (redirect = true): [(values: any) => Promise<Ax
             const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
             if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
                 NotifierService.showError(invalidBodyAttributes[0].name === 'name' && TrainingMessages.NAME_ALREADY_IN_USE);
+                return;
             }
+            NotifierService.showError(TrainingMessages.UPDATE_ERROR);
         }
     })
     return [mutation.mutateAsync, mutation.isLoading];

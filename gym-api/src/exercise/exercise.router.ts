@@ -1,7 +1,12 @@
 import {Router} from "express";
-import {validateBody, validateOwnership, validateOwnershipOrSystem} from "@consus/node-core";
-import {parseQueryParams} from "@consus/node-core";
-import {ApiController, apiLogging} from "@consus/node-core";
+import {
+    ApiController,
+    apiLogging,
+    parseQueryParams,
+    validateBody,
+    validateOwnership,
+    validateOwnershipOrSystem
+} from "@consus/node-core";
 import {ExerciseModel} from "./exercise.model";
 import {checkExerciseExists, exerciseValidationSchema} from "./exercise.validation";
 import {exerciseMessages} from "./exercise.messages";
@@ -22,14 +27,13 @@ exerciseRouter.use(validateToken);
 
 exerciseRouter.get('/:id', [
     parseQueryParams,
-    // validateOwnershipOrSystem(ExerciseModel)
+    validateOwnershipOrSystem(ExerciseModel)
 ], exerciseController.find);
 
-//TODO: corregir para q muestro los del usuario o los del sistema
 exerciseRouter.get('', [
     parseQueryParams,
-    // addUserIdToQuery
-], exerciseController.all);
+    addUserIdToQuery
+], exerciseController.allOfUser);
 
 exerciseRouter.post('', [
     validateBody(exerciseValidationSchema(true)),
@@ -40,13 +44,12 @@ exerciseRouter.post('', [
 
 exerciseRouter.patch('/:id', [
     validateBody(exerciseValidationSchema(false)),
-    // validateOwnership(ExerciseModel),
-    //TODO: descomentar luego de la edicion masiva
-    // addUserToBody,
+    validateOwnership(ExerciseModel),
+    addUserToBody,
     checkExerciseExists,
     uploadImages,
 ], exerciseController.update);
 
 exerciseRouter.delete('/:id', [
-    // validateOwnership(ExerciseModel)
+    validateOwnership(ExerciseModel)
 ], exerciseController.remove);

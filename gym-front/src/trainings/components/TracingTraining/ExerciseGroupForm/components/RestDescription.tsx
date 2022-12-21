@@ -1,5 +1,4 @@
 /** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
 import {Text} from "@consus/react-ui-v2";
 
 interface Props {

@@ -112,10 +112,17 @@ export const RoutineForm = ({
 
     const handleSubmit = async (values: any, {setTouched, setSubmitting}: any) => {
         if (isLastStep) {
-            if (!editMode) {
+            if (editMode) {
+                if (values.userId) {
+                    await updateRoutine(values);
+                } else {
+                    await saveRoutine({
+                        ...values,
+                        _id: undefined
+                    });
+                }
+            } else { //create mode
                 await saveRoutine(values);
-            } else {
-                await updateRoutine(values);
             }
 
         } else {

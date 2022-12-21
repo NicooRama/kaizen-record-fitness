@@ -42,6 +42,18 @@ export const FitnessSidebar = () => {
 
     const sections = [
         {
+            title: '',
+            buttons: [
+                {
+                    id: 'home',
+                    to: '/',
+                    label: 'Inicio',
+                    icon: {viewBox: '', path: ''},
+                    mustLogged: true,
+                },
+            ]
+        },
+        {
             title: 'Seguimiento',
             buttons: [
                 {
@@ -72,7 +84,7 @@ export const FitnessSidebar = () => {
                 },
             ]
         },
-    ]
+    ];
 
     if (isAdmin) {
         sections.push({
@@ -91,11 +103,7 @@ export const FitnessSidebar = () => {
 
     const buttons = sections.map((section) => section.buttons).reduce((accum, actual) => [...accum, ...actual], []);
 
-    const homeButton = buttons.find(button => button.id === 'home');
-
-    const activeId = useActiveSidebarButton(buttons);
-
-    const getActive = () => pathname === "/" ? homeButton?.id : activeId;
+    const activeId = useActiveSidebarButton(buttons.reverse());
 
     const loggedOutButtons = [
         {
@@ -133,7 +141,7 @@ export const FitnessSidebar = () => {
     return (
         <Sidebar sections={sections}
                  topButtons={topButtons}
-                 active={getActive()}
+                 active={activeId}
                  isLoggedIn={isLoggedIn}/>
     )
 }

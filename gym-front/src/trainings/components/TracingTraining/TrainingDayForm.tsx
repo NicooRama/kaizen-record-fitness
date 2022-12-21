@@ -4,9 +4,9 @@ import * as Yup from 'yup';
 import styled from '@emotion/styled';
 import {TrainingDay} from "../../training.interface";
 import {ExerciseGroupType} from "../../../routines/routine.utils";
-import {TrainingNormalExerciseGroupForm} from "./TrainingNormalExerciseGroupForm";
+import {TrainingNormalExerciseGroupForm} from "./ExerciseGroupForm/TrainingNormalExerciseGroupForm";
 import {clone} from "../../../shared/lib/@consus/js-utils/ObjectUtils";
-import {TrainingSuperSetExerciseGroupForm} from "./TrainingSuperSetExerciseGroupForm";
+import {TrainingSuperSetExerciseGroupForm} from "./ExerciseGroupForm/TrainingSuperSetExerciseGroupForm";
 
 /** @jsxImportSource @emotion/react */
 const Container = styled.div`

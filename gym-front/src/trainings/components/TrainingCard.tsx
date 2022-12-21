@@ -52,27 +52,34 @@ interface Props {
     training: Training;
     onContinueClick: () => void;
     onRemove: (training: Training) => Promise<void>;
+    className?: string;
+    showRemove?: boolean;
+    lastWeekOpened?: boolean;
 }
 
 export const TrainingCard = ({
                                  training,
                                  onContinueClick,
-                                 onRemove
+                                 onRemove,
+                                 className = '',
+                                 showRemove = true,
+                                 lastWeekOpened = true,
                              }: Props) => {
     const weeks = splitDaysInWeeks(training);
 
-    return (<StyledCard>
+    return (<StyledCard className={className}>
         <Container>
             <HeaderContainer>
                 <Text size={'sm'} weight={'semiBold'}>{training.name}</Text>
             </HeaderContainer>
-            <RoutineDaysCollapse routine={training.routine} />
+            <RoutineDaysCollapse routine={training.routine}/>
             {
                 weeks.map((week: any, weekIndex: number) => (
                     <>
-                        <WeekDivider />
-                        <TrainingWeekDetails week={week} number={weekIndex+1} initialOpen={weekIndex === weeks.length - 1} />
-                        <WeekDivider />
+                        <WeekDivider/>
+                        <TrainingWeekDetails week={week} number={weekIndex + 1}
+                                             initialOpen={lastWeekOpened && weekIndex === weeks.length - 1}/>
+                        <WeekDivider/>
                     </>
                 ))
             }
@@ -80,6 +87,8 @@ export const TrainingCard = ({
         <CardFooter editLink={`/entrenamientos/${training._id}/editar`}
                     actionText={'Continuar'}
                     showActionButton={true}
+                    showRemoveButton={showRemove}
+                    showEditButton={false}
                     onActionClick={onContinueClick}
                     confirmationRemoveMessage={'¿Estás seguro que querés eliminar el entrenamiento?'}
                     editTitle={"Editar entrenamiento"} removeTitle={"Eliminar entrenamiento"}

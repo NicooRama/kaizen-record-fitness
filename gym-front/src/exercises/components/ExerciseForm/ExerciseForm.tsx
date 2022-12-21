@@ -163,12 +163,20 @@ export const ExerciseForm = ({
 
     const handleSubmit = async (values: any, {setTouched, setSubmitting}: any) => {
         if (isLastStep) {
-            if (!editMode) {
+            if (editMode) {
+                if (values.userId) {
+                    await updateExercise(values);
+                } else {
+                    const baseId = values._id
+                    await saveExercise({
+                        ...values,
+                        baseId,
+                        _id: undefined
+                    });
+                }
+            } else { //create mode
                 await saveExercise(values);
-            } else {
-                await updateExercise(values);
             }
-
         } else {
             goNext();
             setTouched({});

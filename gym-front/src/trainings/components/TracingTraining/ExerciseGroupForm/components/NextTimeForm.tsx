@@ -1,8 +1,8 @@
 /** @jsxImportSource @emotion/react */
 import styled from '@emotion/styled';
-import {IconButton, Text, ThemeColorIndex} from "@consus/react-ui-v2";
+import {IconButton, mobileMediaQuery, Text, ThemeColorIndex} from "@consus/react-ui-v2";
 import {getIn, useFormikContext} from "formik";
-import {NextSetButtons} from "./NextSetButtons";
+import {NextSetButtons} from "../../NextSetButtons";
 
 const Container = styled.div`
   display: flex;
@@ -20,6 +20,11 @@ const StyledIconButton = styled(IconButton)`
     border-radius: 4px;
     padding-left: 4px;
     padding-right: 4px;
+  }
+  ${mobileMediaQuery} {
+      &.with-children {
+        width: auto;
+      }
   }
 `
 

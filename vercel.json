@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "./server/dist/app.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/server/dist/app.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server/dist/app.js"
+    }
+  ]
+}

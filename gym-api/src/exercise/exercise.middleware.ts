@@ -55,6 +55,13 @@ const uploadImage = async (id: string, index: number, image: string, isFile: boo
         return response.data.previewLink;
     } catch (error) {
         throw error;
+    };
+}
+
+export const addBaseId = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
+    const _id: any = req.params.id;
+    if(!req.body.baseId) {
+        req.body.baseId = _id;
     }
-    ;
+    next();
 }
