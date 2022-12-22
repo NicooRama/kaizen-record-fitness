@@ -4,7 +4,7 @@ import {config} from "./config";
 const token = localStorage.getItem('token');
 
 const apiAxiosConfig: any = {
-    baseURL: `${config.apiUrl}/api`,
+    baseURL: `/api`,
 }
 
 const authAxiosConfig: any = {

@@ -13,6 +13,7 @@ import {staticTypeRouter} from "./static/staticType.router";
 import {exerciseRouter} from "./exercise/exercise.router";
 import {routineRouter} from "./routine/routine.router";
 import {trainingRouter} from "./training/training.router";
+import path from "path";
 
 export const app = express();
 connectToMongo();
@@ -31,6 +32,13 @@ app.use('/api/static-types', staticTypeRouter);
 
 app.get("/api/health", (_, res) => {
     res.json({status: "UP"})
+});
+
+app.use(express.static(path.join(__dirname, '../../client/build')));
+app.use(`/`, express.static(path.join(__dirname, '../../client/build')));
+
+app.get(`**`, (req: Request, res: Response) => {
+    res.sendFile(path.join(__dirname, '../../client/build/index.html'));
 });
 
 app.use(createErrorHandlerMiddleware(logger));

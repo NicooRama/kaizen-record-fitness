@@ -19,6 +19,7 @@ const staticType_router_1 = require("./static/staticType.router");
 const exercise_router_1 = require("./exercise/exercise.router");
 const routine_router_1 = require("./routine/routine.router");
 const training_router_1 = require("./training/training.router");
+const path_1 = __importDefault(require("path"));
 exports.app = (0, express_1.default)();
 (0, mongo_1.connectToMongo)();
 exports.app.use(node_core_1.logId);
@@ -33,6 +34,11 @@ exports.app.use('/api/statics', static_router_1.staticRouter);
 exports.app.use('/api/static-types', staticType_router_1.staticTypeRouter);
 exports.app.get("/api/health", (_, res) => {
     res.json({ status: "UP" });
+});
+exports.app.use(express_1.default.static(path_1.default.join(__dirname, '../../client/build')));
+exports.app.use(`/`, express_1.default.static(path_1.default.join(__dirname, '../../client/build')));
+exports.app.get(`**`, (req, res) => {
+    res.sendFile(path_1.default.join(__dirname, '../../client/build/index.html'));
 });
 exports.app.use((0, node_core_2.createErrorHandlerMiddleware)(logger_1.logger));
 exports.app.use((0, error_middleware_1.createGymErrorHandler)(logger_1.logger));

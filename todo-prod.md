@@ -12,6 +12,7 @@
 + ~~Cuando se crea un ejercicio nuevo no se esta refecheando en la lista~~
 + Al eliminar un ejercicio se esta queriendo traer de nuevo el detalle
 + ~~Al eliminar un ejercicio no se esta borrando de la lista~~
++ Cuando hay error de token en un endpoint, reintenta infinitamente
 
 ### Nice to have
 + Agregar ejercicio en el entrenamiento on demand
