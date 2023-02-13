@@ -62,6 +62,8 @@ export const useUpdateTraining = (redirect = true): [(values: any) => Promise<Ax
             queryClient.invalidateQueries({ queryKey: [key] });
             if(redirect) {
                 history.push(`/entrenamientos/${training._id}`);
+            } else {
+                NotifierService.showSuccess(TrainingMessages.UPDATE_SUCCESS);
             }
         },
         onError: async(error: any) => {

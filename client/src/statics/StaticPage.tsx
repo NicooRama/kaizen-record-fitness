@@ -23,7 +23,6 @@ import styled from "@emotion/styled";
 
 const StaticFormCardContainer = styled(Card)`
     width: fill-available;
-    
 `
 
 interface Props {

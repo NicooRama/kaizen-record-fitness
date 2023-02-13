@@ -45,9 +45,11 @@ export const useSaveExercise = (): [(values: any) => Promise<AxiosResponse>, boo
 export const useRemoveExercise = (): [(id: string) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient()
     const mutation = useMutation(ExerciseService.delete, {
-        onSuccess: async () => {
-            await queryClient.cancelQueries(key)
-            queryClient.invalidateQueries({ queryKey: [key] });
+        onSuccess: async (res, id) => {
+            await queryClient.invalidateQueries({
+                predicate: query =>
+                    query.queryKey[0] === key && query.queryKey[1]!== id,
+            });
         },
         onError: async() => {
             NotifierService.showError(ExerciseMessages.REMOVE_ERROR);

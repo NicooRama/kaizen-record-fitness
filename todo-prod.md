@@ -13,6 +13,7 @@
 + Al eliminar un ejercicio se esta queriendo traer de nuevo el detalle
 + ~~Al eliminar un ejercicio no se esta borrando de la lista~~
 + Cuando hay error de token en un endpoint, reintenta infinitamente
++ Cuando se quiere crear un entrenamiento sin rutinas se ve todo raro, agregar empty state o card para crear una rutina
 
 ### Nice to have
 + Agregar ejercicio en el entrenamiento on demand

@@ -22,11 +22,11 @@ interface Props {
 }
 
 export const ZoomModal = ({
-                                   title,
-                                   open,
-                                   onClose,
-    children,
-                               }: Props) => {
+                              title,
+                              open,
+                              onClose,
+                              children,
+                          }: Props) => {
 
     return (<Modal
         isOpen={open}

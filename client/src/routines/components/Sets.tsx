@@ -15,6 +15,7 @@ interface Props {
 }
 
 const quantityDisplay = (sets: ExerciseSet[]) => `${sets.map(set => set.quantity).join(',')} reps.`;
+const secondsDisplay = (sets: ExerciseSet[]) => `${sets.map(set => set.quantity).join(',')} segs.`;
 const quantityOrFailureDisplay = (sets: ExerciseSet[]) => {
     return `${sets.map(set => {
         if (set.type === SetType.FAILURE) {
@@ -27,13 +28,20 @@ const defaultDisplay = (sets: ExerciseSet[]) => `${sets.map(set => set.quantity 
 
 export const Sets = ({sets, size = 'xs', className = ''}: Props) => {
     const isAllQuantity = sets.every(set => set.type === SetType.QUANTITY);
+    const isAllSeconds = sets.every(set => set.type === SetType.SECONDS);
     const isQuantityOrFailure = sets.every(set => [SetType.QUANTITY, SetType.FAILURE].includes(set.type as SetType));
 
     return (<Container className={`sets ${className}`}>
         <Text size={size} color={'fade'}>
             {
                 isAllQuantity ? quantityDisplay(sets) :
-                    (isQuantityOrFailure ? quantityOrFailureDisplay(sets) : defaultDisplay(sets))
+                    (isQuantityOrFailure && quantityOrFailureDisplay(sets))
+            }
+            {
+                isAllSeconds && secondsDisplay(sets)
+            }
+            {
+                !isQuantityOrFailure && !isAllSeconds && defaultDisplay(sets)
             }
         </Text>
     </Container>)

@@ -27,7 +27,11 @@ export const ExerciseService = {
         }
         return [];
     },
-    allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{items: Exercise[], prevPage?: number, nextPage?: number}> => {
+    allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{
+        items: Exercise[],
+        prevPage?: number,
+        nextPage?: number
+    }> => {
         const limit = 12;
         const offset = (pageNumber - 1) * limit;
         try {
