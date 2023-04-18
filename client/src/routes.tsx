@@ -7,6 +7,7 @@ import { exerciseRoutes } from './exercises/exercise.routes';
 import {useLoggedIn} from "./authentication/authentication.hooks";
 import { routineRoutes } from './routines/routine.routes';
 import { trainingRoutes } from './trainings/training.routes';
+import {runningRoutes} from "./runnings/running.routes";
 
 export const Routes = () => {
     const isLoggedIn = useLoggedIn();
@@ -20,6 +21,7 @@ export const Routes = () => {
                 {exerciseRoutes(isLoggedIn)}
                 {routineRoutes(isLoggedIn)}
                 {trainingRoutes(isLoggedIn)}
+                {runningRoutes(isLoggedIn)}
             </Switch>
         </main>
     )

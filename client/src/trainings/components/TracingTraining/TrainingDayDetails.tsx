@@ -3,12 +3,12 @@ import styled from '@emotion/styled';
 import {TrainingDay} from "../../training.interface";
 import {ExerciseGroupType, renderExerciseGroupType} from "../../../routines/routine.utils";
 import {css} from "@emotion/react";
-import {fontAwesomeToIcon, Icon, mobileMediaQuery, Text, ThemeColorIndex} from "@consus/react-ui-v2";
+import {mobileMediaQuery, Text} from "@consus/react-ui-v2";
 import {PerformedSets} from "./PerformedSets";
 import {NextSetButtons} from "./NextSetButtons";
-import { Link } from 'react-router-dom';
+import {Link} from 'react-router-dom';
 import {NextTimeIcon} from "../NextTimeIcon";
-import { ExerciseNameContainer } from './ExerciseNameContainer';
+import {ExerciseNameContainer} from './ExerciseNameContainer';
 
 const Container = styled.div`
   display: flex;

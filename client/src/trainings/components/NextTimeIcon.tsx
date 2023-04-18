@@ -1,11 +1,5 @@
 /** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
 import {fontAwesomeToIcon, Icon, ThemeColorIndex} from "@consus/react-ui-v2";
-import {NextSet} from "../training.utils";
-
-const Container = styled.div`
-
-`
 
 interface Props {
     icon: any;

@@ -20,6 +20,7 @@ const exercise_router_1 = require("./exercise/exercise.router");
 const routine_router_1 = require("./routine/routine.router");
 const training_router_1 = require("./training/training.router");
 const path_1 = __importDefault(require("path"));
+const running_router_1 = require("./running/running.router");
 exports.app = (0, express_1.default)();
 (0, mongo_1.connectToMongo)();
 exports.app.use(node_core_1.logId);
@@ -30,6 +31,7 @@ exports.app.use(body_parser_1.default.json({ limit: '50mb' }));
 exports.app.use('/api/exercises', exercise_router_1.exerciseRouter);
 exports.app.use('/api/routines', routine_router_1.routineRouter);
 exports.app.use('/api/trainings', training_router_1.trainingRouter);
+exports.app.use('/api/runnings', running_router_1.runningRouter);
 exports.app.use('/api/statics', static_router_1.staticRouter);
 exports.app.use('/api/static-types', staticType_router_1.staticTypeRouter);
 exports.app.get("/api/health", (_, res) => {

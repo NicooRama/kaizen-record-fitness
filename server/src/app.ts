@@ -14,6 +14,7 @@ import {exerciseRouter} from "./exercise/exercise.router";
 import {routineRouter} from "./routine/routine.router";
 import {trainingRouter} from "./training/training.router";
 import path from "path";
+import {runningRouter} from "./running/running.router";
 
 export const app = express();
 connectToMongo();
@@ -27,6 +28,7 @@ app.use(bodyParser.json({limit: '50mb'}));
 app.use('/api/exercises', exerciseRouter);
 app.use('/api/routines', routineRouter);
 app.use('/api/trainings', trainingRouter);
+app.use('/api/runnings', runningRouter);
 app.use('/api/statics', staticRouter);
 app.use('/api/static-types', staticTypeRouter);
 

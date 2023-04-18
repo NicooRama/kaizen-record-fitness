@@ -7,6 +7,7 @@ import {faPlus} from "@fortawesome/free-solid-svg-icons";
 const exercisesId = 'exercises';
 const routinesId = 'routines';
 const trainingsId = 'trainings';
+const runningsId = 'runnings';
 
 const newEntityButtonMap = new Map([[
     exercisesId, {
@@ -29,6 +30,14 @@ const newEntityButtonMap = new Map([[
         id: 'newTraining',
         label: 'Nuevo entrenamiento',
         to: "/entrenamientos/nuevo",
+        icon: fontAwesomeToIcon(faPlus),
+    },
+    ],
+    [
+        runningsId, {
+        id: 'newRunning',
+        label: 'Nueva corrida',
+        to: "/corridas/nueva",
         icon: fontAwesomeToIcon(faPlus),
     }
     ]
@@ -63,6 +72,13 @@ export const FitnessSidebar = () => {
                     icon: {viewBox: '', path: ''},
                     mustLogged: true,
                 },
+                {
+                    id: runningsId,
+                    to: '/corridas',
+                    label: 'Corridas',
+                    icon: {viewBox: '', path: ''},
+                    mustLogged: true,
+                }
             ]
         },
         {
@@ -131,7 +147,7 @@ export const FitnessSidebar = () => {
 
     const newButton = newEntityButtonMap.get(activeId as string);
 
-    if(newButton) {
+    if (newButton) {
         loggedInButtons.unshift(newButton)
     }
 
