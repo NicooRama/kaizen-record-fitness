@@ -19,7 +19,6 @@
     "@consus/js-utils": "^1.2.4",
     "@consus/node-core": "^1.0.39",
     "axios": "^0.19.2",
-    "bcrypt": "^5.0.0",
     "body-parser": "^1.19.0",
     "compression": "^1.7.4",
     "connect-mongo": "^3.2.0",
