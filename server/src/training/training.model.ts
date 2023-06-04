@@ -22,7 +22,7 @@ const TrainingExerciseSchema = new Schema(
         nextSet: String,
         observations: [String],
         performedSets: [PerformedSet]
-    }
+    }, {timestamps: true}
 )
 
 const TrainingExerciseGroupSchema = new Schema(

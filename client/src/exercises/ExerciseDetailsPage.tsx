@@ -25,27 +25,18 @@ import {ExerciseDataRow} from "./components/ExerciseDataRow";
 import {ExerciseDetailsPageContainer} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
 import {ExerciseDetailsPageContent} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContent";
 import {ExerciseDetailsPageInformation} from "./components/ExerciseDetailsPage/ExerciseDetailsPageInformation";
-import {ExerciseDetailsPageHeader} from './components/ExerciseDetailsPage/ExerciseDetailsPageHeader';
+import {ExerciseDetailsPageHeaderContainer} from './components/ExerciseDetailsPage/ExerciseDetailsPageHeaderContainer';
 import {ExerciseDetailsPageSkeleton} from "./components/ExerciseDetailsPage/ExerciseDetailsPageSkeleton";
 import {ExerciseDetailsPageDescriptionRow} from './components/ExerciseDetailsPage/ExerciseDetailsPageDescriptionRow';
-
-const StyledExerciseMedia = styled(ExerciseMedia)`
-  .slide {
-    display: flex;
-    place-items: center;
-    place-content: center;
-  }
-`
+import {ExerciseDetailsHeader} from "./components/ExerciseDetailsPage/ExerciseDetailsHeader";
+import {ExerciseInstructionsDetails} from "./components/ExerciseDetailsPage/ExerciseInstructionsDetails";
+import {ExerciseDetailsMedia} from "./components/ExerciseDetailsPage/ExerciseDetailsMedia";
 
 const TagsContainer = styled.div`
   display: flex;
   align-items: baseline;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-wrap: wrap;
-`
-
-const StyledSwitcher = styled(Switcher)`
-  margin-bottom: ${({theme}: any) => theme.spacing.xxs}px;
 `
 
 export const ExerciseDetailsPage = () => {
@@ -123,62 +114,18 @@ export const ExerciseDetailsPage = () => {
         </>
     )
 
-    const shouldDo = exercise?.howTo?.shouldDo || [];
-    const shouldNotDo = exercise?.howTo?.shouldDo || [];
-
-    const InstructionDetails = () => (
-        <>
-            <ExerciseInstructionsRow title={'Pasos'}
-                                     showEmpty={exercise.steps.length === 0}
-            >
-                <SimpleList items={exercise.steps}/>
-            </ExerciseInstructionsRow>
-            <ExerciseInstructionsRow title={'Observaciones'}
-                                     showEmpty={exercise.observations.length === 0}
-            >
-                <SimpleList items={exercise.observations} type={'unordered'}/>
-            </ExerciseInstructionsRow>
-            <ExerciseInstructionsRow title={'Como hacer el ejercicio'}
-                                     showEmpty={shouldDo.length === 0}
-            >
-                <SimpleList items={shouldDo} type={'unordered'}/>
-            </ExerciseInstructionsRow>
-            <ExerciseInstructionsRow title={'Errores comunes'}
-                                     showEmpty={shouldNotDo.length === 0}
-            >
-                <SimpleList items={shouldNotDo} type={'unordered'}/>
-            </ExerciseInstructionsRow>
-        </>
-    )
-
     if (loading) return <ExerciseDetailsPageSkeleton/>
     if (!exercise) return <></>
 
     return (<ExerciseDetailsPageContainer>
-        <ExerciseDetailsPageHeader>
-            <Text size={'lg'} weight={'semiBold'}>{exercise.name}</Text>
-            <div>
-
-                <ConfirmationPopoverButton message={'¿Estas seguro que queres eliminar el ejercicio?'}
-                                           onAccept={handleRemoveExercise}>
-                    {
-                        ({onClick}) => <TrashButton circle onClick={onClick}/>
-                    }
-                </ConfirmationPopoverButton>
-                <Link to={`/ejercicios/${id}/editar`}>
-                    <EditButton circle onClick={() => {
-                    }}
-                                variant={'secondary'}/>
-                </Link>
-            </div>
-        </ExerciseDetailsPageHeader>
+        <ExerciseDetailsHeader exercise={exercise} onExerciseRemove={handleRemoveExercise} showButtons={true} />
         <ExerciseDetailsPageContent>
             <ExerciseDetailsPageInformation>
-                <StyledExerciseMedia exercise={exercise}/>
+                <ExerciseDetailsMedia exercise={exercise}/>
             </ExerciseDetailsPageInformation>
             <VerticalDivider/>
             <ExerciseDetailsPageInformation>
-                <StyledSwitcher title={'Információn'}
+                <Switcher title={'Információn'}
                                 secondaryTitle={'Instrucciones'}
                                 onChange={changeDetailsView}
                                 state={detailsView}
@@ -186,7 +133,7 @@ export const ExerciseDetailsPage = () => {
                                 secondary={'instructions'}
                 />
                 {
-                    detailsView === 'details' ? <InformationDetails/> : <InstructionDetails/>
+                    detailsView === 'details' ? <InformationDetails/> : <ExerciseInstructionsDetails exercise={exercise}/>
                 }
             </ExerciseDetailsPageInformation>
         </ExerciseDetailsPageContent>

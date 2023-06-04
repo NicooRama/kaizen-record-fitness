@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 
-export const ExerciseDetailsPageHeader = styled.div`
+export const ExerciseDetailsPageHeaderContainer = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.sm}px;
   align-items: center;

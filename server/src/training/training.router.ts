@@ -1,13 +1,11 @@
 import {Router} from "express";
-import {validateBody, validateOwnership, validateOwnershipOrSystem} from "@consus/node-core";
-import {parseQueryParams} from "@consus/node-core";
-import {ApiController, apiLogging} from "@consus/node-core";
+import {ApiController, apiLogging, parseQueryParams, validateBody, validateOwnership} from "@consus/node-core";
 import {TrainingModel} from "./training.model";
 import {checkTrainingExists, trainingValidationSchema} from "./training.validation";
 import {trainingMessages} from "./training.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
-
+import {TrainingController} from "./training.controller";
 export const trainingRouter = Router();
 
 const trainingController = ApiController(TrainingModel, {
@@ -18,6 +16,8 @@ const trainingController = ApiController(TrainingModel, {
 }, apiLogging(logger, 'Training'));
 
 trainingRouter.use(validateToken);
+
+trainingRouter.get(`/exercises/:baseId`,[],TrainingController.findTrainingExerciseHistory);
 
 trainingRouter.get('/:id', [
     parseQueryParams,

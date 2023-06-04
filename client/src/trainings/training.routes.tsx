@@ -3,10 +3,12 @@ import {TrainingPage} from "./TrainingPage";
 import { TrainingFormPage } from "./TrainingFormPage";
 import { TrainingDetailsPage } from "./TrainingDetailsPage";
 import {TracingTrainingPage} from "./TracingTrainingPage";
+import {TrainingExerciseHistoryPage} from "./TrainingExerciseHistoryPage";
 
 export const trainingRoutes = (isLoggedIn: boolean) => {
     return ([
         <GuardedRoute exact path="/entrenamientos" isLoggedIn={isLoggedIn} component={TrainingPage} />,
+        <GuardedRoute exact path="/entrenamientos/ejercicios/:baseId" isLoggedIn={isLoggedIn} component={TrainingExerciseHistoryPage} />,
         <GuardedRoute exact path="/entrenamientos/nuevo" isLoggedIn={isLoggedIn} component={TrainingFormPage} />,
         <GuardedRoute exact path="/entrenamientos/:id" isLoggedIn={isLoggedIn} component={TrainingPage} />,
         <GuardedRoute exact path="/entrenamientos/:id/seguimiento" isLoggedIn={isLoggedIn} component={TracingTrainingPage} />,

@@ -1,12 +1,12 @@
 import {ExerciseGroup, RoutineDay, RoutineExercise} from "../routines/routine.interface";
-import {PerformedSet, Training, TrainingDay, TrainingExercise} from "./training.interface";
+import {PerformedSet, Training, TrainingDay, TrainingExercise, TrainingExerciseRecord} from "./training.interface";
 import {Exercise} from "../exercises/exercise.interface";
 
 export const splitDaysInWeeks = (training: Training) => {
     const totalDays = training?.routine?.days.length;
     const weeks = [];
 
-    if(totalDays === 0) return [];
+    if (totalDays === 0) return [];
 
     const weekSize = totalDays;
     for (let i = 0; i < training.days.length; i += weekSize) {
@@ -54,7 +54,7 @@ export const createPerformedSet = (example: PerformedSet) => {
 
 export const getPreviousDays = (days: TrainingDay[], actualDay: TrainingDay) => {
     const index = days.findIndex(day => day._id === actualDay._id);
-    if(index < 1) {
+    if (index < 1) {
         return [];
     }
     return days.slice(0, index);
@@ -88,4 +88,33 @@ export enum NextSet {
     increase = 'increase',
     decrease = 'decrease',
     keep = 'keep'
+}
+
+const getMaxPerformedSet = (performedSets: PerformedSet[], key: 'weight' | 'value') => {
+    return performedSets.reduce((maxSet: PerformedSet | undefined, currentSet: PerformedSet) => {
+        if (!maxSet || currentSet[key] > maxSet[key]) {
+            return currentSet;
+        } else {
+            return maxSet;
+        }
+    }, undefined);
+}
+
+export const exerciseRecordsToPerformedSets = (exercises: TrainingExerciseRecord[]): PerformedSet[] => {
+    return exercises.map(exercise => exercise.performedSets.map(set => ({...set, updatedAt: exercise.updatedAt}))).flat()
+}
+
+export const getPerformedSetMaxValueTitle = (performedSet: PerformedSet) => {
+    if(performedSet.type === 'time') {
+        return 'Máximos segundos históricos'
+    }
+    return 'Máximas repeticiones históricas'
+}
+
+export const getPerformedSetMaxWeight = (performedSets: PerformedSet[]) => {
+    return getMaxPerformedSet(performedSets, 'weight')
+}
+
+export const getPerformedSetMaxValue = (performedSets: PerformedSet[]) => {
+    return getMaxPerformedSet(performedSets, 'value')
 }

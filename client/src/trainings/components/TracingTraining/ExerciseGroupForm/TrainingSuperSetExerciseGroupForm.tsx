@@ -25,6 +25,7 @@ import {ExerciseHeader} from "./components/ExerciseHeader";
 import {ExerciseHistoryIcon} from "./components/ExerciseHistoryIcon";
 import {ExerciseViewContainer} from './components/ExerciseViewContainer';
 import {ExerciseViewOptionContainer} from './components/ExerciseViewOptionContainer';
+import {TrainingExerciseHeader} from "./components/TrainingExerciseHeader";
 
 const Container = styled.div`
   border-top: ${({theme}: any) => theme.border};
@@ -96,22 +97,11 @@ export const TrainingSuperSetExerciseGroupForm = ({
 
                                 return (
                                     <>
-                                        <ExerciseHeader>
-                                            <ExerciseNameContainer>
-                                                <Link to={`/ejercicios/${baseExercise._id}`}>
-                                                    <Text size={'sm'} weight={'semiBold'}>{baseExercise.name}</Text>
-                                                </Link>
-                                                {
-                                                    nextSetButtonConfig && <NextTimeIcon {...nextSetButtonConfig} />
-                                                }
-                                                {
-                                                    previousExercises.length > 0 && <ExerciseHistoryIcon exercises={previousExercises}/>
-                                                }
-                                            </ExerciseNameContainer>
-                                            <SwitchFormViewButton type={'button'} icon={exerciseView.icon}
-                                                                  onClick={changeExerciseView}
-                                                                  variant={'tertiary'}>{exerciseView.text}</SwitchFormViewButton>
-                                        </ExerciseHeader>
+                                        <TrainingExerciseHeader baseExercise={baseExercise}
+                                                                changeExerciseView={changeExerciseView}
+                                                                exerciseView={exerciseView}
+                                                                nextSetButtonConfig={nextSetButtonConfig}
+                                                                previousExercises={previousExercises}/>
                                         <ExerciseContent>
                                             <ExerciseMediaContainer>
                                                 <ExerciseMedia exercise={baseExercise}/>

@@ -1,7 +1,8 @@
 import {apiAxiosInstance} from "../core/axios";
-import {Training} from "./training.interface";
+import {Training, TrainingExerciseHistory} from "./training.interface";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {TrainingMessages} from "./training.messages";
+import {AxiosResponse} from "axios";
 
 export const TrainingService = {
     delete: (id: string) => apiAxiosInstance.delete(`/trainings/${id}`),
@@ -15,6 +16,10 @@ export const TrainingService = {
             console.log(e);
             NotifierService.showError(TrainingMessages.LOAD_ERROR)
         }
+    },
+    exerciseHistory: async (baseId: string): Promise<TrainingExerciseHistory> => {
+        const response: AxiosResponse<TrainingExerciseHistory> = await apiAxiosInstance.get(`/trainings/exercises/${baseId}`)
+        return response.data;
     },
     all: async (params: any = {}) => {
         try {

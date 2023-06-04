@@ -3,13 +3,14 @@ import {useQueryParams, useQueryParamValue} from "../core/router.hooks";
 import {TrainingService} from "./training.service";
 import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js-utils/ObjectUtils";
 import {ObjectUtils} from "@consus/js-utils";
-import {Training} from "./training.interface";
+import {Training, TrainingExerciseHistory} from "./training.interface";
 import {AxiosResponse} from "axios";
 import {useHistory} from "react-router-dom";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {TrainingMessages} from "./training.messages";
 
 const key = 'trainings';
+const trainingExercisesKey = 'trainingExercises';
 
 export const useTraining = (id: string): [Training, boolean] => {
     const {data, isLoading} = useQuery([key, id], () => {
@@ -18,6 +19,14 @@ export const useTraining = (id: string): [Training, boolean] => {
     });
     return [data, isLoading]
 }
+
+export const useTrainingExerciseHistory = (id: string): [TrainingExerciseHistory | undefined, boolean] => {
+    const {data, isLoading} = useQuery([trainingExercisesKey, id], () => {
+        if (!id) return Promise.resolve(undefined)
+        return TrainingService.exerciseHistory(id)
+    });
+    return [data, isLoading]
+};
 
 export const useSaveTraining = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient();

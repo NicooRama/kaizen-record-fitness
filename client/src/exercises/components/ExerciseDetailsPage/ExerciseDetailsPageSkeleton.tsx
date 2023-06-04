@@ -1,4 +1,4 @@
-import {ExerciseDetailsPageHeader} from "./ExerciseDetailsPageHeader";
+import {ExerciseDetailsPageHeaderContainer} from "./ExerciseDetailsPageHeaderContainer";
 import {
     Divider,
     SkeletonButton,
@@ -21,13 +21,13 @@ const SkeletonName = styled(SkeletonLabel)`
 
 export const ExerciseDetailsPageSkeleton  = () => (
     <ExerciseDetailsPageContainer>
-        <ExerciseDetailsPageHeader>
+        <ExerciseDetailsPageHeaderContainer>
             <SkeletonName/>
             <div>
                 <SkeletonCircleImage size={42}/>
                 <SkeletonCircleImage size={42}/>
             </div>
-        </ExerciseDetailsPageHeader>
+        </ExerciseDetailsPageHeaderContainer>
         <ExerciseDetailsPageContent>
             <ExerciseDetailsPageInformation>
                 <SkeletonSquare height={'500px'}/>

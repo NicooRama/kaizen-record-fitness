@@ -1,4 +1,5 @@
 import {ExerciseGroup, ExerciseSet, Routine, RoutineDay, RoutineExercise} from "../routine/routine.interface";
+import {Exercise} from "../exercise/exercise.interface";
 
 export interface Training {
     _id: string;
@@ -15,8 +16,14 @@ export interface PerformedSet extends ExerciseSet {
     weight: number;
 }
 
+export enum NextSet {
+    increase= 'increase',
+    decrease='decrease',
+    keep='keep'
+}
+
 export interface TrainingExercise extends RoutineExercise {
-    nextSet?: 'increase' | 'decrease' | 'keep',
+    nextSet?: NextSet,
     observations: string[];
     performedSets: PerformedSet[]
 }
@@ -29,3 +36,15 @@ export interface TrainingDay extends RoutineDay{
     date?: Date;
     exerciseGroups: TrainingExerciseGroup[];
 }
+
+export interface TrainingExerciseRecord {
+    nextSet?: NextSet,
+    observations: string[];
+    performedSets: PerformedSet[]
+    sets: ExerciseSet[];
+}
+
+export interface TrainingExerciseHistory {
+    base: Exercise;
+    exercises: TrainingExerciseRecord[]
+};
