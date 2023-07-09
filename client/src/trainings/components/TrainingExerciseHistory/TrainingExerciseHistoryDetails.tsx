@@ -5,6 +5,7 @@ import {PerformedSets} from "../TracingTraining/PerformedSets";
 import {Sets} from "../../../routines/components/Sets";
 import {Card, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 import {
+    arePerformedSetsEmpty,
     exerciseRecordsToPerformedSets,
     getPerformedSetMaxValue,
     getPerformedSetMaxValueTitle,
@@ -81,7 +82,7 @@ export const TrainingExerciseHistoryDetails = ({exercises}: Props) => {
         <StyledCard>
             <Text size={'sm'} weight={'semiBold'}>Series realizadas historicamente</Text>
             {
-                exercises.map((exercise, i) => {
+                exercises.filter(exercise => !arePerformedSetsEmpty(exercise.performedSets)).map((exercise, i) => {
                     const date = exercise.updatedAt && new Date(exercise.updatedAt);
                     return (
                         <HistoryRecord>
