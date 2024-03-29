@@ -1,12 +1,12 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {DroppablePanel} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {DroppablePanel} from "@consus/react-ui";
 import {NewExerciseButton} from "./NewExerciseButton";
 import {ExerciseGroup} from "../../routine.interface";
 import {NormalExerciseGroupForm} from "./NormalExerciseGroupForm";
 import {SuperSerieExerciseGroupForm} from "./SuperSerieExerciseGroupForm";
 import {Exercise} from '../../../exercises/exercise.interface';
-import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms-v2/form.utils";
+import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms/form.utils";
 
 const ActionPanels = styled.div`
   display: grid;

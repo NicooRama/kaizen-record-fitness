@@ -1,14 +1,14 @@
-import {Button, Divider, LoaderWrapper} from "@consus/react-ui-v2"
+import {Button, Divider, LoaderWrapper} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import styled from '@emotion/styled';
+import styled from 'styled-components';
 import {TrainingDay} from "../../training.interface";
 import {ExerciseGroupType} from "../../../routines/routine.utils";
 import {TrainingNormalExerciseGroupForm} from "./ExerciseGroupForm/TrainingNormalExerciseGroupForm";
 import {clone} from "../../../shared/lib/@consus/js-utils/ObjectUtils";
 import {TrainingSuperSetExerciseGroupForm} from "./ExerciseGroupForm/TrainingSuperSetExerciseGroupForm";
 
-/** @jsxImportSource @emotion/react */
+
 const Container = styled.div`
   display: grid;
   grid-template-columns: 1fr;
@@ -71,6 +71,7 @@ export const TrainingDayForm = ({
               handleSubmit,
               isSubmitting,
           }) => (
+            //@ts-ignore
             <Form>
                 <Container>
                     <ExerciseGroupsContainer>

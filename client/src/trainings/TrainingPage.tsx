@@ -1,14 +1,14 @@
-/** @jsxImportSource @emotion/react */
+
 import {useRemoveTraining, useSelectedTraining, useTrainings} from "./training.hooks";
 import {Training} from "./training.interface";
 import {TrainingCard} from "./components/TrainingCard";
-import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui-v2';
+import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
 import {TrainingList} from "./components/TrainingList";
-import styled from "@emotion/styled";
-import {CardListSkeleton} from "../shared/lib/@consus/react-ui-v2/CardListSkeleton";
+import styled from "styled-components";
+import {CardListSkeleton} from "../shared/lib/@consus/react-ui/CardListSkeleton";
 
 const StyledApiPageContainer = styled(ApiPageContainer)`
     grid-template-columns: 1fr 2fr;

@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
 
-import {Button, Container, mobileMediaQuery, SkeletonLoader, Text} from "@consus/react-ui-v2";
-import styled from "@emotion/styled";
+
+import {Button, Container, mobileMediaQuery, SkeletonLoader, Text} from "@consus/react-ui";
+import styled from "styled-components";
 import {Grid} from "../shared/lib/layout";
 import {ExerciseCards} from "./components/ExerciseCards";
 import {useInfiniteExercises} from "./exercise.hooks";

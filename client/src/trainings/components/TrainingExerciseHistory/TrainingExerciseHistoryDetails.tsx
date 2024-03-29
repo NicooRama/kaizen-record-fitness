@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {PerformedSet, TrainingExerciseRecord} from "../../training.interface";
 import {PerformedSets} from "../TracingTraining/PerformedSets";
 import {Sets} from "../../../routines/components/Sets";
-import {Card, mobileMediaQuery, Text} from '@consus/react-ui-v2';
+import {Card, mobileMediaQuery, Text} from '@consus/react-ui';
 import {
     exerciseRecordsToPerformedSets,
     getPerformedSetMaxValue,

@@ -1,12 +1,12 @@
-/** @jsxImportSource @emotion/react */
+
 import {useRemoveRunning, useRunnings, useSelectedRunning} from "./running.hooks";
 import {Running} from "./running.interface";
-import {Card, Container, SkeletonLoader} from '@consus/react-ui-v2';
+import {Card, Container, SkeletonLoader} from '@consus/react-ui';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
 import {RunningList} from "./components/RunningList";
-import styled from "@emotion/styled";
+import styled from "styled-components";
 import {RunningDurationGraph} from "./components/graphs/RunningDurationGraph";
 import {RunningRateGraph} from "./components/graphs/RunningRateGraph";
 import {RunningDistanceGraph} from "./components/graphs/RunningDistanceGraph";

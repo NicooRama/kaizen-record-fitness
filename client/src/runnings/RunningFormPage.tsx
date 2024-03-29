@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
+
 import {useSaveRunning} from "./running.hooks";
 import {RunningForm} from "./components/RunningForm/RunningForm";
-import {Container} from '@consus/react-ui-v2';
+import {Container} from '@consus/react-ui';
 
 export const RunningFormPage = () => {
     const [saveRunning] = useSaveRunning();

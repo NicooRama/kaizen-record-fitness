@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Button, Collapse, Text} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Button, Collapse, Text} from "@consus/react-ui";
 import { Routine } from '../routine.interface';
 import {RoutineDays} from "./RoutineDays";
 import {useHistory} from "react-router-dom";

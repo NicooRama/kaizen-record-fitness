@@ -1,10 +1,11 @@
-import {Button, LoaderWrapper, Text} from "@consus/react-ui-v2"
+import {Button, LoaderWrapper, Text} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import {FormInput, FormTextArea} from "@consus/react-forms-v2";
-import styled from '@emotion/styled';
+import {FormInput, FormTextArea} from "@consus/react-forms";
+import styled from 'styled-components';
+import React from "react";
 
-/** @jsxImportSource @emotion/react */
+
 const Container = styled.div`
     display: grid;
     grid-template-columns: 1fr;
@@ -63,6 +64,7 @@ export const StaticTypeForm = ({
               handleSubmit,
               isSubmitting,
           }) => (
+            //@ts-ignore
             <Form>
                 <Container>
                     <Text weight={'semiBold'}>Nuevo Tipo de Estático</Text>

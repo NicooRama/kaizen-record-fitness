@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {FormInput, FormSelect} from "@consus/react-forms-v2";
-import {MinusButton, PlusButton} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {FormInput, FormSelect} from "@consus/react-forms";
+import {MinusButton, PlusButton} from "@consus/react-ui";
 import {createSet} from "../routine.utils";
 import {FieldArray} from "formik";
 import {renderSetType} from "../../routine.utils";

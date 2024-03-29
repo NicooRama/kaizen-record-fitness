@@ -1,10 +1,11 @@
-import {LoaderWrapper, PlusButton} from "@consus/react-ui-v2"
+import {LoaderWrapper, PlusButton} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import {FormInput} from "@consus/react-forms-v2";
-import styled from '@emotion/styled';
+import {FormInput} from "@consus/react-forms";
+import styled from 'styled-components';
+import React from "react";
 
-/** @jsxImportSource @emotion/react */
+
 const Container = styled.div`
     display: grid;
     grid-template-columns: 1fr auto;
@@ -46,6 +47,7 @@ export const StaticValueForm = ({
               handleSubmit,
               isSubmitting,
           }) => (
+            //@ts-ignore
             <Form>
                 <Container>
                     <FormInput name={'name'} autoFocus />

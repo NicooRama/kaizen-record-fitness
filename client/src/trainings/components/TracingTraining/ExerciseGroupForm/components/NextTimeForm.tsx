@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {IconButton, mobileMediaQuery, Text, ThemeColorIndex} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {IconButton, mobileMediaQuery, Text, ThemeColorIndex} from "@consus/react-ui";
 import {getIn, useFormikContext} from "formik";
 import {NextSetButtons} from "../../NextSetButtons";
 

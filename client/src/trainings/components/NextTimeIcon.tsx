@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {fontAwesomeToIcon, Icon, ThemeColorIndex} from "@consus/react-ui-v2";
+
+import {fontAwesomeToIcon, Icon, ThemeColorIndex} from "@consus/react-ui";
 
 interface Props {
     icon: any;

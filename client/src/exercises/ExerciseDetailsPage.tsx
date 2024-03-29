@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {useExercise, useRemoveExercise} from "./exercise.hooks";
 import {Link, useHistory, useParams} from "react-router-dom";
 import {
@@ -10,14 +10,14 @@ import {
     Text,
     TrashButton,
     VerticalDivider
-} from '@consus/react-ui-v2';
+} from '@consus/react-ui';
 import {ExerciseMedia} from "./components/ExerciseMedia";
 import {toName} from "../statics/static.utils";
 import {MainTag} from "./components/MainTag";
 import {SecondaryTag} from "./components/SecondaryTag";
-import {Switcher} from "../shared/lib/@consus/react-ui-v2/Switcher";
+import {Switcher} from "../shared/lib/@consus/react-ui/Switcher";
 import {useCallback, useEffect, useState} from 'react';
-import {SimpleList} from "../shared/lib/@consus/react-ui-v2/SimpleList";
+import {SimpleList} from "../shared/lib/@consus/react-ui/SimpleList";
 import {useQueryParamValue} from "../core/router.hooks";
 import {queryParamsObjectToString} from "../core/router.utils";
 import {ExerciseInstructionsRow} from "./components/ExerciseInstructionsRow";

@@ -1,10 +1,11 @@
 import axios from "axios";
 import {config} from "./config";
+import {basename} from "../basename";
 
 const token = localStorage.getItem('token');
 
 const apiAxiosConfig: any = {
-    baseURL: `/api`,
+    baseURL: `${basename}/api`,
 }
 
 const authAxiosConfig: any = {

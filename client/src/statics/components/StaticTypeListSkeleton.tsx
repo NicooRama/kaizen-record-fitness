@@ -1,9 +1,9 @@
-import styled from "@emotion/styled";
-import {SkeletonCardList} from "@consus/react-ui-v2";
-import {SkeletonPagination} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {SkeletonCardList} from "@consus/react-ui";
+import {SkeletonPagination} from "@consus/react-ui";
 import { entityCardsListStyles } from "../../shared/components/apiList.layout";
 
-/** @jsxImportSource @emotion/react */
+
 
 const Container = styled.div`
     display: grid;

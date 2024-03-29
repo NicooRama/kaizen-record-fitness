@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Popover} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Popover} from "@consus/react-ui";
 import {SecondaryTag} from "./SecondaryTag";
 import {toName} from "../../statics/static.utils";
 import {Static} from "../../statics/static.interfaces";

@@ -54,7 +54,7 @@ export const useSaveStaticType = (): [(values: any) => Promise<AxiosResponse>, b
 export const useSaveStaticValue = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient();
     const mutation = useMutation(StaticService.create, {
-        onSuccess: async (res, staticc: Static) => {
+        onSuccess: async (_, staticc: Static) => {
             queryClient.invalidateQueries([staticTypeQueryKey, staticc.type?._id]);
         },
         onError: async (error: any) => {
@@ -70,7 +70,7 @@ export const useSaveStaticValue = (): [(values: any) => Promise<AxiosResponse>, 
 export const useRemoveStaticValue = (): [(staticc: Static) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient();
     const mutation = useMutation((staticc: Static) => StaticService.delete(staticc._id as string), {
-        onSuccess: async (res, staticc: Static) => {
+        onSuccess: async (_, staticc: Static) => {
             queryClient.setQueryData([staticTypeQueryKey, staticc.type?._id], (staticType: any) => ({
                 ...staticType,
                 values: staticType?.values?.filter((value: Static) => value._id !== staticc._id)
@@ -84,7 +84,7 @@ export const useRemoveStaticValue = (): [(staticc: Static) => Promise<AxiosRespo
 export const useRemoveStaticType = (): [(id: string) => Promise<AxiosResponse>, boolean] => {
     const queryClient = useQueryClient()
     const mutation = useMutation(StaticTypeService.delete, {
-        onSuccess: async (res, id) => {
+        onSuccess: async (_, id) => {
             await queryClient.cancelQueries(staticTypeQueryKey)
             //para que se limpie si esta seleccionado
             queryClient.invalidateQueries([staticTypeQueryKey, id]);

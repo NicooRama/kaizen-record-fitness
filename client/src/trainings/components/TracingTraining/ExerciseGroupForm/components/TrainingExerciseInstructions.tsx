@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {SimpleList} from "../../../../../shared/lib/@consus/react-ui-v2/SimpleList";
-import {Divider, mobileMediaQuery, VerticalDivider} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {SimpleList} from "../../../../../shared/lib/@consus/react-ui/SimpleList";
+import {Divider, mobileMediaQuery, VerticalDivider} from "@consus/react-ui";
 import {TrainingExercise} from "../../../../training.interface";
 import {ExerciseInstructionsSection} from "./ExerciseInstructionsSection";
 

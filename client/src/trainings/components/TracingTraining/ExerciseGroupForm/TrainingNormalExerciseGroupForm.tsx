@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {TrainingDay, TrainingExerciseGroup} from "../../../training.interface";
 import {ExerciseMedia} from "../../../../exercises/components/ExerciseMedia";
 import {ExerciseContent} from "../../../../routines/components/RoutineForm/containers/ExerciseContent";
-import {Text} from '@consus/react-ui-v2';
+import {Text} from '@consus/react-ui';
 import {Sets} from '../../../../routines/components/Sets';
 import {Link} from 'react-router-dom';
 import {PerformedSetsForm} from "./components/PerformedSetsForm";

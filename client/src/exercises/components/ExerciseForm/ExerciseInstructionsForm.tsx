@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Card, mobileMediaQuery, PlusButton, Text, TrashButton} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Card, mobileMediaQuery, PlusButton, Text, TrashButton} from "@consus/react-ui";
 import {FieldArray} from "formik";
-import {FormInput} from '@consus/react-forms-v2';
+import {FormInput} from '@consus/react-forms';
 
 import * as Yup from 'yup';
 

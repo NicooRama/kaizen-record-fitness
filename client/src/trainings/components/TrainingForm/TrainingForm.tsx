@@ -1,14 +1,14 @@
-import {LoaderWrapper, PlusButton, SkeletonLoader} from "@consus/react-ui-v2"
+import {LoaderWrapper, PlusButton, SkeletonLoader} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import {FormControlWrapper, FormInput} from "@consus/react-forms-v2";
-import styled from '@emotion/styled';
+import {FormControlWrapper, FormInput} from "@consus/react-forms";
+import styled from 'styled-components';
 import {RoutineSwimlane} from "../../../routines/components/RoutineSwimlane/RoutineSwimlane";
 import {Routine} from "../../../routines/routine.interface";
 import {useRoutines} from "../../../routines/routine.hooks";
 import {RoutineSwimlaneSkeleton} from "../../../routines/components/RoutineSwimlane/RoutineSwimlaneSkeleton";
 
-/** @jsxImportSource @emotion/react */
+
 const Container = styled.div`
   display: flex;
   flex-direction: column;
@@ -64,6 +64,7 @@ export const TrainingForm = ({
               setFieldValue,
               values,
           }) => (
+            //@ts-ignore
             <Form>
                 <Container>
                     <FormInput label={'Nombre'} name={'name'}/>

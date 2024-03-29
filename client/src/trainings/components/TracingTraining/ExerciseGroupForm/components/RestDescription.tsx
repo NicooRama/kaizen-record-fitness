@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {Text} from "@consus/react-ui-v2";
+
+import {Text} from "@consus/react-ui";
 
 interface Props {
     rest?: number

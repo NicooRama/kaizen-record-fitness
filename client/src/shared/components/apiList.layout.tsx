@@ -1,6 +1,6 @@
-import styled from "@emotion/styled";
-import {List, mobileMediaQuery} from "@consus/react-ui-v2";
-import {css} from "@emotion/react";
+import styled from "styled-components";
+import {List, mobileMediaQuery} from "@consus/react-ui";
+import {css} from "styled-components";
 import { Link } from "react-router-dom";
 
 export const ApiPageContainer = styled.div`

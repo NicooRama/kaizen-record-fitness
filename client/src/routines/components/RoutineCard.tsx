@@ -1,11 +1,11 @@
-/** @jsxImportSource @emotion/react */
-import {ActiveIndicator, Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {ActiveIndicator, Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui';
+import styled from 'styled-components';
 import {Routine} from '../routine.interface';
 import {renderType} from "../routine.utils";
 import {SecondaryTag} from "../../exercises/components/SecondaryTag";
 import {MainTag} from "../../exercises/components/MainTag";
-import {css} from "@emotion/react";
+import {css} from "styled-components";
 import {PrincipalDivider} from "./details/PrincipalDivider";
 import {RoutineDays} from "./RoutineDays";
 

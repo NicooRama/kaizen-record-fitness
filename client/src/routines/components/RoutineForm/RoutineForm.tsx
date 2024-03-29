@@ -1,12 +1,12 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Stepper} from '../../../shared/lib/@consus/react-ui-v2/Stepper/Stepper';
+
+import styled from 'styled-components';
+import {Stepper} from '../../../shared/lib/@consus/react-ui/Stepper/Stepper';
 import {Form, Formik} from 'formik';
 import {basicDataValidationSchema, RoutineBasicDataForm} from "./RoutineBasicDataForm";
-import {NavigationPanel} from "../../../shared/lib/@consus/react-ui-v2/NavigationPanel/NavigationPanel";
+import {NavigationPanel} from "../../../shared/lib/@consus/react-ui/NavigationPanel/NavigationPanel";
 import {useSaveRoutine, useUpdateRoutine} from "../../routine.hooks";
 import {Routine} from '../../routine.interface';
-import {useSteps} from '../../../shared/lib/@consus/react-forms-v2/useSteps';
+import {useSteps} from '../../../shared/lib/@consus/react-forms/useSteps';
 import {daysValidationSchema, RoutineDaysForm} from "./RoutineDaysForm";
 import {useInfiniteExercises} from "../../../exercises/exercise.hooks";
 import {useStatics} from "../../../statics/static.hooks";
@@ -143,6 +143,7 @@ export const RoutineForm = ({
                 <Container>
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
                     {
+                        //@ts-ignore
                         loading ? <RoutineFormSkeleton /> : <Form>
                             <Container>
                                 {step}

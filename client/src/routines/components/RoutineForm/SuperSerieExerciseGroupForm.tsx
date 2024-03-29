@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {fontAwesomeToIcon} from "@consus/react-ui-v2";
+
+import {fontAwesomeToIcon} from "@consus/react-ui";
 import {ExerciseGroup} from "../../routine.interface";
 import {Exercise} from "../../../exercises/exercise.interface";
 import {faFireAlt} from "@fortawesome/free-solid-svg-icons";

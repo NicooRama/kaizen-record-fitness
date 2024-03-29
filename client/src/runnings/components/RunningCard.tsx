@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import {Card, CardFooter, Description, Divider, mobileMediaQuery, Text} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Card, CardFooter, Description, Divider, mobileMediaQuery, Text} from '@consus/react-ui';
+import styled from 'styled-components';
 import {Running} from '../running.interface';
-import {css} from "@emotion/react";
+import {css} from "styled-components";
 
 const StyledCard = styled(Card)`
   padding: 0;

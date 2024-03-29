@@ -1,5 +1,5 @@
-import styled from "@emotion/styled";
-import {Container} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {Container} from "@consus/react-ui";
 
 export const ExerciseDetailsPageContainer = styled(Container)`
   display: flex;

@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import { ModalityIcon } from '../../exercises/components/ModalityIcon';
 import { Static } from '../../statics/static.interfaces';
-import {Text} from '@consus/react-ui-v2';
+import {Text} from '@consus/react-ui';
 
 const Container = styled.div`
   display: flex;

@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {IconButton, mobileMediaQuery} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {IconButton, mobileMediaQuery} from "@consus/react-ui";
 import {faList} from "@fortawesome/free-solid-svg-icons";
 import {faWpforms} from "@fortawesome/free-brands-svg-icons";
 

@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
+
 import {useParams} from "react-router-dom";
 import {useRoutine} from "./routine.hooks";
 import {RoutineForm} from "./components/RoutineForm/RoutineForm";
-import {Container} from '@consus/react-ui-v2';
+import {Container} from '@consus/react-ui';
 
 interface Props {
     editMode?: boolean

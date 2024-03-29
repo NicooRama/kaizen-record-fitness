@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {VideoFrame} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {VideoFrame} from "@consus/react-ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faVideo} from "@fortawesome/free-solid-svg-icons";
 

@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Card, Text} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Card, Text} from "@consus/react-ui";
 import {PerformedSet} from "../../training.interface";
 
 const Container = styled(Card)`

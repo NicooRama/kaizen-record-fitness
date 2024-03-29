@@ -1,9 +1,8 @@
-/** @jsxImportSource @emotion/react */
+
 import {ExerciseFiltersContainer} from "./ExerciseFiltersContainer";
-import {SkeletonInput} from "@consus/react-ui-v2";
+import {SkeletonInput, SkeletonRadioButtonGroup} from "@consus/react-ui";
 import { FiltersCollapse } from './FiltersCollapse';
 import { FiltersContainer } from './FiltersContainer';
-import { SkeletonRadioButtonGroup } from '@consus/react-ui-v2/lib/components/skeletons';
 import {CleanButton} from "./CleanButton";
 
 interface Props {

@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {mobileMediaQuery, Text} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {mobileMediaQuery, Text} from '@consus/react-ui';
+import styled from 'styled-components';
 
 const Container = styled.div`
   display: flex;

@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
 
-import {Card, Container, PlusButton, SkeletonLoader} from "@consus/react-ui-v2";
+
+import {Card, Container, PlusButton, SkeletonLoader} from "@consus/react-ui";
 import {ApiPageContainer, EntityDetails, NewLink} from "../shared/components/apiList.layout";
 import {StaticTypeList} from "./components/StaticTypeList";
 import {
@@ -19,7 +19,7 @@ import {StaticTypeDetails} from "./components/StaticTypeDetails";
 import {Static} from "./static.interfaces";
 import {StaticTypeListSkeleton} from "./components/StaticTypeListSkeleton";
 import {StaticTypeCardDetailsSkeleton} from "./components/StaticTypeCardDetailsSkeleton";
-import styled from "@emotion/styled";
+import styled from "styled-components";
 
 const StaticFormCardContainer = styled(Card)`
     width: fill-available;

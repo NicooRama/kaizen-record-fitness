@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {mobileMediaQuery, SkeletonCard} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {mobileMediaQuery, SkeletonCard} from '@consus/react-ui';
+import styled from 'styled-components';
 import {RoutineSwimlaneContainer} from "./RoutineSwimlaneContainer";
 
 const StyledSkeletonCard = styled(SkeletonCard)`

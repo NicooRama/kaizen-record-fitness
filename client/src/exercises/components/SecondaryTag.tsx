@@ -1,5 +1,5 @@
-import styled from "@emotion/styled";
-import {Tag} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {Tag} from "@consus/react-ui";
 
 export const SecondaryTag = styled(Tag)`
   display: flex;

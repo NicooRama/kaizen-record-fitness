@@ -6,12 +6,12 @@ import {
     SkeletonLabel,
     SkeletonSquare,
     VerticalDivider
-} from "@consus/react-ui-v2";
+} from "@consus/react-ui";
 import {ExerciseDetailsPageContent} from "./ExerciseDetailsPageContent";
 import {ExerciseDetailsPageInformation} from "./ExerciseDetailsPageInformation";
 import {ExerciseDataRowSkeleton} from "../ExerciseDataRowSkeleton";
 import {ExerciseDetailsPageContainer} from "./ExerciseDetailsPageContainer";
-import styled from "@emotion/styled";
+import styled from "styled-components";
 import {ExerciseDetailsPageDescriptionRow} from "./ExerciseDetailsPageDescriptionRow";
 
 const SkeletonName = styled(SkeletonLabel)`

@@ -1,6 +1,6 @@
 import {faArrowCircleDown, faArrowCircleUp, faMinusCircle} from "@fortawesome/free-solid-svg-icons";
 import {NextSet} from "../../training.utils";
-import {ThemeColorIndex} from "@consus/react-ui-v2";
+import {ThemeColorIndex} from "@consus/react-ui";
 
 export interface NextSetButtonConfig {
     icon: any;

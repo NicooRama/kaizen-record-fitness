@@ -1,14 +1,14 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms-v2/FormInputFileOrUrl";
+
+import styled from 'styled-components';
+import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms/FormInputFileOrUrl";
 import * as Yup from 'yup';
 import {FieldArray} from 'formik';
 import {Image} from "../../exercise.interface";
-import {Card, InteractiveRemoveButton, mobileMediaQuery,} from "@consus/react-ui-v2";
+import {Card, InteractiveRemoveButton, mobileMediaQuery,} from "@consus/react-ui";
 import {ExerciseImage} from "../ExerciseImage";
-import {FormInput} from '@consus/react-forms-v2';
+import {FormInput} from '@consus/react-forms';
 import {ExerciseVideo} from "./ExerciseVideo";
-import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
+import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
 
 const MediaContainer = styled.div`
   display: grid;

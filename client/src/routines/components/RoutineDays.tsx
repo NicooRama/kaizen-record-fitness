@@ -1,10 +1,10 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {RoutineDay} from "../routine.interface";
 import {DayHeader} from "./details/DayHeader";
 import {ExerciseGroupType, renderExerciseGroupType} from "../routine.utils";
-import {Text} from "@consus/react-ui-v2";
-import {css} from "@emotion/react";
+import {Text} from "@consus/react-ui";
+import {css} from "styled-components";
 import {Sets} from "./Sets";
 
 const Container = styled.div`

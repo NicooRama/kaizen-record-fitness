@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {Card, Text} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Card, Text} from '@consus/react-ui';
+import styled from 'styled-components';
 import {PerformedSet} from "../../training.interface";
 import {PerformedSetCard} from "./PerformedSetCard";
 

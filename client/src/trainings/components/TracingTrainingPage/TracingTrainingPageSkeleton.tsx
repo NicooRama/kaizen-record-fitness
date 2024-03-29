@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
+
 import {TracingTrainingPageContent} from "./TracingTrainingPageContent";
-import {Container, SkeletonButton, SkeletonSquare, SkeletonText} from "@consus/react-ui-v2";
+import {Container, SkeletonButton, SkeletonSquare, SkeletonText} from "@consus/react-ui";
 import {WeekTitleSkeleton} from "../WeekTitleSkeleton";
 
 export const TracingTrainingPageSkeleton = () => {

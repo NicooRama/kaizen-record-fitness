@@ -4,7 +4,7 @@ import {Exercise} from "../exercises/exercise.interface";
 
 export const splitDaysInWeeks = (training: Training) => {
     const totalDays = training?.routine?.days.length;
-    const weeks = [];
+    const weeks: any = [];
 
     if (totalDays === 0) return [];
 

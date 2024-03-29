@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {Link, useParams} from "react-router-dom";
 import {useSelectedRoutine} from "./routine.hooks";
 import {
@@ -11,7 +11,7 @@ import {
     mobileMediaQuery,
     Text,
     VerticalDivider
-} from "@consus/react-ui-v2";
+} from "@consus/react-ui";
 import {MainTag} from "../exercises/components/MainTag";
 import {SecondaryTag} from "../exercises/components/SecondaryTag";
 import {ExerciseGroupType, renderExerciseGroupType, renderType} from "./routine.utils";

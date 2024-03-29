@@ -1,4 +1,4 @@
-import styled from "@emotion/styled";
+import styled from "styled-components";
 
 export const FiltersContainer = styled.div`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;

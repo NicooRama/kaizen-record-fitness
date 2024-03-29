@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {FieldArray, getIn} from "formik";
 import {PerformedSet, TrainingExercise} from "../../../../training.interface";
-import {IconButton, MinusButton, PlusButton, Text} from "@consus/react-ui-v2";
-import {FormInput} from "@consus/react-forms-v2";
+import {IconButton, MinusButton, PlusButton, Text} from "@consus/react-ui";
+import {FormInput} from "@consus/react-forms";
 import {createPerformedSet} from "../../../../training.utils";
 import {faRetweet} from "@fortawesome/free-solid-svg-icons";
 

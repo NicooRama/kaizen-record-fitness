@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {useParams} from "react-router-dom";
 import {useSelectedRunning} from "./running.hooks";
-import {Container} from "@consus/react-ui-v2";
+import {Container} from "@consus/react-ui";
 
 const Content = styled.div`
     

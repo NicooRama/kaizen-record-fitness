@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {swiperScrollBar} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {swiperScrollBar} from "@consus/react-ui";
 
 export const RoutineSwimlaneContainer = styled.div`
   display: flex;

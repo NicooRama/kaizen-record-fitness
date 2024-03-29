@@ -1,12 +1,12 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {
     ExerciseDetailsPageContainer
 } from "../../../exercises/components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
 import {
     ExerciseDetailsPageHeaderContainer
 } from "../../../exercises/components/ExerciseDetailsPage/ExerciseDetailsPageHeaderContainer";
-import {SkeletonButton, SkeletonLabel, SkeletonSquare, VerticalDivider} from "@consus/react-ui-v2";
+import {SkeletonButton, SkeletonLabel, SkeletonSquare, VerticalDivider} from "@consus/react-ui";
 import {ExerciseDetailsPageContent} from "../../../exercises/components/ExerciseDetailsPage/ExerciseDetailsPageContent";
 import {
     ExerciseDetailsPageInformation

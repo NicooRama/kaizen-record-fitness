@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {Button, CheckOptionsSelector, Collapse, RadioButtonGroup} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Button, CheckOptionsSelector, Collapse, RadioButtonGroup} from '@consus/react-ui';
+import styled from 'styled-components';
 import {Static} from '../../../statics/static.interfaces';
 import {
     useSelectedAction,
@@ -14,7 +14,7 @@ import {byName, toName} from "../../../statics/static.utils";
 import {useHistory} from "react-router-dom";
 import {useQueryParams} from "../../../core/router.hooks";
 import {queryParamsObjectToString} from "../../../core/router.utils";
-import {scrollToTop} from '../../../shared/lib/@consus/react-ui-v2';
+import {scrollToTop} from '../../../shared/lib/@consus/react-ui';
 import {ExerciseFilterName} from "./ExerciseFilterName";
 import { ExerciseFiltersContainer } from './ExerciseFiltersContainer';
 import { FiltersCollapse } from './FiltersCollapse';

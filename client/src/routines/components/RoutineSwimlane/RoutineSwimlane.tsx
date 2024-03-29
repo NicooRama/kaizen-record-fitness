@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {RoutineCard} from "../RoutineCard";
 import {Routine} from "../../routine.interface";
 import {history} from "../../../shared/history";

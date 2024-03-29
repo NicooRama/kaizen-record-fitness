@@ -1,5 +1,5 @@
-import styled from "@emotion/styled";
-import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
+import styled from "styled-components";
+import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
 
 export const NewExerciseButton = styled(NewItemButtonCard)`
   p {

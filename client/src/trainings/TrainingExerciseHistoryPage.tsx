@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Container, SkeletonLoader, VerticalDivider} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Container, SkeletonLoader, VerticalDivider} from "@consus/react-ui";
 import {useHistory, useParams} from "react-router-dom";
 import {useTrainingExerciseHistory} from "./training.hooks";
 import {
@@ -17,7 +17,7 @@ import {ExerciseDetailsHeader} from "../exercises/components/ExerciseDetailsPage
 import {useCallback, useEffect, useState} from "react";
 import {queryParamsObjectToString} from "../core/router.utils";
 import {useQueryParamValue} from "../core/router.hooks";
-import {Switcher} from "../shared/lib/@consus/react-ui-v2/Switcher";
+import {Switcher} from "../shared/lib/@consus/react-ui/Switcher";
 import {TrainingExerciseHistoryDetails} from "./components/TrainingExerciseHistory/TrainingExerciseHistoryDetails";
 
 interface Props {

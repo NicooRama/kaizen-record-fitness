@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {ExerciseSet} from "../routine.interface";
 import {renderSetType, SetType} from "../routine.utils";
-import {FontSize, Text} from '@consus/react-ui-v2';
+import {FontSize, Text} from '@consus/react-ui';
 
 const Container = styled.div`
 

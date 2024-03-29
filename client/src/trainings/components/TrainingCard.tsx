@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {Card, CardFooter, Divider, mobileMediaQuery, Text} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Card, CardFooter, Divider, mobileMediaQuery, Text} from '@consus/react-ui';
+import styled from 'styled-components';
 import {Training} from '../training.interface';
 import {RoutineDaysCollapse} from "../../routines/components/RoutineDaysCollapse";
 import {splitDaysInWeeks} from "../training.utils";

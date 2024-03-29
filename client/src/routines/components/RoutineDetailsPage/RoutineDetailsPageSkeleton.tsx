@@ -1,4 +1,4 @@
-/** @jsxImportSource @emotion/react */
+
 import {
     Container,
     Divider,
@@ -6,7 +6,7 @@ import {
     SkeletonCircleImage,
     SkeletonSquare,
     SkeletonText
-} from '@consus/react-ui-v2';
+} from '@consus/react-ui';
 import {RoutineDetailsContent} from "./RoutineDetailsContent";
 import {RoutineDetailsHeader} from "./RoutineDetailsHeader";
 import {RoutineDetailsTags} from "./RoutineDetailsTags";

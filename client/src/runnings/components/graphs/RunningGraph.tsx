@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {useTheme} from "@emotion/react";
-import {ConsusTheme, Text} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {useTheme} from "styled-components";
+import {ConsusTheme, Text} from "@consus/react-ui";
 import {multiplesOf5, roundToNext5, roundToPrev5} from "@consus/js-utils";
 import {CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis} from "recharts";
 

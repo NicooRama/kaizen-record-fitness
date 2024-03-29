@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {Image} from "../exercise.interface";
 import {useState} from "react";
-import {css} from '@emotion/react';
+import {css} from 'styled-components';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faImage} from '@fortawesome/free-regular-svg-icons';
 

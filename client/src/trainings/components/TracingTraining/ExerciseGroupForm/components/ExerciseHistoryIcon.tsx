@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {Divider, fontAwesomeToIcon, Icon, mobileMediaQuery, Popover, useToggle} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Divider, fontAwesomeToIcon, Icon, mobileMediaQuery, Popover, useToggle} from '@consus/react-ui';
+import styled from 'styled-components';
 import {PerformedSet, TrainingExercise} from "../../../../training.interface";
 import {faHistory} from "@fortawesome/free-solid-svg-icons";
 import {PerformedSets} from "../../PerformedSets";

@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
 
-import {Card, ConfirmationPopoverButton, SubstractButton, Text} from "@consus/react-ui-v2";
-import styled from "@emotion/styled";
+
+import {Card, ConfirmationPopoverButton, SubstractButton, Text} from "@consus/react-ui";
+import styled from "styled-components";
 import {Grid} from "../../shared/lib/layout";
 import {StaticType} from "../staticType.interface";
 import {StaticValueForm} from "./StaticValueForm";

@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import {Carousel} from "../../shared/lib/@consus/react-ui-v2/Carousel";
+
+import {Carousel} from "../../shared/lib/@consus/react-ui/Carousel";
 import {ExerciseImage} from "./ExerciseImage";
 import {Exercise} from "../exercise.interface";
-import {useToggle, VideoFrame} from "@consus/react-ui-v2";
-import {ZoomModal} from "../../shared/lib/@consus/react-ui-v2/ZoomModal";
+import {useToggle, VideoFrame} from "@consus/react-ui";
+import {ZoomModal} from "../../shared/lib/@consus/react-ui/ZoomModal";
 import {useState} from "react";
 
 interface Props {

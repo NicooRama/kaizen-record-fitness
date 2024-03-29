@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import {Button, ModalHeader, SkeletonLoader, Text} from '@consus/react-ui-v2';
+
+import {Button, ModalHeader, SkeletonLoader, Text} from '@consus/react-ui';
 import Modal from 'react-modal';
-import styled from '@emotion/styled';
+import styled from 'styled-components';
 import {useStatics} from "../../statics/static.hooks";
 import {ExerciseFilters} from "./ExerciseFilters/ExerciseFilters";
 import {ExerciseFiltersSkeleton} from "./ExerciseFilters/ExerciseFiltersSkeleton";

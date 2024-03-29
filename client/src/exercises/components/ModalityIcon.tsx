@@ -1,4 +1,4 @@
-/** @jsxImportSource @emotion/react */
+
 import {faDumbbell, faHome} from "@fortawesome/free-solid-svg-icons";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCircle} from "@fortawesome/free-regular-svg-icons";

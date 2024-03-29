@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {useToggle} from "@consus/react-ui-v2";
+
+import {useToggle} from "@consus/react-ui";
 import {Static} from "../../statics/static.interfaces";
 import {ExerciseSecondaryMusclesPopover} from "./ExerciseSecondaryMusclesPopover";
 import {SecondaryTag} from "./SecondaryTag";

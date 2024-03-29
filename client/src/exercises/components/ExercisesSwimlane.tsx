@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {SkeletonCard, swiperScrollBar} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {SkeletonCard, swiperScrollBar} from '@consus/react-ui';
+import styled from 'styled-components';
 import {ExerciseCard} from "./ExerciseCard";
 import {useInView} from "react-intersection-observer";
 import {useInfiniteExercises} from "../exercise.hooks";

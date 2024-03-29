@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
 
-import { PasswordForm } from "@consus/react-forms-v2";
-import { Container } from "@consus/react-ui-v2";
+
+import { PasswordForm } from "@consus/react-forms";
+import { Container } from "@consus/react-ui";
 import { useParams } from "react-router-dom";
 import {changePassword} from "../authentication.actions";
 

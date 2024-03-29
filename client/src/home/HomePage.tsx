@@ -1,10 +1,10 @@
-/** @jsxImportSource @emotion/react */
 
-import {Container, SkeletonCard, SkeletonLoader, Text} from "@consus/react-ui-v2";
-import styled from "@emotion/styled";
+
+import {Container, SkeletonCard, SkeletonLoader, Text} from "@consus/react-ui";
+import styled from "styled-components";
 import {TrainingCard} from "../trainings/components/TrainingCard";
 import {useTrainings} from "../trainings/training.hooks";
-import {NewItemButtonCard} from "../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
+import {NewItemButtonCard} from "../shared/lib/@consus/react-ui/NewItemButtonCard";
 import {useHistory} from "react-router-dom";
 
 const Content = styled.div`

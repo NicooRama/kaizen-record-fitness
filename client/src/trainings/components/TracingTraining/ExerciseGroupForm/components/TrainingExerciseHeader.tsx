@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {ExerciseHeader} from "./ExerciseHeader";
 import {ExerciseNameContainer} from "../../ExerciseNameContainer";
 import {Link} from "react-router-dom";
-import {Text} from "@consus/react-ui-v2";
+import {Text} from "@consus/react-ui";
 import {NextTimeIcon} from "../../../NextTimeIcon";
 import {ExerciseHistoryIcon} from "./ExerciseHistoryIcon";
 import {ExerciseFormView, SwitchFormViewButton} from "./SwitchFormViewButton";

@@ -1,10 +1,10 @@
-/** @jsxImportSource @emotion/react */
+
 import {Exercise} from "../../../exercises/exercise.interface";
-import {DroppablePanel} from "@consus/react-ui-v2";
+import {DroppablePanel} from "@consus/react-ui";
 import {NewExerciseButton} from "./NewExerciseButton";
 import {ExerciseGroupForm} from "./ExerciseGroupForm";
 import {createRoutineExercise} from "../routine.utils";
-import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms-v2/form.utils";
+import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms/form.utils";
 
 interface Props {
     form: any;

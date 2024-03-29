@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
 
-import { Container, Loader, ResultMessage } from "@consus/react-ui-v2";
+
+import { Container, Loader, ResultMessage } from "@consus/react-ui";
 import { activateAccount } from "../authentication.actions";
 import {useEffect, useState} from "react";
 import { useParams } from "react-router-dom";

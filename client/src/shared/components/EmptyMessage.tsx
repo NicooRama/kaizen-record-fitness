@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import {Card, mobileMediaQuery, Text} from '@consus/react-ui-v2';
 
-import styled from "@emotion/styled";
+import {Card, mobileMediaQuery, Text} from '@consus/react-ui';
+
+import styled from "styled-components";
 
 const StyledCard = styled(Card)`
   width: fill-available;

@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {FormCheckOptionSelector, FormInput, FormRadioGroup, FormRichInput, FormTypeahead} from '@consus/react-forms-v2';
+
+import {FormCheckOptionSelector, FormInput, FormRadioGroup, FormRichInput, FormTypeahead} from '@consus/react-forms';
 import * as Yup from 'yup';
 import {Static} from '../../../statics/static.interfaces';
 

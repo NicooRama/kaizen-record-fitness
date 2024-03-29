@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {TrainingDay, TrainingExercise, TrainingExerciseGroup} from "../../../training.interface";
 import {useSwitchView} from "../useSwitchView";
 import {FieldArray, getIn} from "formik";
-import {Divider, fontAwesomeToIcon, Icon, Text} from "@consus/react-ui-v2";
+import {Divider, fontAwesomeToIcon, Icon, Text} from "@consus/react-ui";
 import {ExerciseContent} from "../../../../routines/components/RoutineForm/containers/ExerciseContent";
 import {ExerciseMedia} from "../../../../exercises/components/ExerciseMedia";
 import {Link} from "react-router-dom";

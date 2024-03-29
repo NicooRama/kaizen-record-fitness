@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {ExerciseInstructionsRow} from "../ExerciseInstructionsRow";
-import {SimpleList} from "../../../shared/lib/@consus/react-ui-v2/SimpleList";
+import {SimpleList} from "../../../shared/lib/@consus/react-ui/SimpleList";
 import {Exercise} from "../../exercise.interface";
 
 interface Props {

@@ -1,14 +1,14 @@
-/** @jsxImportSource @emotion/react */
+
 import {useRemoveRoutine, useRoutines, useSelectedRoutine} from "./routine.hooks";
 import {Routine} from "./routine.interface";
 import {RoutineCard} from "./components/RoutineCard";
 import {usePageHooks} from "../core/page.hooks";
-import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui-v2';
+import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
 import {RoutineList} from "./components/RoutineList";
-import {CardListSkeleton} from "../shared/lib/@consus/react-ui-v2/CardListSkeleton";
+import {CardListSkeleton} from "../shared/lib/@consus/react-ui/CardListSkeleton";
 
 export const RoutinePage = () => {
     const params = useParams<{ id: string }>();

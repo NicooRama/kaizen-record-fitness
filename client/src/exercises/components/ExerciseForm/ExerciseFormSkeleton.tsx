@@ -1,12 +1,12 @@
-import styled from "@emotion/styled";
-import {Divider} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {Divider} from "@consus/react-ui";
 import {
     FormCheckGroupSkeleton,
     FormInputSkeleton,
     FormRadioGroupSkeleton,
     FormRichInputSkeleton
-} from '@consus/react-forms-v2';
-import {NavigationPanelSkeleton} from "../../../shared/lib/@consus/react-ui-v2/NavigationPanel/NavigationPanelSkeleton";
+} from '@consus/react-forms';
+import {NavigationPanelSkeleton} from "../../../shared/lib/@consus/react-ui/NavigationPanel/NavigationPanelSkeleton";
 
 const Container = styled.div`
   display: grid;

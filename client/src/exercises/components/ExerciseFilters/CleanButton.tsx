@@ -1,5 +1,5 @@
-import styled from "@emotion/styled";
-import {Button} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {Button} from "@consus/react-ui";
 
 export const CleanButton = styled(Button)`
   width: fit-content;

@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Collapse, InteractiveRemoveButton} from "@consus/react-ui-v2";
-import {FormInput} from "@consus/react-forms-v2";
+
+import styled from 'styled-components';
+import {Collapse, InteractiveRemoveButton} from "@consus/react-ui";
+import {FormInput} from "@consus/react-forms";
 import {ExerciseGroup} from "../../routine.interface";
 import {ExerciseSetsForm} from "./ExerciseSetsForm";
 import {ExerciseFormInputsContainer} from "./containers/ExerciseFormInputsContainer";

@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {useSelectedTraining, useUpdateTraining} from "./training.hooks";
 import {useParams} from "react-router-dom";
-import {Collapse, Container, Divider, PlusButton, Text} from '@consus/react-ui-v2';
+import {Collapse, Container, Divider, PlusButton, Text} from '@consus/react-ui';
 import {RoutineDaysCollapse} from "../routines/components/RoutineDaysCollapse";
 import {createTrainingDays, getPreviousDays, splitDaysInWeeks} from "./training.utils";
 import {clone} from '../shared/lib/@consus/js-utils/ObjectUtils';

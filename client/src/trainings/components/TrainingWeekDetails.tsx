@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import {Card, Collapse} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+
+import {Card, Collapse} from '@consus/react-ui';
+import styled from 'styled-components';
 import {TrainingDay} from '../training.interface';
 import {TrainingDayDetails} from "./TracingTraining/TrainingDayDetails";
 import {DayHeader} from "../../routines/components/details/DayHeader";

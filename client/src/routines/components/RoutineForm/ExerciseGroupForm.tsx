@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Card, Collapse, DroppablePanel, Icon, InteractiveRemoveButton, Text} from "@consus/react-ui-v2";
-import {FormInput} from "@consus/react-forms-v2";
+
+import styled from 'styled-components';
+import {Card, Collapse, DroppablePanel, Icon, InteractiveRemoveButton, Text} from "@consus/react-ui";
+import {FormInput} from "@consus/react-forms";
 import {ExerciseGroup, RoutineExercise} from "../../routine.interface";
 import {ExerciseSetsForm} from "./ExerciseSetsForm";
 import {NewExerciseButton} from "./NewExerciseButton";
@@ -11,7 +11,7 @@ import {ExerciseContent} from "./containers/ExerciseContent";
 import {ExerciseFormInputsContainer} from "./containers/ExerciseFormInputsContainer";
 import {ExerciseGroupCard} from "./containers/ExerciseGroupCard";
 import {SortableTitle} from "./SortableTitle";
-import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms-v2/form.utils";
+import {moveDown, moveUp} from "../../../shared/lib/@consus/react-forms/form.utils";
 
 const Content = styled.div`
   padding-top: ${({theme}: any) => theme.spacing.xs}px;

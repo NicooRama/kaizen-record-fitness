@@ -1,7 +1,7 @@
-import {ThemeProvider} from "@emotion/react";
+import {ThemeProvider} from "styled-components";
 import {render} from '@testing-library/react';
 import React, {ReactElement} from 'react';
-import {ConsusTheme} from "@consus/react-ui-v2";
+import {ConsusTheme} from "@consus/react-ui";
 
 const primary = {
     black: 'hsla(159, 100%, 16%, 1)',
@@ -171,5 +171,6 @@ const TestThemeProvider = ({children}: { children: ReactElement }): ReactElement
     </ThemeProvider>
 
 export const renderWithTheme = (component: ReactElement, options: object = {}) => {
+    //@ts-ignore
     return render(component, {wrapper: TestThemeProvider, ...options})
 }

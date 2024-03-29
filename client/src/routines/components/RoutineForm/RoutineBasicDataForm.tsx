@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
+
 import * as Yup from 'yup';
-import {FormInput, FormRadioGroup, FormRichInput} from "@consus/react-forms-v2";
+import {FormInput, FormRadioGroup, FormRichInput} from "@consus/react-forms";
 import {renderType} from "../../routine.utils";
 
 export const basicDataValidationSchema = Yup.object().shape({

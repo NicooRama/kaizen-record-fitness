@@ -1,4 +1,4 @@
-/** @jsxImportSource @emotion/react */
+
 import {dynamicSort} from '@consus/js-utils';
 import {Running} from '../../running.interface';
 import dateFormat from "dateformat";

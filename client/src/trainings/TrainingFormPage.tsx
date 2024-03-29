@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
+
 import {useSaveTraining} from "./training.hooks";
 import {TrainingForm} from "./components/TrainingForm/TrainingForm";
-import {Container} from '@consus/react-ui-v2';
+import {Container} from '@consus/react-ui';
 
 export const TrainingFormPage = () => {
     const [saveTraining] = useSaveTraining();

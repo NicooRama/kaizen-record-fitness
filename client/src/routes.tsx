@@ -8,6 +8,7 @@ import {useLoggedIn} from "./authentication/authentication.hooks";
 import { routineRoutes } from './routines/routine.routes';
 import { trainingRoutes } from './trainings/training.routes';
 import {runningRoutes} from "./runnings/running.routes";
+import {basename} from "./basename";
 
 export const Routes = () => {
     const isLoggedIn = useLoggedIn();
@@ -15,7 +16,7 @@ export const Routes = () => {
     return (
         <main>
             <Switch>
-                <Route exact path={['', '/']} component={HomePage}/>
+                <Route exact path={['', '/', `${basename}`]} component={HomePage}/>
                 {staticRoutes()}
                 {authenticationRoutes()}
                 {exerciseRoutes(isLoggedIn)}

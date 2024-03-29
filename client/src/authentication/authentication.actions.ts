@@ -2,6 +2,7 @@ import {authenticationService} from "./authentication.service";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {history} from "../shared/history";
 import {messages} from "../core/messages";
+import {basename} from "../basename";
 
 export const sendActivationEmail = async (email: string) => {
     let response;
@@ -69,7 +70,7 @@ export const signIn = async (username: string, password: string, previousLocatio
     }
     localStorage.setItem('token', response.data.token)
     localStorage.setItem('user', JSON.stringify(response.data.user))
-    window.location.href = previousLocation || "/";
+    window.location.href = previousLocation || `${basename}/`;
 }
 
 export const signUp = async (username: string, password: string) => {

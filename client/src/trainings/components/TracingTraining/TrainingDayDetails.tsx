@@ -1,9 +1,9 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {TrainingDay} from "../../training.interface";
 import {ExerciseGroupType, renderExerciseGroupType} from "../../../routines/routine.utils";
-import {css} from "@emotion/react";
-import {mobileMediaQuery, Text} from "@consus/react-ui-v2";
+import {css} from "styled-components";
+import {mobileMediaQuery, Text} from "@consus/react-ui";
 import {PerformedSets} from "./PerformedSets";
 import {NextSetButtons} from "./NextSetButtons";
 import {Link} from 'react-router-dom';

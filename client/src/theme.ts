@@ -1,4 +1,4 @@
-import {ConsusTheme} from "@consus/react-ui-v2";
+import {ConsusTheme} from "@consus/react-ui";
 
 const primary = {
     black: 'hsla(13, 100%, 41%, 1)',
@@ -161,5 +161,10 @@ export const theme: ConsusTheme = {
         x2: 64,
         x3: 96,
         x4: 128,
+    },
+    breakpoints: {
+        mobile: {
+            max: 991,
+        }
     }
 }

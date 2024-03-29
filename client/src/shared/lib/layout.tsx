@@ -1,6 +1,6 @@
-import styled from "@emotion/styled";
+import styled from "styled-components";
 
-/** @jsxImportSource @emotion/react */
+
 
 export const Grid = ({
                          columns = '1fr',

@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {Text} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {Text} from "@consus/react-ui";
 
 const Container = styled.div`
   display: flex;

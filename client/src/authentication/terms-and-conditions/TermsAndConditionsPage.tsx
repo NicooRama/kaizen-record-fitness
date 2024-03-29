@@ -1,7 +1,7 @@
-import {Container} from '@consus/react-ui-v2';
-import styled from '@emotion/styled';
+import {Container} from '@consus/react-ui';
+import styled from 'styled-components';
 import React from 'react';
-/** @jsxImportSource @emotion/react */
+
 
 const Section = styled.div`
   p {

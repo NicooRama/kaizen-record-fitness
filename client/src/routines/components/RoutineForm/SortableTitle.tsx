@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
-import {fontAwesomeToIcon, Icon, Text} from "@consus/react-ui-v2";
+
+import styled from 'styled-components';
+import {fontAwesomeToIcon, Icon, Text} from "@consus/react-ui";
 import {faSortDown, faSortUp} from "@fortawesome/free-solid-svg-icons";
 import {StrUtils} from "@consus/js-utils";
 

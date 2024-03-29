@@ -1,8 +1,8 @@
-/** @jsxImportSource @emotion/react */
-import {ChangePasswordSuccessPage as ChangePasswordSuccess} from '@consus/react-forms-v2';
+
+import {ChangePasswordSuccessPage as ChangePasswordSuccess} from '@consus/react-forms';
 import { useHistory, useLocation } from 'react-router-dom';
 import {LocationDescriptorObject} from "history";
-import { Container } from '@consus/react-ui-v2';
+import { Container } from '@consus/react-ui';
 
 export const ChangePasswordSuccessPage = () => {
     const location: LocationDescriptorObject<{message: string}> = useLocation();

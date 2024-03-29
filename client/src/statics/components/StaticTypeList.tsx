@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import { EntityListCard, Text } from "@consus/react-ui-v2";
+
+import { EntityListCard, Text } from "@consus/react-ui";
 import {EntityCardsList} from "../../shared/components/apiList.layout";
 import {StaticType} from "../staticType.interface";
 import {EmptyMessage} from "../../shared/components/EmptyMessage";

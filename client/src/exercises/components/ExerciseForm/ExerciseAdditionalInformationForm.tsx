@@ -1,6 +1,6 @@
-/** @jsxImportSource @emotion/react */
+
 import {Static} from '../../../statics/static.interfaces';
-import {FormCheckOptionSelector, FormRadioGroup} from "@consus/react-forms-v2";
+import {FormCheckOptionSelector, FormRadioGroup} from "@consus/react-forms";
 import * as Yup from 'yup';
 
 interface Props {

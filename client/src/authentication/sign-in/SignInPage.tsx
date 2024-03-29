@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
 
-import { SignInForm } from "@consus/react-forms-v2";
-import { Container } from "@consus/react-ui-v2";
+
+import { SignInForm } from "@consus/react-forms";
+import { Container } from "@consus/react-ui";
 import {useLocation} from "react-router-dom";
 import {signIn} from "../authentication.actions";
 

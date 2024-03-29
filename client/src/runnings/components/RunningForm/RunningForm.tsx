@@ -1,10 +1,10 @@
-import {Button, Card, LoaderWrapper, Text} from "@consus/react-ui-v2"
+import {Button, Card, LoaderWrapper, Text} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
-import {FormDateTimeInput, FormInput, StandardValidations} from "@consus/react-forms-v2";
-import styled from '@emotion/styled';
+import {FormDateTimeInput, FormInput, StandardValidations} from "@consus/react-forms";
+import styled from 'styled-components';
 
-/** @jsxImportSource @emotion/react */
+
 const Container = styled(Card)`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.md}px;
@@ -92,6 +92,7 @@ export const RunningForm = ({
               handleSubmit,
               isSubmitting,
           }) => (
+            //@ts-ignore
             <Form>
                 <Container>
                     <Text size={'md'} weight={'bold'}>Registrar corrida</Text>

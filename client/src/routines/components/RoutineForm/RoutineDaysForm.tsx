@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import * as Yup from "yup";
 import {Exercise} from '../../../exercises/exercise.interface';
 import {ExercisesSwimlane} from "../../../exercises/components/ExercisesSwimlane";
@@ -12,18 +12,18 @@ import {
     mobileMediaQuery,
     Text,
     useToggle
-} from '@consus/react-ui-v2';
+} from '@consus/react-ui';
 import {ExerciseFiltersModal} from "../../../exercises/components/ExerciseFiltersModal";
 import {faFilter} from '@fortawesome/free-solid-svg-icons';
 import {FieldArray} from "formik";
-import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui-v2/NewItemButtonCard";
+import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
 import {RoutineDay} from "../../routine.interface";
 import {createDay, createRoutineExercise} from '../routine.utils';
-import {FormInput, FormRadioGroup} from '@consus/react-forms-v2';
+import {FormInput, FormRadioGroup} from '@consus/react-forms';
 import {ConventionalExercisesForm} from "./ConventionalExercisesForm";
 import {RoundExercisesForm} from "./RoundExercisesForm";
 import {renderSerieType} from "../../routine.utils";
-import {StandarValidations} from "../../../shared/lib/@consus/react-forms-v2/StandarValidations";
+import {StandarValidations} from "../../../shared/lib/@consus/react-forms/StandarValidations";
 import {ExerciseFilterName} from "../../../exercises/components/ExerciseFilters/ExerciseFilterName";
 
 const Container = styled.div`

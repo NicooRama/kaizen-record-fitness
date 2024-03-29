@@ -1,5 +1,5 @@
-import styled from "@emotion/styled";
-import {mobileMediaQuery} from "@consus/react-ui-v2";
+import styled from "styled-components";
+import {mobileMediaQuery} from "@consus/react-ui";
 
 export const ExerciseHeader = styled.div`
   display: flex;

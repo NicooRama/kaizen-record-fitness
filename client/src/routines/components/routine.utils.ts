@@ -18,7 +18,7 @@ export const createSet = () => (
 );
 
 export const createRoutineExercise = (exercise: Exercise, setsCount = 4) => {
-    const sets = [];
+    const sets: any[] = [];
     for(let i=0; i<setsCount; i++) {
         sets.push(createSet())
     }

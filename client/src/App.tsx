@@ -1,14 +1,17 @@
 import React from 'react';
 import './App.css';
-import {ThemeProvider} from "@emotion/react";
 import {theme} from "./theme";
 import {ToastContainer} from "react-toastify";
-import {ConsusGlobalStyles, SidebarProvider, toastContainerConfig} from "@consus/react-ui-v2";
-import {ConsusFormGlobalStyles} from "@consus/react-forms-v2";
+import {ConsusGlobalStyles, SidebarProvider, toastContainerConfig} from "@consus/react-ui";
+import {ConsusFormGlobalStyles} from "@consus/react-forms";
 import {Routes} from './routes';
+import 'react-toastify/dist/ReactToastify.css';
 import './shared/dateformat.spanish';
 import {FitnessSidebar} from "./core/FitnessSidebar";
-import {QueryClient, QueryClientProvider} from 'react-query'
+import {QueryClient, QueryClientProvider} from "react-query";
+import {ErrorBoundary} from 'react-error-boundary';
+import {ErrorPage} from "./shared/components/ErrorPage/ErrorPage";
+import {ThemeProvider} from "styled-components";
 
 const queryClient = new QueryClient({
     defaultOptions: {
@@ -30,7 +33,14 @@ function App() {
                         <ToastContainer {...toastContainerConfig as any} />
                         <ConsusGlobalStyles/>
                         <ConsusFormGlobalStyles/>
-                        <Routes/>
+                        <ErrorBoundary
+                            FallbackComponent={ErrorPage}
+                            onReset={() => {
+                                // reset the state of your app so the error doesn't happen again
+                            }}
+                        >
+                            <Routes/>
+                        </ErrorBoundary>
                     </SidebarProvider>
                 </QueryClientProvider>
             </ThemeProvider>

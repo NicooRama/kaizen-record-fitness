@@ -1,7 +1,7 @@
-/** @jsxImportSource @emotion/react */
-import styled from '@emotion/styled';
+
+import styled from 'styled-components';
 import {ExerciseDetailsPageHeaderContainer} from "./ExerciseDetailsPageHeaderContainer";
-import {ConfirmationPopoverButton, EditButton, Text, TrashButton} from "@consus/react-ui-v2";
+import {ConfirmationPopoverButton, EditButton, Text, TrashButton} from "@consus/react-ui";
 import {Link} from "react-router-dom";
 import {Exercise} from "../../exercise.interface";
 

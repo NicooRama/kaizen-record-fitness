@@ -1,5 +1,5 @@
-/** @jsxImportSource @emotion/react */
-import {Container} from '@consus/react-ui-v2';
+
+import {Container} from '@consus/react-ui';
 import {ExerciseForm} from "./components/ExerciseForm/ExerciseForm";
 import {useExercise} from "./exercise.hooks";
 import {useParams} from "react-router-dom";
