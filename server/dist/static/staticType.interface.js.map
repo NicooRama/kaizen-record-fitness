@@ -1,1 +1,1 @@
-{"version":3,"file":"staticType.interface.js","sourceRoot":"","sources":["../../src/static/staticType.interface.ts"],"names":[],"mappings":"","sourcesContent":["export interface StaticType{\r\n    _id?: string,\r\n    name: string,\r\n    accessor: string,\r\n    description: string,\r\n}\r\n"]}
+{"version":3,"file":"staticType.interface.js","sourceRoot":"","sources":["../../src/static/staticType.interface.ts"],"names":[],"mappings":"","sourcesContent":["export interface StaticType{\n    _id?: string,\n    name: string,\n    accessor: string,\n    description: string,\n}\n"]}
