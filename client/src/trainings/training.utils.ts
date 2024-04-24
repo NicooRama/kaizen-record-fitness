@@ -92,6 +92,7 @@ export enum NextSet {
 
 const getMaxPerformedSet = (performedSets: PerformedSet[], key: 'weight' | 'value') => {
     return performedSets.reduce((maxSet: PerformedSet | undefined, currentSet: PerformedSet) => {
+        if(!currentSet[key]) { return maxSet;}
         if (!maxSet || currentSet[key] > maxSet[key]) {
             return currentSet;
         } else {
@@ -101,7 +102,7 @@ const getMaxPerformedSet = (performedSets: PerformedSet[], key: 'weight' | 'valu
 }
 
 export const exerciseRecordsToPerformedSets = (exercises: TrainingExerciseRecord[]): PerformedSet[] => {
-    return exercises.map(exercise => exercise.performedSets.map(set => ({...set, updatedAt: exercise.updatedAt}))).flat()
+    return exercises.map(exercise => exercise.performedSets.map(set => ({...set, updatedAt: exercise.updatedAt}))).flat();
 }
 
 export const getPerformedSetMaxValueTitle = (performedSet: PerformedSet) => {
@@ -118,3 +119,11 @@ export const getPerformedSetMaxWeight = (performedSets: PerformedSet[]) => {
 export const getPerformedSetMaxValue = (performedSets: PerformedSet[]) => {
     return getMaxPerformedSet(performedSets, 'value')
 }
+
+export const isPerformedSetEmpty = (performedSet: PerformedSet) => {
+    return !performedSet.value && !performedSet.weight;
+}
+
+export const arePerformedSetsEmpty = (performedSets: PerformedSet[]) => {
+    return performedSets.every(isPerformedSetEmpty);
+};
