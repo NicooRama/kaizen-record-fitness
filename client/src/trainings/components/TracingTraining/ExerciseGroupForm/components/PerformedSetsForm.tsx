@@ -11,7 +11,7 @@ const PerformedSetsContainer = styled.div`
   display: grid;
   align-items: center;
   grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  grid-template-columns: repeat(auto-fill, 150px);
+  grid-template-columns: repeat(auto-fill, 200px);
 
     ${mobileMediaQuery} {
         grid-template-columns: 1fr;
@@ -54,7 +54,7 @@ const RepeatButton = styled(IconButton)`
 `
 
 const FormInputSet = styled(FormInput)`
-  width: 55px;
+  width: 75px;
 
     ${mobileMediaQuery} {
         width: 125px;
