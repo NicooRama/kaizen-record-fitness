@@ -22,9 +22,21 @@ const ExerciseGroupsContainer = styled.div`
 `
 
 const StyledLoaderWrapper = styled(LoaderWrapper as any)`
-  button, .loader {
-    margin-left: auto;
-  }
+    position: sticky;
+    bottom: 0;
+    padding-bottom: ${({theme}: any) => theme.spacing.md}px;
+    margin-bottom: -${({theme}: any) => theme.spacing.md}px;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    gap: ${({theme}: any) => theme.spacing.md}px;
+
+    z-index: 1;
+    
+    button, .loader {
+        margin-left: auto;
+    }
 `
 
 interface TrainingDayFormProps {
@@ -95,6 +107,7 @@ export const TrainingDayForm = ({
                         }
                     </ExerciseGroupsContainer>
                     <StyledLoaderWrapper loading={isSubmitting}>
+                        <Divider />
                         <Button type={'submit'} onClick={handleSubmit}>Guardar cambios del día</Button>
                     </StyledLoaderWrapper>
                 </Container>

@@ -34,6 +34,7 @@ export const HomePage = () => {
                         <Content>
                             <StyledTrainingCard training={[...trainings].pop()}
                                                 onContinueClick={() => {
+                                                    history.push(`/entrenamientos/${[...trainings].pop()._id}/seguimiento`);
                                                 }}
                                                 onRemove={async (training) => {
                                                 }}

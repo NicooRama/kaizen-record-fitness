@@ -62,7 +62,7 @@ export default defineConfig({
   server: {
     proxy: {
       [`${basename}/api`]: {
-        target: "http://localhost:4040",
+        target: "http://localhost:8090",
         changeOrigin: true,
         secure: false,
       }

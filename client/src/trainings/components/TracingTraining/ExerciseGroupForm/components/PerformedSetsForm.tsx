@@ -2,7 +2,7 @@
 import styled from 'styled-components';
 import {FieldArray, getIn} from "formik";
 import {PerformedSet, TrainingExercise} from "../../../../training.interface";
-import {IconButton, MinusButton, PlusButton, Text} from "@consus/react-ui";
+import {IconButton, MinusButton, mobileMediaQuery, PlusButton, Text} from "@consus/react-ui";
 import {FormInput} from "@consus/react-forms";
 import {createPerformedSet} from "../../../../training.utils";
 import {faRetweet} from "@fortawesome/free-solid-svg-icons";
@@ -12,16 +12,21 @@ const PerformedSetsContainer = styled.div`
   align-items: center;
   grid-gap: ${({theme}: any) => theme.spacing.xs}px;
   grid-template-columns: repeat(auto-fill, 150px);
+
+    ${mobileMediaQuery} {
+        grid-template-columns: 1fr;
+    }  
 `
 
 const PerformedSetContainer = styled.div`
-  display: flex;
-  align-items: center;
-  gap: ${({theme}: any) => theme.spacing.xxs}px;
-  padding: ${({theme}: any) => theme.spacing.xs}px;
-  margin-top: ${({theme}: any) => theme.spacing.md}px;
-  border: ${({theme}: any) => theme.border};
-  position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: ${({theme}: any) => theme.spacing.xxs}px;
+    padding: ${({theme}: any) => theme.spacing.xs}px;
+    margin-top: ${({theme}: any) => theme.spacing.md}px;
+    border: ${({theme}: any) => theme.border};
+    position: relative;
 `
 
 const FormInputSetContainer = styled.div`
@@ -29,23 +34,34 @@ const FormInputSetContainer = styled.div`
 `
 
 const RepeatButton = styled(IconButton)`
-  position: absolute;
-  top: -${({theme}: any) => theme.spacing.md - 2}px;
-  left: calc(50% - ${({theme}: any) => theme.spacing.sm}px);
-  &.mini {
-    padding: 2px;
-  }
-  &.circle {
     position: absolute;
-  }
+    top: -${({theme}: any) => theme.spacing.md - 2}px;
+    left: calc(50% - ${({theme}: any) => theme.spacing.sm}px);
+
+    &.mini {
+        padding: 2px;
+    }
+
+    &.circle {
+        position: absolute;
+    }
+
+    ${mobileMediaQuery} {
+        &.mini {
+            padding: 4px;
+        }
+    }
 `
 
 const FormInputSet = styled(FormInput)`
   width: 55px;
 
+    ${mobileMediaQuery} {
+        width: 125px;
+    }
+    
   input {
     text-align: center;
-    padding: ${({theme}: any) => theme.spacing.xs}px;
   }
 `
 

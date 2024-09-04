@@ -1,5 +1,13 @@
-import axios from 'axios';
+import axios, {AxiosResponse} from 'axios';
 import {config} from "../core/config";
+
+export type UploadMediaFileResponse = {
+    name: string,
+    key: string,
+    previewLink?: string,
+    link: string
+}
+
 
 const instance = axios.create({
     baseURL: config.storageApi.url,
@@ -19,11 +27,11 @@ const uploadFileByBase64 = (name: string, data: string, path: string) => {
 }
 
 
-const uploadExerciseImageByBase64 = (foodId: string, data: string) => {
-    return uploadFileByBase64(foodId, data, "Fitness/Exercises");
+const uploadExerciseImageByBase64 = (imageId: string, data: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
+    return uploadFileByBase64(imageId, data, "Fitness/Exercises");
 }
-const uploadExerciseImageByUrl = (foodId: string, url: string) => {
-    return uploadFileByUrl(foodId, url, "Fitness/Exercises");
+const uploadExerciseImageByUrl = (imageId: string, url: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
+    return uploadFileByUrl(imageId, url, "Fitness/Exercises");
 }
 
 export const storageService = {

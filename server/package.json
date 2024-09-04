@@ -10,6 +10,9 @@
     "start-dev": "ts-node -r tsconfig-paths/register ./src/app.ts",
     "start": "node dist/app.js",
     "start:watch": "nodemon -r tsconfig-paths/register ./src/app.ts",
+    "image:persistor": "ts-node ./src/scripts/images.persistor.ts",
+    "routineImages:normalizer": "ts-node ./src/scripts/routineImages.normalizer.ts",
+    "trainingImages:normalizer": "ts-node ./src/scripts/trainingImages.normalizer.ts",
     "clean": "rimraf ./dist/",
     "copy-pkg": "copyfiles ./package.json ./dist",
     "build": "npm run clean && tsc && npm run copy-pkg"
@@ -34,6 +37,7 @@
     "passport-local": "^1.0.0",
     "qs": "^6.9.4",
     "rimraf": "^3.0.2",
+    "ssl-root-cas": "^1.3.1",
     "winston": "^3.3.3",
     "winston-daily-rotate-file": "^4.5.0"
   },
