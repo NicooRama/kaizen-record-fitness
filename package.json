@@ -10,7 +10,8 @@
     "deploy:local": "git pull origin master --no-ff && npm run install && npm run build:all && cp ./server/.env.production ./server/dist/.env && pm2 restart fitness",
     "start": "node server/dist/app.js",
     "build": "cd ./server/dist && npm install",
-    "build:deploy": "cd ./server && npm run build && cd ../client && npm run build && cd ../"
+    "build:deploy": "cd ./server && npm run build && cd ../client && npm run build && cd ../",
+    "install": "cd ./server && npm install --legacy-peer-deps && cd ../client && npm install --legacy-peer-deps && cd ../"
   },
   "repository": {
     "type": "git",
