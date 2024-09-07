@@ -1,1 +1,0 @@
-{"version":3,"file":"running.interface.js","sourceRoot":"","sources":["../../src/running/running.interface.ts"],"names":[],"mappings":"","sourcesContent":["export interface Running {\n    _id?: string\n    date: Date;\n    duration: number; //seconds\n    distance: number; //km\n    rate: number; //seconds per km\n}\n"]}

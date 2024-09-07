@@ -1,1 +1,0 @@
-{"version":3,"file":"logger.js","sourceRoot":"","sources":["../../src/core/logger.ts"],"names":[],"mappings":";;;AAAA,iDAA4C;AAE/B,QAAA,MAAM,GAAc,IAAI,qBAAS,EAAE,CAAC","sourcesContent":["import {ApiLogger} from \"@consus/node-core\";\n\nexport const logger: ApiLogger = new ApiLogger();"]}
