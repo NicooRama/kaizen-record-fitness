@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "es2021",
     "module": "commonjs",
     "outDir": "dist",
     "sourceMap": true,
@@ -8,7 +8,8 @@
     "esModuleInterop": true,
     "baseUrl": "./src",
     "declaration": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "skipLibCheck": true
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", ".vscode", ".idea"]
