@@ -50,7 +50,7 @@ const schemaToUpdate = Joi.object({
     userId: Joi.string(),
     baseId: Joi.string(),
     name: Joi.string().max(250),
-    goal: Joi.string().max(250),
+    goal: Joi.string().allow('').max(250),
     description: Joi.string().allow('').max(5000),
     type: Joi.string().valid('daily', 'cyclical'),
     days: Joi.array().items(routineDaySchema),

@@ -21,6 +21,10 @@ import { FiltersCollapse } from './FiltersCollapse';
 import { FiltersContainer } from './FiltersContainer';
 import { CleanButton } from './CleanButton';
 
+const StyledCheckOptionsSelector = styled(CheckOptionsSelector)`
+    flex-wrap: wrap;
+`
+
 interface Props {
     modalities: Static[];
     groups: Static[];
@@ -92,60 +96,62 @@ export const ExerciseFilters = ({
 
     return (<ExerciseFiltersContainer>
         <ExerciseFilterName />
-        <FiltersCollapse title={'Modalidad'} initialOpen={initialOpenGroups}>
-            <FiltersContainer>
-                <RadioButtonGroup options={modalities}
-                                  render={"name"}
-                                  comparator={byName(selectedModality)}
-                                  onCheck={onRadioChange('modality')}
-                />
-            </FiltersContainer>
-        </FiltersCollapse>
-        <FiltersCollapse title={'Grupo'} initialOpen={initialOpenGroups}>
-            <FiltersContainer>
-                <RadioButtonGroup options={groups}
-                                  render={"name"}
-                                  comparator={byName(selectedGroup)}
-                                  onCheck={onRadioChange('group')}/>
-            </FiltersContainer>
-        </FiltersCollapse>
-        <FiltersCollapse title={'Músculos'} initialOpen={true}>
-            <FiltersContainer>
-                <CheckOptionsSelector options={muscles}
-                                      selecteds={selectedMuscles}
+        <>
+            <FiltersCollapse title={'Modalidad'} initialOpen={initialOpenGroups}>
+                <FiltersContainer>
+                    <RadioButtonGroup options={modalities}
                                       render={"name"}
-                                      comparator={checkOptionComparator}
-                                      onChange={onCheckChange('muscles', '|')}/>
-                <CleanButton onClick={() => clearFilterGroup('muscles')}>Limpiar</CleanButton>
-            </FiltersContainer>
-        </FiltersCollapse>
-        <FiltersCollapse title={'Músculos secundarios'} initialOpen={initialOpenGroups}>
-            <FiltersContainer>
-                <CheckOptionsSelector options={secondaryMuscles}
-                                      selecteds={selectedSecondaryMuscles}
+                                      comparator={byName(selectedModality)}
+                                      onCheck={onRadioChange('modality')}
+                    />
+                </FiltersContainer>
+            </FiltersCollapse>
+            <FiltersCollapse title={'Grupo'} initialOpen={initialOpenGroups}>
+                <FiltersContainer>
+                    <RadioButtonGroup options={groups}
                                       render={"name"}
-                                      comparator={checkOptionComparator}
-                                      onChange={onCheckChange('secondaryMuscles', '|')}/>
-                <CleanButton onClick={() => clearFilterGroup('secondaryMuscles')}>Limpiar</CleanButton>
-            </FiltersContainer>
-        </FiltersCollapse>
-        <FiltersCollapse title={'Acción'} initialOpen={initialOpenGroups}>
-            <FiltersContainer>
-                <RadioButtonGroup options={actions}
-                                  render={"name"}
-                                  comparator={byName(selectedAction)}
-                                  onCheck={onRadioChange('action')}/>
-            </FiltersContainer>
-        </FiltersCollapse>
-        <FiltersCollapse title={'Equipamiento'} initialOpen={initialOpenGroups}>
-            <FiltersContainer>
-                <CheckOptionsSelector options={equipments}
-                                      selecteds={selectedRequiredEquipments}
+                                      comparator={byName(selectedGroup)}
+                                      onCheck={onRadioChange('group')}/>
+                </FiltersContainer>
+            </FiltersCollapse>
+            <FiltersCollapse title={'Músculos'} initialOpen={true}>
+                <FiltersContainer>
+                    <StyledCheckOptionsSelector options={muscles}
+                                          selecteds={selectedMuscles}
+                                          render={"name"}
+                                          comparator={checkOptionComparator}
+                                          onChange={onCheckChange('muscles', '|')}/>
+                    <CleanButton onClick={() => clearFilterGroup('muscles')}>Limpiar</CleanButton>
+                </FiltersContainer>
+            </FiltersCollapse>
+            <FiltersCollapse title={'Músculos secundarios'} initialOpen={initialOpenGroups}>
+                <FiltersContainer>
+                    <StyledCheckOptionsSelector options={secondaryMuscles}
+                                          selecteds={selectedSecondaryMuscles}
+                                          render={"name"}
+                                          comparator={checkOptionComparator}
+                                          onChange={onCheckChange('secondaryMuscles', '|')}/>
+                    <CleanButton onClick={() => clearFilterGroup('secondaryMuscles')}>Limpiar</CleanButton>
+                </FiltersContainer>
+            </FiltersCollapse>
+            <FiltersCollapse title={'Acción'} initialOpen={initialOpenGroups}>
+                <FiltersContainer>
+                    <RadioButtonGroup options={actions}
                                       render={"name"}
-                                      comparator={checkOptionComparator}
-                                      onChange={onCheckChange('requiredEquipments', '|')}/>
-                <CleanButton onClick={() => clearFilterGroup('requiredEquipments')}>Limpiar</CleanButton>
-            </FiltersContainer>
-        </FiltersCollapse>
+                                      comparator={byName(selectedAction)}
+                                      onCheck={onRadioChange('action')}/>
+                </FiltersContainer>
+            </FiltersCollapse>
+            <FiltersCollapse title={'Equipamiento'} initialOpen={initialOpenGroups}>
+                <FiltersContainer>
+                    <StyledCheckOptionsSelector options={equipments}
+                                          selecteds={selectedRequiredEquipments}
+                                          render={"name"}
+                                          comparator={checkOptionComparator}
+                                          onChange={onCheckChange('requiredEquipments', '|')}/>
+                    <CleanButton onClick={() => clearFilterGroup('requiredEquipments')}>Limpiar</CleanButton>
+                </FiltersContainer>
+            </FiltersCollapse>
+        </>
     </ExerciseFiltersContainer>)
 };

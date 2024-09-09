@@ -15,6 +15,7 @@ const newEntityButtonMap = new Map([[
         label: 'Nuevo ejercicio',
         to: "/ejercicios/nuevo",
         icon: fontAwesomeToIcon(faPlus),
+        type: 'link'
     },
 ],
     [
@@ -23,6 +24,7 @@ const newEntityButtonMap = new Map([[
         label: 'Nueva rutina',
         to: "/rutinas/nuevo",
         icon: fontAwesomeToIcon(faPlus),
+        type: 'link'
     }
     ],
     [
@@ -31,6 +33,7 @@ const newEntityButtonMap = new Map([[
         label: 'Nuevo entrenamiento',
         to: "/entrenamientos/nuevo",
         icon: fontAwesomeToIcon(faPlus),
+        type: 'link'
     },
     ],
     [
@@ -39,6 +42,7 @@ const newEntityButtonMap = new Map([[
         label: 'Nueva corrida',
         to: "/corridas/nueva",
         icon: fontAwesomeToIcon(faPlus),
+        type: 'link'
     }
     ]
 ])
@@ -126,12 +130,14 @@ export const FitnessSidebar = () => {
             id: 'signIn',
             label: 'Acceder',
             to: "/ingresar",
+            type: 'link',
             icon: icons.user,
         },
         {
             id: 'signUp',
             label: 'Registrarse',
             to: "/registrarse",
+            type: 'link',
             icon: icons.signUp,
         },
     ]
@@ -140,7 +146,8 @@ export const FitnessSidebar = () => {
         id: 'logout',
         label: 'Salir',
         to: "/salir",
-        icon: icons.logout,
+        type: 'link',
+        icon: icons.logout
     };
 
     const loggedInButtons = [logoutButton];
@@ -152,7 +159,6 @@ export const FitnessSidebar = () => {
     }
 
     const topButtons = (!isLoggedIn ? loggedOutButtons : loggedInButtons);
-
 
     return (
         <Sidebar sections={sections}

@@ -11,6 +11,7 @@ import {renderType} from "../routine.utils";
 const Tags = styled.div`
   display: flex;
   gap: ${({theme}: any) => theme.spacing.xs}px;
+  align-items: center;
 
   button {
     padding: ${({theme}: any) => theme.spacing.xxs}px;

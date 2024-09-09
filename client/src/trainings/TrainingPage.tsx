@@ -2,7 +2,7 @@
 import {useRemoveTraining, useSelectedTraining, useTrainings} from "./training.hooks";
 import {Training} from "./training.interface";
 import {TrainingCard} from "./components/TrainingCard";
-import {Container, SkeletonCard, SkeletonLoader} from '@consus/react-ui';
+import {Container, mobileMediaQuery, SkeletonCard, SkeletonLoader} from '@consus/react-ui';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
@@ -12,6 +12,10 @@ import {CardListSkeleton} from "../shared/lib/@consus/react-ui/CardListSkeleton"
 
 const StyledApiPageContainer = styled(ApiPageContainer)`
     grid-template-columns: 1fr 2fr;
+
+    ${mobileMediaQuery} {
+        grid-template-columns: 1fr;
+    }
 `
 
 export const TrainingPage = () => {
