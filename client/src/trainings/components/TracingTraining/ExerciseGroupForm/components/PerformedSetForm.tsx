@@ -94,25 +94,25 @@ interface PerformedSetShortcut {
 }
 
 const buildShortcuts = (performedSet: PerformedSet, prevPerformedSet?: PerformedSet): PerformedSetShortcut[] => {
-    const defaultShortcut = {value: performedSet.quantity}
-    if (!prevPerformedSet) return [defaultShortcut];
+    let quantity: number;
+    try {
+        quantity = Number(performedSet.quantity);
+    }catch (e) {
+        console.error('error parsing quantity')
+        return [];
+    }
 
+    const quantities = [
+        quantity.toString(),
+        (quantity - 1).toString(),
+        (quantity - 2).toString(),
+    ]
+
+    if (!prevPerformedSet) return quantities.map(q => ({value: q}));
 
     if(performedSet.type === 'quantity'){
         const {weight, value} = prevPerformedSet;
-        let quantity: number;
-        try {
-            quantity = Number(performedSet.quantity);
-        }catch (e) {
-            console.error('error parsing quantity')
-            return [];
-        }
-
-        return [
-            {value: quantity.toString(), weight},
-            {value: (quantity - 1).toString(), weight},
-            {value: (quantity - 2).toString(), weight},
-        ];
+        return quantities.map(q => ({value: q, weight}));
     }
 
     return [];

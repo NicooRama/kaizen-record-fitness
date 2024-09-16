@@ -15,7 +15,7 @@ import {exerciseFormViews, SwitchFormViewButton} from "./components/SwitchFormVi
 import {useSwitchView} from "../useSwitchView";
 import {ExerciseMediaContainer} from "./components/ExerciseMediaContainer";
 import {ExerciseControlHeader} from './components/ExerciseControlHeader';
-import {getPreviousExercise, getPreviousExercises} from "../../../training.utils";
+import {getPreviousExercise, getPreviousExercises, getPreviousObservations} from "../../../training.utils";
 import {NextSetButtons} from "../NextSetButtons";
 import {NextTimeIcon} from "../../NextTimeIcon";
 import {ExerciseNameContainer} from "../ExerciseNameContainer";
@@ -24,6 +24,7 @@ import {ExerciseHeader} from "./components/ExerciseHeader";
 import {ExerciseViewContainer} from "./components/ExerciseViewContainer";
 import {ExerciseViewOptionContainer} from './components/ExerciseViewOptionContainer';
 import {TrainingExerciseHeader} from "./components/TrainingExerciseHeader";
+import {ExerciseObservationsForm} from "./components/ExerciseObservationsForm";
 
 const Container = styled.div`
   display: flex;
@@ -49,11 +50,13 @@ export const TrainingNormalExerciseGroupForm = ({
     const exercise = exerciseGroup.exercises[exerciseIndex];
     const previousExercise = getPreviousExercise(previousDays, exercise);
     const previousExercises = getPreviousExercises(previousDays, exercise);
+    const previousObservations = getPreviousObservations(previousExercises);
     const baseExercise = exercise.base;
 
     const {
         performedSetsName,
         nextSetName,
+        observationsName,
     } = getNames(name, exerciseIndex);
 
     const nextSetButtonConfig = previousExercise?.nextSet && NextSetButtons.find(config => config.value === previousExercise.nextSet);
@@ -79,6 +82,7 @@ export const TrainingNormalExerciseGroupForm = ({
                             </ExerciseControlHeader>
                             <PerformedSetsForm name={performedSetsName} previousExercise={previousExercise}/>
                             <NextTimeForm name={nextSetName}/>
+                            <ExerciseObservationsForm name={observationsName} previousObservations={previousObservations} />
                         </> : <TrainingExerciseInstructions trainingExercise={exercise}/>
                     }
                 </ExerciseViewOptionContainer>

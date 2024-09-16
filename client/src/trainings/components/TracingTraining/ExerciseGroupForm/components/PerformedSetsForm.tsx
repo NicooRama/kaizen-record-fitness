@@ -9,7 +9,7 @@ const PerformedSetsContainer = styled.div`
   display: grid;
   align-items: center;
   grid-gap: ${({theme}: any) => theme.spacing.xs}px;
-  grid-template-columns: repeat(auto-fill, 250px);
+  grid-template-columns: repeat(auto-fill, 270px);
 
     ${mobileMediaQuery} {
         grid-template-columns: 1fr;

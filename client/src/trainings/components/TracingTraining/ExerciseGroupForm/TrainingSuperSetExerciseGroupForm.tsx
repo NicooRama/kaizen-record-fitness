@@ -17,7 +17,7 @@ import {PerformedSetsForm} from "./components/PerformedSetsForm";
 import {NextTimeForm} from "./components/NextTimeForm";
 import {getNames} from "../tracingTraining.utils";
 import {faFireAlt} from "@fortawesome/free-solid-svg-icons";
-import {getPreviousExercise, getPreviousExercises} from "../../../training.utils";
+import {getPreviousExercise, getPreviousExercises, getPreviousObservations} from "../../../training.utils";
 import {ExerciseNameContainer} from "../ExerciseNameContainer";
 import {NextTimeIcon} from "../../NextTimeIcon";
 import {NextSetButtons} from "../NextSetButtons";
@@ -26,6 +26,7 @@ import {ExerciseHistoryIcon} from "./components/ExerciseHistoryIcon";
 import {ExerciseViewContainer} from './components/ExerciseViewContainer';
 import {ExerciseViewOptionContainer} from './components/ExerciseViewOptionContainer';
 import {TrainingExerciseHeader} from "./components/TrainingExerciseHeader";
+import {ExerciseObservationsForm} from "./components/ExerciseObservationsForm";
 
 const Container = styled.div`
   border-top: ${({theme}: any) => theme.border};
@@ -89,10 +90,12 @@ export const TrainingSuperSetExerciseGroupForm = ({
                                 const {
                                     performedSetsName,
                                     nextSetName,
+                                    observationsName,
                                 } = getNames(name, exerciseIndex);
 
                                 const previousExercise = getPreviousExercise(previousDays, exercise);
                                 const previousExercises = getPreviousExercises(previousDays, exercise);
+                                const previousObservations = getPreviousObservations(previousExercises);
                                 const nextSetButtonConfig = previousExercise?.nextSet && NextSetButtons.find(config => config.value === previousExercise.nextSet);
 
                                 return (
@@ -116,6 +119,7 @@ export const TrainingSuperSetExerciseGroupForm = ({
                                                                 </ExerciseControlHeader>
                                                                 <PerformedSetsForm name={performedSetsName} previousExercise={previousExercise}/>
                                                                 <NextTimeForm name={nextSetName}/>
+                                                                <ExerciseObservationsForm name={observationsName} previousObservations={previousObservations}/>
                                                             </> :
                                                             <TrainingExerciseInstructions trainingExercise={exercise}/>
                                                     }

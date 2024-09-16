@@ -21,7 +21,7 @@ const ExerciseGroupsContainer = styled.div`
   flex-direction: column;
 `
 
-const StyledLoaderWrapper = styled(LoaderWrapper as any)`
+const SaveButtonContainer = styled.div`
     position: sticky;
     bottom: 0;
     padding-bottom: ${({theme}: any) => theme.spacing.md}px;
@@ -34,7 +34,7 @@ const StyledLoaderWrapper = styled(LoaderWrapper as any)`
 
     z-index: 1;
     
-    button, .loader {
+    button {
         margin-left: auto;
     }
 `
@@ -106,10 +106,10 @@ export const TrainingDayForm = ({
                             ))
                         }
                     </ExerciseGroupsContainer>
-                    <StyledLoaderWrapper loading={isSubmitting}>
+                    <SaveButtonContainer>
                         <Divider />
-                        <Button type={'submit'} onClick={handleSubmit}>Guardar cambios del día</Button>
-                    </StyledLoaderWrapper>
+                        <Button type={'submit'} onClick={handleSubmit} disabled={isSubmitting}>{isSubmitting ? "Guardando..." : "Guardar cambios del día"}</Button>
+                    </SaveButtonContainer>
                 </Container>
             </Form>
         )}

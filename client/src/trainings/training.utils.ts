@@ -70,6 +70,11 @@ export const getPreviousExercise = (previousDays: TrainingDay[], exercise: Train
     return exercises.length > 0 ? exercises.pop() : undefined;
 };
 
+export const getPreviousObservations = (relatedExercises: TrainingExercise[]): string[] => {
+    return relatedExercises.map((relatedExercise) => relatedExercise.observations).flat();
+
+}
+
 export const isRelatedExercise = (exercise: Exercise, matchExercise: Exercise) => {
     return exercise._id === matchExercise._id
         || (!!exercise.baseId && exercise.baseId === matchExercise._id)
