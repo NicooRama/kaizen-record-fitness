@@ -1,5 +1,6 @@
 import {theme} from "../theme";
 import {authAxiosInstance, deleteAuthorizationHeader, setAuthorizationHeader} from "../core/axios";
+import {basename} from "../basename";
 
 const signUp = (activateBaseUrl: string, color?: string) => async (username: string, password: string) => {
     let response;
@@ -55,6 +56,6 @@ const AuthenticationService = (activateBaseUrl: string, changePasswordBaseUrl: s
     changePassword,
 });
 
-const baseUrl = `${window.location.protocol}//${window.location.host}`;
+const baseUrl = `${window.location.protocol}//${window.location.host}/${basename}`;
 
 export const authenticationService = AuthenticationService(`${baseUrl}/cuenta/activar`, `${baseUrl}/cuenta/cambiar-contrasena`, theme.colors.primary.normal);
