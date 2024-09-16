@@ -56,6 +56,6 @@ const AuthenticationService = (activateBaseUrl: string, changePasswordBaseUrl: s
     changePassword,
 });
 
-const baseUrl = `${window.location.protocol}//${window.location.host}/${basename}`;
+const baseUrl = `${window.location.protocol}//${window.location.host}${basename}`;
 
 export const authenticationService = AuthenticationService(`${baseUrl}/cuenta/activar`, `${baseUrl}/cuenta/cambiar-contrasena`, theme.colors.primary.normal);
