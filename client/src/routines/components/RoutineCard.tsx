@@ -1,5 +1,5 @@
 
-import {ActiveIndicator, Card, CardFooter, Description, mobileMediaQuery, Text} from '@consus/react-ui';
+import {ActiveIndicator, Card, CardFooter, Description, IconButton, mobileMediaQuery, Text} from '@consus/react-ui';
 import styled from 'styled-components';
 import {Routine} from '../routine.interface';
 import {renderType} from "../routine.utils";
@@ -8,6 +8,7 @@ import {MainTag} from "../../exercises/components/MainTag";
 import {css} from "styled-components";
 import {PrincipalDivider} from "./details/PrincipalDivider";
 import {RoutineDays} from "./RoutineDays";
+import {faCopy} from "@fortawesome/free-regular-svg-icons";
 
 const StyledCard = styled(Card)`
   padding: 0;
@@ -84,6 +85,7 @@ const HeaderContent = styled.div`
 interface Props {
     routine: Routine;
     onDetailsClick: () => void;
+    onCopyClick: () => void;
     onBodyClick?: () => void;
     onRemove: (routine: Routine) => Promise<void>;
     showControlButtons?: boolean;
@@ -96,6 +98,7 @@ export const RoutineCard = ({
                                 routine,
                                 onDetailsClick,
                                 onBodyClick,
+                                onCopyClick,
                                 showControlButtons = true,
                                 onRemove,
                                 className = '',
@@ -107,9 +110,11 @@ export const RoutineCard = ({
                 <HeaderContent>
                     <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
                     <Tags>
-                        <MainTag>
-                            {routine.goal}
-                        </MainTag>
+                        {
+                            routine.goal && <MainTag>
+                                {routine.goal}
+                            </MainTag>
+                        }
                         <SecondaryTag>
                             {renderType(routine.type)}
                         </SecondaryTag>
@@ -129,6 +134,16 @@ export const RoutineCard = ({
                     onActionClick={onDetailsClick}
                     confirmationRemoveMessage={'¿Estás seguro que querés eliminar la rutina?'}
                     editTitle={"Editar rutina"} removeTitle={"Eliminar rutina"}
-                    onClickRemove={async () => await onRemove(routine)}/>
+                    onClickRemove={async () => await onRemove(routine)}>
+            <IconButton
+                circle
+                color="info.normal"
+                icon={faCopy}
+                onClick={onCopyClick}
+                variant="secondary"
+                title={'Copiar'}
+                className={'remove-button'}
+            />
+        </CardFooter>
     </StyledCard>)
 };

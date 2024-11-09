@@ -30,6 +30,10 @@ export const RoutinePage = () => {
         history.push(`/rutinas/${selectedRoutine._id}/detalle`);
     }
 
+    const onCopyClick = () => {
+        history.push(`/rutinas/${selectedRoutine._id}/copiar`);
+    }
+
     return (<Container>
         <ApiPageContainer>
             <SkeletonLoader loading={loading} skeleton={<CardListSkeleton quantity={7} cardHeight={'66px'} />}>
@@ -45,6 +49,7 @@ export const RoutinePage = () => {
                         selectedRoutine && <RoutineCard routine={selectedRoutine}
                                                         onDetailsClick={onDetailsClick}
                                                         onRemove={handleRemoveRoutine}
+                                                        onCopyClick={onCopyClick}
                         />
                     }
                 </EntityDetails>

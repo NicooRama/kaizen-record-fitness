@@ -1,4 +1,3 @@
-
 import styled from 'styled-components';
 import {Stepper} from '../../../shared/lib/@consus/react-ui/Stepper/Stepper';
 import {Form, Formik} from 'formik';
@@ -10,17 +9,18 @@ import {useSteps} from '../../../shared/lib/@consus/react-forms/useSteps';
 import {daysValidationSchema, RoutineDaysForm} from "./RoutineDaysForm";
 import {useInfiniteExercises} from "../../../exercises/exercise.hooks";
 import {useStatics} from "../../../statics/static.hooks";
-import { RoutineFormSkeleton } from './RoutineFormSkeleton';
+import {RoutineFormSkeleton} from './RoutineFormSkeleton';
+import {FormMode} from "../../RoutineFormPage";
 
 const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({theme}: any) => theme.spacing.md}px;
+    display: flex;
+    flex-direction: column;
+    gap: ${({theme}: any) => theme.spacing.md}px;
 `
 
 interface Props {
     routine?: Routine;
-    editMode?: boolean;
+    mode?: FormMode;
     loading: boolean;
 }
 
@@ -40,7 +40,7 @@ const initialValues = (routine?: Routine) => {
 
 export const RoutineForm = ({
                                 routine,
-                                editMode,
+                                mode,
                                 loading
                             }: Props) => {
 
@@ -57,7 +57,7 @@ export const RoutineForm = ({
         secondaryMuscles,
     } = useStatics();
 
-    const stepInitialStatus = editMode ? 'completed' : 'uncompleted';
+    const stepInitialStatus = mode !== FormMode.CREATE ? 'completed' : 'uncompleted';
 
     const {
         steps,
@@ -112,17 +112,10 @@ export const RoutineForm = ({
 
     const handleSubmit = async (values: any, {setTouched, setSubmitting}: any) => {
         if (isLastStep) {
-            if (editMode) {
-                if (values.userId) {
-                    await updateRoutine(values);
-                } else {
-                    await saveRoutine({
-                        ...values,
-                        _id: undefined
-                    });
-                }
+            if (mode === FormMode.EDIT && values.userId) {
+                await updateRoutine(values);
             } else { //create mode
-                await saveRoutine(values);
+                await saveRoutine({...values, _id: undefined});
             }
 
         } else {
@@ -144,7 +137,7 @@ export const RoutineForm = ({
                     <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
                     {
                         //@ts-ignore
-                        loading ? <RoutineFormSkeleton /> : <Form>
+                        loading ? <RoutineFormSkeleton/> : <Form>
                             <Container>
                                 {step}
                                 <NavigationPanel showPrev={isFirstStep}

@@ -4,15 +4,21 @@ import {useRoutine} from "./routine.hooks";
 import {RoutineForm} from "./components/RoutineForm/RoutineForm";
 import {Container} from '@consus/react-ui';
 
-interface Props {
-    editMode?: boolean
+export enum FormMode {
+    CREATE = 'create',
+    COPY = 'copy',
+    EDIT = 'edit',
 }
 
-export const RoutineFormPage = ({editMode = false}: Props) => {
+interface Props {
+    mode?: FormMode;
+}
+
+export const RoutineFormPage = ({mode = FormMode.CREATE}: Props) => {
     const {id} = useParams<{ id: string }>();
     const [routine, isLoading] = useRoutine(id);
 
     return (<Container>
-        <RoutineForm routine={editMode ? routine : undefined} editMode={editMode} loading={isLoading}/>
+        <RoutineForm routine={mode !== FormMode.CREATE ? routine : undefined} mode={mode} loading={isLoading}/>
     </Container>)
 };

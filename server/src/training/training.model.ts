@@ -47,7 +47,7 @@ export const TrainingSchema: Schema = new Schema(
         endDate: Date,
         routine: RoutineSchema,
         days: [TrainingDaySchema]
-    }
+    }, {timestamps: true}
 );
 
 export const TrainingModel = model<Training & Document>('Training', TrainingSchema, 'trainings');

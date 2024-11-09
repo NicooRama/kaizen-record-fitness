@@ -52,9 +52,9 @@ export const RoutineList = ({
                                      <EntityListCardContainer>
                                          <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
                                          <Tags>
-                                             <MainTag>
+                                             {routine.goal && <MainTag>
                                                  {routine.goal}
-                                             </MainTag>
+                                             </MainTag>}
                                              <SecondaryTag>
                                                  {renderType(routine.type)}
                                              </SecondaryTag>
