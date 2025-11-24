@@ -1,4 +1,3 @@
-
 import styled from 'styled-components';
 import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms/FormInputFileOrUrl";
 import * as Yup from 'yup';
@@ -83,17 +82,24 @@ export const ExerciseMediasForm = () => {
                     ({form, push, remove}) => (
                         <>
                             {
-                                form.values.videos.map((video: string, i: number) => (
+                                form.values.videos.map((video: any, i: number) => (
                                     <MediaControl key={`video${i}`}>
                                         <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'}/>
                                         <ExerciseVideoContainer>
-                                            <ExerciseVideo video={video} />
+                                            <ExerciseVideo video={video.url || video.file} />
                                         </ExerciseVideoContainer>
-                                        <FormInput name={`videos.${i}`} type={'url'}/>
+                                        <FormInputFileOrUrl
+                                            fileName={`videos.${i}.file`}
+                                            urlName={`videos.${i}.url`}
+                                            urlLabel={'Url Video'}
+                                            fileLabel={'Subir video'}
+                                            accept={'video/*'}
+                                            maxSize={200}
+                                        />
                                     </MediaControl>
                                 ))
                             }
-                            <NewMediaButton onClick={() => push('')} title={'Nuevo video'} />
+                            <NewMediaButton onClick={() => push({url: '', file: ''})} title={'Nuevo video'} />
                         </>
                     )
                 }

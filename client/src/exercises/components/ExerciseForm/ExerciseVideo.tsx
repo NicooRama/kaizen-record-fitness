@@ -1,12 +1,14 @@
-
 import styled from 'styled-components';
 import {VideoFrame} from "@consus/react-ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faVideo} from "@fortawesome/free-solid-svg-icons";
 
 interface Props {
     video: string;
 }
+
+const StyledVideo = styled.video`
+    border-radius: 4px;
+`
 
 const VideoIcon = styled(FontAwesomeIcon)`
   display: flex;
@@ -26,6 +28,6 @@ const matchYoutubeUrl = (url: string) => {
 
 export const ExerciseVideo = ({video}: Props) => {
     return (<>
-        {matchYoutubeUrl(video) ? <VideoFrame videoUrl={video}/> : <VideoIcon icon={faVideo} size={'4x'}/> }
+        {matchYoutubeUrl(video) ? <VideoFrame videoUrl={video}/> :  <StyledVideo src={video} width="100%" height="100%" controls/>}
     </>)
 };

@@ -17,7 +17,7 @@ export interface Exercise {
     images: Image[];
     description: string;
     observations: string[];
-    videos: string[];
+    videos: Image[];
     plans: Static[];
     action: Static;
     requiredEquipments: Static[];
