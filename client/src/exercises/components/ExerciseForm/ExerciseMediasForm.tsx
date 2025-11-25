@@ -8,6 +8,7 @@ import {ExerciseImage} from "../ExerciseImage";
 import {FormInput} from '@consus/react-forms';
 import {ExerciseVideo} from "./ExerciseVideo";
 import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
+import {useFormikContext} from 'formik';
 
 const MediaContainer = styled.div`
   display: grid;
@@ -57,6 +58,9 @@ export const mediaValidationSchema = Yup.object().shape({
 })
 
 export const ExerciseMediasForm = () => {
+    const {values} = useFormikContext();
+    console.log(values);
+
     return (<>
         <MediaContainer>
             <FieldArray name={'images'}>
