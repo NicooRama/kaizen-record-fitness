@@ -1,19 +1,19 @@
 
 import styled from 'styled-components';
-import {FormInputFileOrUrl} from "../../../shared/lib/@consus/react-forms/FormInputFileOrUrl";
+import { FormInputFileOrUrl } from "../../../shared/lib/@consus/react-forms/FormInputFileOrUrl";
 import * as Yup from 'yup';
-import {FieldArray} from 'formik';
-import {Image} from "../../exercise.interface";
-import {Card, InteractiveRemoveButton, mobileMediaQuery,} from "@consus/react-ui";
-import {ExerciseImage} from "../ExerciseImage";
-import {FormInput} from '@consus/react-forms';
-import {ExerciseVideo} from "./ExerciseVideo";
-import {NewItemButtonCard} from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
+import { FieldArray } from 'formik';
+import { Image } from "../../exercise.interface";
+import { Card, InteractiveRemoveButton, mobileMediaQuery, } from "@consus/react-ui";
+import { ExerciseImage } from "../ExerciseImage";
+import { FormInput } from '@consus/react-forms';
+import { ExerciseVideo } from "./ExerciseVideo";
+import { NewItemButtonCard } from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
 
 const MediaContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
+  grid-gap: ${({ theme }: any) => theme.spacing.sm}px;
 
   ${mobileMediaQuery} {
     grid-template-columns: 1fr;
@@ -21,13 +21,13 @@ const MediaContainer = styled.div`
 `
 
 const StyledExerciseImage = styled(ExerciseImage)`
-  border: ${({theme}: any) => theme.border};
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
+  border: ${({ theme }: any) => theme.border};
+  border-radius: ${({ theme }: any) => theme.borderRadius}px;
 `
 
 const ExerciseVideoContainer = styled.div`
-  border: ${({theme}: any) => theme.border};
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
+  border: ${({ theme }: any) => theme.border};
+  border-radius: ${({ theme }: any) => theme.borderRadius}px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -36,7 +36,7 @@ const ExerciseVideoContainer = styled.div`
 const MediaControl = styled(Card)`
   position: relative;
   display: grid;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
+  gap: ${({ theme }: any) => theme.spacing.xs}px;
   grid-template-rows: 320px auto;
   height: fill-available;
   
@@ -62,34 +62,34 @@ export const ExerciseMediasForm = () => {
         <MediaContainer>
             <FieldArray name={'images'}>
                 {
-                    ({form, push, remove}) => (
+                    ({ form, push, remove }) => (
                         <>
                             {
                                 form.values.images.map((image: Image, i: number) => (
                                     <MediaControl key={`image${i}`}>
                                         <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
-                                        <StyledExerciseImage image={image} name={`image${i}`}/>
-                                        <FormInputFileOrUrl fileName={`images.${i}.file`} urlName={`images.${i}.url`}/>
+                                        <StyledExerciseImage image={image} name={`image${i}`} />
+                                        <FormInputFileOrUrl fileName={`images.${i}.file`} urlName={`images.${i}.url`} />
                                     </MediaControl>
                                 ))
                             }
-                            <NewMediaButton onClick={() => push({url: '', file: ''})} title={'Nueva imagen'} />
+                            <NewMediaButton onClick={() => push({ url: '', file: '' })} title={'Nueva imagen'} />
                         </>
                     )
                 }
             </FieldArray>
             <FieldArray name={'videos'}>
                 {
-                    ({form, push, remove}) => (
+                    ({ form, push, remove }) => (
                         <>
                             {
                                 form.values.videos.map((video: string, i: number) => (
                                     <MediaControl key={`video${i}`}>
-                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'}/>
+                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
                                         <ExerciseVideoContainer>
                                             <ExerciseVideo video={video} />
                                         </ExerciseVideoContainer>
-                                        <FormInput name={`videos.${i}`} type={'url'}/>
+                                        <FormInputFileOrUrl fileName={`videos.${i}.file`} urlName={`videos.${i}.url`} />
                                     </MediaControl>
                                 ))
                             }
