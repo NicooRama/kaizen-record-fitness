@@ -32,7 +32,9 @@ export const RoutineSwimlane = ({routines, onClick, selectedRoutine}: Props) => 
                                                                   onRemove={async () => {
                                                                   }}
                                                                   showControlButtons={false}
-                                                                  onDetailsClick={() => onDetailsClick(routine)}/>)
+                                                                  onDetailsClick={() => onDetailsClick(routine)}
+                                                                  onCopyClick={() => {}}
+                                                                  />)
         }
     </RoutineSwimlaneContainer>)
 };
