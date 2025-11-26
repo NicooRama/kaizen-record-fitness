@@ -9,7 +9,7 @@ const requiredFields = ['name', 'group'];
 
 const imageValidation = Joi.object({
     _id: Joi.string(),
-    url: Joi.string().max(5000),
+    url: Joi.string().max(5000).allow(''),
     storedUrl: Joi.string().max(5000),
     file: Joi.string().allow(''),
 });
@@ -39,7 +39,7 @@ const schemaToUpdate = Joi.object({
     description: Joi.string().allow('').max(5000),
     observations: Joi.array().items(Joi.string().max(1000)),
     steps: Joi.array().items(Joi.string().max(1000)),
-    videos: Joi.array().items(Joi.string().max(5000)),
+    videos: Joi.array().items(imageValidation),
     howTo: Joi.object({
         _id: Joi.string(),
        shouldDo: Joi.array().items(Joi.string().max(1000)),

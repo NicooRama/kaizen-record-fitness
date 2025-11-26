@@ -26,7 +26,7 @@ app.use(logId);
 app.use(cors({credentials: true, origin: true, exposedHeaders: 'X-Total-Count'}));
 app.use(compression());
 app.use(bodyParser.urlencoded({extended: false}));
-app.use(bodyParser.json({limit: '50mb'}));
+app.use(bodyParser.json({limit: '500mb'}));
 
 app.use(`${apiBaseUrl}/exercises`, exerciseRouter);
 app.use(`${apiBaseUrl}/routines`, routineRouter);

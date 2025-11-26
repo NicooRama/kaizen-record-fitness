@@ -1,36 +1,29 @@
 
-import styled from 'styled-components';
-import {useExercise, useRemoveExercise} from "./exercise.hooks";
-import {Link, useHistory, useParams} from "react-router-dom";
 import {
-    ConfirmationPopoverButton,
     Description,
     Divider,
-    EditButton,
     Text,
-    TrashButton,
     VerticalDivider
 } from '@consus/react-ui';
-import {ExerciseMedia} from "./components/ExerciseMedia";
-import {toName} from "../statics/static.utils";
-import {MainTag} from "./components/MainTag";
-import {SecondaryTag} from "./components/SecondaryTag";
-import {Switcher} from "../shared/lib/@consus/react-ui/Switcher";
-import {useCallback, useEffect, useState} from 'react';
-import {SimpleList} from "../shared/lib/@consus/react-ui/SimpleList";
-import {useQueryParamValue} from "../core/router.hooks";
-import {queryParamsObjectToString} from "../core/router.utils";
-import {ExerciseInstructionsRow} from "./components/ExerciseInstructionsRow";
-import {ExerciseDataRow} from "./components/ExerciseDataRow";
-import {ExerciseDetailsPageContainer} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
-import {ExerciseDetailsPageContent} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContent";
-import {ExerciseDetailsPageInformation} from "./components/ExerciseDetailsPage/ExerciseDetailsPageInformation";
-import {ExerciseDetailsPageHeaderContainer} from './components/ExerciseDetailsPage/ExerciseDetailsPageHeaderContainer';
-import {ExerciseDetailsPageSkeleton} from "./components/ExerciseDetailsPage/ExerciseDetailsPageSkeleton";
-import {ExerciseDetailsPageDescriptionRow} from './components/ExerciseDetailsPage/ExerciseDetailsPageDescriptionRow';
-import {ExerciseDetailsHeader} from "./components/ExerciseDetailsPage/ExerciseDetailsHeader";
-import {ExerciseInstructionsDetails} from "./components/ExerciseDetailsPage/ExerciseInstructionsDetails";
-import {ExerciseDetailsMedia} from "./components/ExerciseDetailsPage/ExerciseDetailsMedia";
+import { useCallback, useEffect, useState } from 'react';
+import { useHistory, useParams } from "react-router-dom";
+import styled from 'styled-components';
+import { useQueryParamValue } from "../core/router.hooks";
+import { queryParamsObjectToString } from "../core/router.utils";
+import { Switcher } from "../shared/lib/@consus/react-ui/Switcher";
+import { toName } from "../statics/static.utils";
+import { ExerciseDataRow } from "./components/ExerciseDataRow";
+import { ExerciseDetailsHeader } from "./components/ExerciseDetailsPage/ExerciseDetailsHeader";
+import { ExerciseDetailsMedia } from "./components/ExerciseDetailsPage/ExerciseDetailsMedia";
+import { ExerciseDetailsPageContainer } from "./components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
+import { ExerciseDetailsPageContent } from "./components/ExerciseDetailsPage/ExerciseDetailsPageContent";
+import { ExerciseDetailsPageDescriptionRow } from './components/ExerciseDetailsPage/ExerciseDetailsPageDescriptionRow';
+import { ExerciseDetailsPageInformation } from "./components/ExerciseDetailsPage/ExerciseDetailsPageInformation";
+import { ExerciseDetailsPageSkeleton } from "./components/ExerciseDetailsPage/ExerciseDetailsPageSkeleton";
+import { ExerciseInstructionsDetails } from "./components/ExerciseDetailsPage/ExerciseInstructionsDetails";
+import { MainTag } from "./components/MainTag";
+import { SecondaryTag } from "./components/SecondaryTag";
+import { useExercise, useRemoveExercise } from "./exercise.hooks";
 
 const TagsContainer = styled.div`
   display: flex;

@@ -12,7 +12,12 @@ export type UploadMediaFileResponse = {
 const instance = axios.create({
     baseURL: config.storageApi.url,
     headers: {'x-api-key': config.storageApi.apiKey},
+    timeout: 300000, // 5 minutes timeout for large uploads
 });
+
+// Configure axios defaults for large payloads (using any to bypass TypeScript limitations in older axios)
+(instance.defaults as any).maxBodyLength = 500 * 1024 * 1024; // 500MB
+(instance.defaults as any).maxContentLength = 500 * 1024 * 1024; // 500MB
 
 const createFolder = (name: string, path: string) => {
     return instance.post('/api/storage/folders', {name, path});

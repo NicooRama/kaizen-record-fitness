@@ -12,7 +12,7 @@ import {checkExerciseExists, exerciseValidationSchema} from "./exercise.validati
 import {exerciseMessages} from "./exercise.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
-import {uploadImages} from "./exercise.middleware";
+import {uploadImages, uploadVideos} from "./exercise.middleware";
 
 export const exerciseRouter = Router();
 
@@ -40,6 +40,7 @@ exerciseRouter.post('', [
     addUserToBody,
     checkExerciseExists,
     uploadImages,
+    uploadVideos
 ], exerciseController.create);
 
 exerciseRouter.patch('/:id', [
@@ -48,6 +49,7 @@ exerciseRouter.patch('/:id', [
     addUserToBody,
     checkExerciseExists,
     uploadImages,
+    uploadVideos
 ], exerciseController.update);
 
 exerciseRouter.delete('/:id', [

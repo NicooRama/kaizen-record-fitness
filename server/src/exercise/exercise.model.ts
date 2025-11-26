@@ -2,7 +2,7 @@ import {Document, model, Schema} from 'mongoose';
 import {Exercise} from "./exercise.interface";
 import {StaticSchema} from "../static/static.model";
 
-const ImageSchema: Schema = new Schema(
+const MediaSchema: Schema = new Schema(
     {
         url: String,
         storedUrl: String,
@@ -24,10 +24,10 @@ export const ExerciseSchema: Schema = new Schema(
         group: StaticSchema,
         mainMuscle: StaticSchema,
         secondaryMuscles: [StaticSchema],
-        images: [ImageSchema],
+        images: [MediaSchema],
         description: String,
         observations: [String],
-        videos: [String],
+        videos: [MediaSchema],
         plans: [StaticSchema],
         action: StaticSchema,
         requiredEquipments: [StaticSchema],

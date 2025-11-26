@@ -3,12 +3,12 @@ import {LoggedRequest} from "@consus/node-core";
 import {Response, NextFunction} from "express";
 import {storageService} from "../shared/storage.service";
 import {logger} from "../core/logger";
-import {Image} from "./exercise.interface";
+import {Media} from "./exercise.interface";
 
-const isImageDefine = image => image.url || image.file
+const isMediaDefine = media => media.url || media.file
 
 export const uploadImages = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
-    if (!req.body.images.some(isImageDefine)) {
+    if (!req.body.images.some(isMediaDefine)) {
         return next();
     };
 
@@ -18,7 +18,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
         req.body._id = _id;
     }
 
-    const images: Image[] = req.body.images.filter(isImageDefine);
+    const images: Media[] = req.body.images.filter(isMediaDefine);
 
     let lastIndex = 0;
     try {
@@ -34,7 +34,43 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
             params: {
                 _id: req.body.id + lastIndex,
                 url: images[lastIndex]?.url,
-                file: images[lastIndex]?.file,
+                file: images[lastIndex]?.file.substring(0, 50),
+            }
+        });
+        // next(error);
+    }
+
+    next();
+}
+
+export const uploadVideos = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
+    if (!req.body.videos.some(isMediaDefine)) {
+        return next();
+    };
+
+    let _id: any = req.params.id;
+    if (!_id) {
+        _id = new Types.ObjectId()
+        req.body._id = _id;
+    }
+
+    const videos: Media[] = req.body.videos.filter(isMediaDefine);
+
+    let lastIndex = 0;
+    try {
+        for (let i = 0; i < videos.length; i++) {
+            lastIndex = i;
+            const video = videos[i];
+            video.storedUrl = await uploadImage(_id, i, video.file || video.url, !!video.file)
+        }
+    } catch (error) {
+        logger.error('Error found on video upload', {
+            req,
+            error,
+            params: {
+                _id: req.body.id + lastIndex,
+                url: videos[lastIndex]?.url,
+                file: videos[lastIndex]?.file.substring(0, 50),
             }
         });
         // next(error);
