@@ -1,6 +1,6 @@
 import { Static } from "../statics/static.interfaces";
 
-export interface Image {
+export interface Media {
     url?: string;
     storedUrl?: string;
     file?: string;
@@ -14,10 +14,10 @@ export interface Exercise {
     group: Static;
     mainMuscle: Static;
     secondaryMuscles: Static[];
-    images: Image[];
+    images: Media[];
     description: string;
     observations: string[];
-    videos: string[];
+    videos: Media[];
     plans: Static[];
     action: Static;
     requiredEquipments: Static[];

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { FormInputFileOrUrl } from "../../../shared/lib/@consus/react-forms/FormInputFileOrUrl";
 import * as Yup from 'yup';
 import { FieldArray } from 'formik';
-import { Image } from "../../exercise.interface";
+import { Media } from "../../exercise.interface";
 import { Card, InteractiveRemoveButton, mobileMediaQuery, } from "@consus/react-ui";
 import { ExerciseImage } from "../ExerciseImage";
 import { FormInput } from '@consus/react-forms';
@@ -65,7 +65,7 @@ export const ExerciseMediasForm = () => {
                     ({ form, push, remove }) => (
                         <>
                             {
-                                form.values.images.map((image: Image, i: number) => (
+                                form.values.images.map((image: Media, i: number) => (
                                     <MediaControl key={`image${i}`}>
                                         <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
                                         <StyledExerciseImage image={image} name={`image${i}`} />
@@ -83,13 +83,16 @@ export const ExerciseMediasForm = () => {
                     ({ form, push, remove }) => (
                         <>
                             {
-                                form.values.videos.map((video: string, i: number) => (
+                                form.values.videos.map((video: Media, i: number) => (
                                     <MediaControl key={`video${i}`}>
                                         <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
                                         <ExerciseVideoContainer>
-                                            <ExerciseVideo video={video} />
+                                            <ExerciseVideo video={(video.file || video.url || video.storedUrl)!} />
                                         </ExerciseVideoContainer>
-                                        <FormInputFileOrUrl fileName={`videos.${i}.file`} urlName={`videos.${i}.url`} />
+                                        <FormInputFileOrUrl fileName={`videos.${i}.file`}
+                                            urlLabel='Url video'
+                                            fileLabel='Subir video'
+                                            urlName={`videos.${i}.url`} accept="video/*" />
                                     </MediaControl>
                                 ))
                             }

@@ -1,13 +1,13 @@
 
 import styled from 'styled-components';
-import {Image} from "../exercise.interface";
+import {Media} from "../exercise.interface";
 import {useState} from "react";
 import {css} from 'styled-components';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faImage} from '@fortawesome/free-regular-svg-icons';
 
 interface Props {
-    image: Image;
+    image: Media;
     name: string;
     className?: string;
 }

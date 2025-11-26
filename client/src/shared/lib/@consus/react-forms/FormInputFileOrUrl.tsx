@@ -34,6 +34,7 @@ interface Props {
     urlName: string;
     urlLabel?: string;
     fileLabel?: string;
+    accept?: string;
 }
 
 export const FormInputFileOrUrl = ({
@@ -41,6 +42,7 @@ export const FormInputFileOrUrl = ({
                                        urlName,
                                        urlLabel = 'Url Imagen',
                                        fileLabel = 'Subir imagen',
+                                       accept,
                                    }: Props) => {
     const {values} = useFormikContext();
 
@@ -49,6 +51,6 @@ export const FormInputFileOrUrl = ({
                    name={urlName}
                    disabled={!!getIn(values, fileName)}
         />
-        <FormInputFile label={fileLabel} name={fileName} maxSize={4}/>
+        <FormInputFile label={fileLabel} name={fileName} maxSize={125} accept={accept}/>
     </Container>)
 };
