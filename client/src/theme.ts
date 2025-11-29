@@ -149,7 +149,7 @@ export const theme: ConsusTheme = {
     boxShadow: `0px 2px 5px #ced4da`,
     transitionDuration: '1s',
     border: `1px solid #E0E0E0`,
-    borderRadius: 4,
+    borderRadius: 8,
     spacing: {
         xxs: 4,
         xs: 8,

@@ -7,7 +7,11 @@ import {splitDaysInWeeks} from "../training.utils";
 import {TrainingWeekDetails} from "./TrainingWeekDetails";
 
 const StyledCard = styled(Card)`
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   padding: 0;
+  height: 100%;
 `
 
 const Container = styled.div`
@@ -15,6 +19,7 @@ const Container = styled.div`
   padding: ${({theme}: any) => theme.spacing.md}px;
   gap: ${({theme}: any) => theme.spacing.xs}px;
   flex-direction: column;
+  flex: 1;
 
   & > div > p {
     margin: 0;
@@ -54,6 +59,7 @@ interface Props {
     className?: string;
     showRemove?: boolean;
     lastWeekOpened?: boolean;
+    allowWeekDetails?: boolean;
 }
 
 export const TrainingCard = ({
@@ -63,6 +69,7 @@ export const TrainingCard = ({
                                  className = '',
                                  showRemove = true,
                                  lastWeekOpened = true,
+                                 allowWeekDetails = true,
                              }: Props) => {
     const weeks = splitDaysInWeeks(training);
 
@@ -77,6 +84,7 @@ export const TrainingCard = ({
                     <>
                         <WeekDivider/>
                         <TrainingWeekDetails week={week} number={weekIndex + 1}
+                                             allowWeekDetails={allowWeekDetails}
                                              initialOpen={lastWeekOpened && weekIndex === weeks.length - 1}/>
                         <WeekDivider/>
                     </>

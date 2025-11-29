@@ -1,7 +1,7 @@
 
 import {SkeletonCard, swiperScrollBar} from '@consus/react-ui';
 import styled from 'styled-components';
-import {ExerciseCard} from "./ExerciseCard";
+import {ExerciseCard} from "./ExerciseCard/ExerciseCard";
 import {useInView} from "react-intersection-observer";
 import {useInfiniteExercises} from "../exercise.hooks";
 import {useEffect} from "react";

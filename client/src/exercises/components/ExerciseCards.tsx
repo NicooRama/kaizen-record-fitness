@@ -2,7 +2,7 @@
 
 import styled from "styled-components";
 import {Exercise} from "../exercise.interface";
-import {ExerciseCard} from "./ExerciseCard";
+import {ExerciseCard} from "./ExerciseCard/ExerciseCard";
 import {Grid} from "../../shared/lib/layout";
 import {mobileMediaQuery} from "@consus/react-ui";
 

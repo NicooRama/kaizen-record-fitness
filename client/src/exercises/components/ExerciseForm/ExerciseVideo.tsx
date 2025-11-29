@@ -4,6 +4,7 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 
 interface Props {
     video: string;
+    videoRef?: React.RefObject<HTMLVideoElement | null>;
 }
 
 const StyledVideo = styled.video`
@@ -24,8 +25,8 @@ const matchYoutubeUrl = (url: string) => {
     return false;
 }
 
-export const ExerciseVideo = ({video}: Props) => {
+export const ExerciseVideo = ({video, videoRef}: Props) => {
     return (<>
-        {matchYoutubeUrl(video) ? <VideoFrame videoUrl={video}/> :  <StyledVideo src={video} width="100%" height="100%" controls/>}
+        {matchYoutubeUrl(video) ? <VideoFrame videoUrl={video}/> :  <StyledVideo src={video} width="100%" height="100%" controls ref={videoRef}/>}
     </>)
 };

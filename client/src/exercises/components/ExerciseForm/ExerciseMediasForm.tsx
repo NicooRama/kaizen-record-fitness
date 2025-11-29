@@ -4,15 +4,16 @@ import { FormInputFileOrUrl } from "../../../shared/lib/@consus/react-forms/Form
 import * as Yup from 'yup';
 import { FieldArray } from 'formik';
 import { Media } from "../../exercise.interface";
-import { Card, InteractiveRemoveButton, mobileMediaQuery, } from "@consus/react-ui";
+import { Card, InteractiveRemoveButton, mobileMediaQuery, FlexContainer } from "@consus/react-ui";
 import { ExerciseImage } from "../ExerciseImage";
 import { FormInput } from '@consus/react-forms';
 import { ExerciseVideo } from "./ExerciseVideo";
 import { NewItemButtonCard } from "../../../shared/lib/@consus/react-ui/NewItemButtonCard";
+import { ExerciseVideoForm } from './ExerciseVideoForm';
 
 const MediaContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   grid-gap: ${({ theme }: any) => theme.spacing.sm}px;
 
   ${mobileMediaQuery} {
@@ -25,20 +26,13 @@ const StyledExerciseImage = styled(ExerciseImage)`
   border-radius: ${({ theme }: any) => theme.borderRadius}px;
 `
 
-const ExerciseVideoContainer = styled.div`
-  border: ${({ theme }: any) => theme.border};
-  border-radius: ${({ theme }: any) => theme.borderRadius}px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`
 
 const MediaControl = styled(Card)`
   position: relative;
   display: grid;
   gap: ${({ theme }: any) => theme.spacing.xs}px;
   grid-template-rows: 320px auto;
-  height: fill-available;
+  height: fit-content;
   
   span {
     height: 24px;
@@ -49,7 +43,10 @@ const MediaControl = styled(Card)`
 `
 
 const NewMediaButton = styled(NewItemButtonCard)`
-  min-height: 320px;
+  min-height: 428px;
+  height: auto;
+  width: 100%;
+  box-sizing: border-box;
 `
 
 export const mediaValidationSchema = Yup.object().shape({
@@ -63,41 +60,32 @@ export const ExerciseMediasForm = () => {
             <FieldArray name={'images'}>
                 {
                     ({ form, push, remove }) => (
-                        <>
+                        <FlexContainer direction='column'>
                             {
                                 form.values.images.map((image: Media, i: number) => (
                                     <MediaControl key={`image${i}`}>
                                         <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
-                                        <StyledExerciseImage image={image} name={`image${i}`} />
+                                        <StyledExerciseImage image={image} name={`image${i}`} fit='contain'/>
                                         <FormInputFileOrUrl fileName={`images.${i}.file`} urlName={`images.${i}.url`} />
                                     </MediaControl>
                                 ))
                             }
                             <NewMediaButton onClick={() => push({ url: '', file: '' })} title={'Nueva imagen'} />
-                        </>
+                        </FlexContainer>
                     )
                 }
             </FieldArray>
             <FieldArray name={'videos'}>
                 {
                     ({ form, push, remove }) => (
-                        <>
+                        <FlexContainer direction='column'>
                             {
                                 form.values.videos.map((video: Media, i: number) => (
-                                    <MediaControl key={`video${i}`}>
-                                        <InteractiveRemoveButton onClick={() => remove(i)} onCorner type={'button'} />
-                                        <ExerciseVideoContainer>
-                                            <ExerciseVideo video={(video.file || video.url || video.storedUrl)!} />
-                                        </ExerciseVideoContainer>
-                                        <FormInputFileOrUrl fileName={`videos.${i}.file`}
-                                            urlLabel='Url video'
-                                            fileLabel='Subir video'
-                                            urlName={`videos.${i}.url`} accept="video/*" />
-                                    </MediaControl>
+                                    <ExerciseVideoForm video={video} index={i} remove={remove} />
                                 ))
                             }
                             <NewMediaButton onClick={() => push('')} title={'Nuevo video'} />
-                        </>
+                        </FlexContainer>
                     )
                 }
             </FieldArray>

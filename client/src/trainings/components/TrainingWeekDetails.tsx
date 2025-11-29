@@ -24,15 +24,17 @@ interface Props {
     number: number;
     week: TrainingDay[];
     initialOpen: boolean;
+    allowWeekDetails?: boolean;
 }
 
 export const TrainingWeekDetails = ({
                                         number,
                                         week,
-                                        initialOpen
+                                        initialOpen,
+                                        allowWeekDetails = true
                                     }: Props) => {
     return (
-        <Collapse title={`Semana ${number}`} titleProps={{weight: 'semiBold', size: 'sm'}} initialOpen={initialOpen}>
+        <Collapse title={`Semana ${number}`} titleProps={{weight: 'semiBold', size: 'sm'}} initialOpen={initialOpen} showArrow={allowWeekDetails}>
             <Container>
                 {week.map((trainingDay: TrainingDay, index: number) => (
                     <TrainingDayContainer key={`w${number}day${index + 1}`}>

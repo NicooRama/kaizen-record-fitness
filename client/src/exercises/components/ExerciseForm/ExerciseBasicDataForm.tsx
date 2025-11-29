@@ -11,8 +11,8 @@ interface Props {
 
 export const basicDataValidationSchema = Yup.object().shape({
     name: Yup.string().required('Ingrese un nombre'),
-    group: Yup.object().nullable().required('Seleccione un grupo'),
-    mainMuscle: Yup.object().nullable().required('Seleccione el músculo principal'),
+    group: Yup.object().nullable(),
+    mainMuscle: Yup.object().nullable(),
     secondaryMuscles: Yup.array().of(Yup.object())
 })
 

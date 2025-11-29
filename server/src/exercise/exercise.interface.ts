@@ -11,8 +11,8 @@ export interface Exercise {
     baseId?: string;
     userId?: string;
     name: string;
-    group: Static;
-    mainMuscle: Static;
+    group?: Static;
+    mainMuscle?: Static;
     secondaryMuscles: Static[];
     images: Media[];
     description: string;

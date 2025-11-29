@@ -1,7 +1,7 @@
 
 import styled from 'styled-components';
 import {Media} from "../exercise.interface";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {css} from 'styled-components';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faImage} from '@fortawesome/free-regular-svg-icons';
@@ -9,17 +9,21 @@ import {faImage} from '@fortawesome/free-regular-svg-icons';
 interface Props {
     image: Media;
     name: string;
+    fit?: 'cover' | 'contain';
     className?: string;
 }
 
 const Container = styled.div<{ imageLoaded: boolean }>`
-  max-width: 100%;
+  width: 100%;
   min-height: 320px;
-  object-fit: contain;
   display: flex;
-  place-items: center;
+  align-items: center;
   place-content: center;
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
+  place-items: center;
+  justify-content: center;
+  border-top-right-radius: ${({theme}: any) => theme.borderRadius}px;
+  border-top-left-radius: ${({theme}: any) => theme.borderRadius}px;
+  overflow: hidden;
 
   svg {
     path {
@@ -40,24 +44,43 @@ const Container = styled.div<{ imageLoaded: boolean }>`
   }
 `
 
-const StyledImage = styled.img`
-  width: auto;
-  height: auto;
+const StyledImage = styled.img<{ isLoading: boolean, hasError?: boolean, fit?: 'cover' | 'contain' }>`
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
+  min-height: 320px;
+  object-fit: ${({fit}) => fit || 'cover'};
+  
+  ${({ isLoading, hasError }) => (isLoading || hasError) && css`
+    display: none !important;
+  `}
 `
 
 
-export const ExerciseImage = ({image, name, className}: Props) => {
+export const ExerciseImage = ({image, name, fit, className}: Props) => {
     const [imageLoaded, setImageLoaded] = useState(false);
+    const [hasError, setHasError] = useState(false);
+
+    useEffect(() => {
+        setImageLoaded(false);
+        setHasError(false);
+    }, [image])
 
     return (<Container imageLoaded={imageLoaded} className={`exercise-image ${className}`}>
-        <FontAwesomeIcon icon={faImage} size={'4x'}/>
+        {!imageLoaded && <FontAwesomeIcon icon={faImage} size={'4x'}/>}
         <StyledImage src={image?.storedUrl || image?.url || image?.file}
                      alt={name}
-                     onLoad={() => setImageLoaded(true)}
-                     onError={() => setImageLoaded(false)}
+                     isLoading={!imageLoaded}
+                     hasError={hasError}
+                     onLoad={() => {
+                         setImageLoaded(true);
+                     }}
+                     onError={() => {
+                         setHasError(true);
+                     }}
                      onClick={() => console.log('cliick')}
+                     fit={fit}
         >
         </StyledImage>
     </Container>)

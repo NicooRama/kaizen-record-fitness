@@ -5,7 +5,7 @@ import {checkExistsInSystem, checkExistsInUserOrSystem, metadataSchema, timemsta
 export const checkExerciseExists = checkExistsInUserOrSystem(ExerciseModel, 'name');
 export const checkSystemExerciseExists = checkExistsInSystem(ExerciseModel, 'name');
 
-const requiredFields = ['name', 'group'];
+const requiredFields = ['name'];
 
 const imageValidation = Joi.object({
     _id: Joi.string(),
@@ -32,8 +32,8 @@ const schemaToUpdate = Joi.object({
     baseId: Joi.string(),
     userId: Joi.string(),
     name: Joi.string().max(250),
-    group: staticValidation,
-    mainMuscle: staticValidation,
+    group: staticValidation.allow(null),
+    mainMuscle: staticValidation.allow(null),
     secondaryMuscles: Joi.array().items(staticValidation),
     images: Joi.array().items(imageValidation),
     description: Joi.string().allow('').max(5000),
