@@ -27,6 +27,7 @@ const matchYoutubeUrl = (url: string) => {
 
 export const ExerciseVideo = ({video, videoRef}: Props) => {
     return (<>
+    {/**@ts-ignore**/}
         {matchYoutubeUrl(video) ? <VideoFrame videoUrl={video}/> :  <StyledVideo src={video} width="100%" height="100%" controls ref={videoRef}/>}
     </>)
 };
