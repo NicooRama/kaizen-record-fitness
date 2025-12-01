@@ -30,7 +30,7 @@ const staticValidation = Joi.object({
 const schemaToUpdate = Joi.object({
     _id: Joi.string(),
     baseId: Joi.string(),
-    userId: Joi.string(),
+    userId: Joi.string().allow(null),
     name: Joi.string().max(250),
     group: staticValidation.allow(null),
     mainMuscle: staticValidation.allow(null),

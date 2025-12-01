@@ -34,7 +34,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
             params: {
                 _id: req.body.id + lastIndex,
                 url: images[lastIndex]?.url,
-                file: images[lastIndex]?.file.substring(0, 50),
+                file: images[lastIndex]?.file?.substring(0, 50),
             }
         });
         // next(error);

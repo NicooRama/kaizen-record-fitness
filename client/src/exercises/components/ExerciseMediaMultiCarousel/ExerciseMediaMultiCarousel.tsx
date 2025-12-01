@@ -1,0 +1,103 @@
+import Carousel from "react-multi-carousel"
+import 'react-multi-carousel/lib/styles.css';
+import { Exercise } from "../../exercise.interface";
+import { ExerciseImage } from "../ExerciseImage";
+import { FlexContainer } from "@consus/react-ui";
+import styled from "styled-components";
+
+export interface ExerciseMediaMultiCarouselProps {
+    exercise: Exercise;
+}
+
+// "react-multi-carousel-item react-multi-carousel-item--active "
+// 
+const ExerciseDetailsImage = styled(ExerciseImage)`
+      border-radius: ${({ theme }: any) => theme.borderRadius}px;
+`
+
+const StyledCarousel = styled(Carousel)`
+    justify-content: center;
+    li {
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        &:not(.react-multi-carousel-item--active) {
+            opacity: 0.8;
+            transform: scale(0.7); //mejorar
+        }
+    }
+`
+
+function centerFirstElement(array) {
+  const half = Math.floor(array.length / 2);
+  return [
+    ...array.slice(-half),         // last elements move to the front
+    ...array.slice(0, array.length - half) // first elements move to the center
+  ];
+}
+
+export const ExerciseMediaMultiCarousel = ({
+    exercise
+}) => {
+    const images = centerFirstElement(exercise.images);
+
+    return (<StyledCarousel
+        additionalTransfrom={0}
+        arrows
+        autoPlaySpeed={3000}
+        centerMode={true}
+        className=""
+        containerClass="container-with-dots"
+        dotListClass=""
+        draggable
+        focusOnSelect={false}
+        infinite={false}
+        itemClass=""
+        keyBoardControl
+        minimumTouchDrag={80}
+        pauseOnHover
+        renderArrowsWhenDisabled={false}
+        renderButtonGroupOutside={false}
+        renderDotsOutside={false}
+        responsive={{
+            desktop: {
+                breakpoint: {
+                    max: 3000,
+                    min: 1024
+                },
+                items: 3,
+                partialVisibilityGutter: 40
+            },
+            mobile: {
+                breakpoint: {
+                    max: 464,
+                    min: 0
+                },
+                items: 1,
+                partialVisibilityGutter: 30
+            },
+            tablet: {
+                breakpoint: {
+                    max: 1024,
+                    min: 464
+                },
+                items: 2,
+                partialVisibilityGutter: 30
+            }
+        }}
+        rewind={false}
+        rewindWithAnimation={false}
+        rtl={false}
+        shouldResetAutoplay
+        showDots={false}
+        sliderClass=""
+        slidesToSlide={1}
+        swipeable
+    >
+        {
+            images.map((image, i) => <FlexContainer padding='sm'>
+                <ExerciseDetailsImage key={`${exercise.name + i}`} image={image} name={exercise.name} />
+            </FlexContainer>)
+        }
+    </StyledCarousel>)
+}

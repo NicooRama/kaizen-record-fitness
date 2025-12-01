@@ -17,12 +17,12 @@ interface Props {
 
 export const ExerciseInstructionsRow = ({
                                             title,
-    emptyText = 'No especificado',
+    emptyText = 'Sin especificar',
     children,
     showEmpty,
 }: Props) => {
     return (<Container>
-        <Text size={'sm'} weight={'semiBold'}>{title}</Text>
+        <Text size={'sm'} weight={'bold'}>{title}</Text>
         {!!children && !showEmpty ? children : <Text size={'sm'} color={'fade'}>{emptyText}</Text>}
     </Container>)
 };

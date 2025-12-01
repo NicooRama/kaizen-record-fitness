@@ -7,5 +7,9 @@ export const ExerciseDetailsMedia = styled(ExerciseMedia)`
     display: flex;
     place-items: center;
     place-content: center;
+    max-height: 450px;
+    img {
+      object-fit: contain;
+    }
   }
 `
