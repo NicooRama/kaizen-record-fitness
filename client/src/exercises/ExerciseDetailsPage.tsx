@@ -30,6 +30,10 @@ import { ExerciseMediaMultiCarousel } from './components/ExerciseMediaMultiCarou
 import { ExerciseDetailsItemCard } from './components/ExerciseDetailsItemCard/ExerciseDetailsItemCard';
 import { GridContainer } from '@consus/react-ui';
 import { ExerciseVideo } from './components/ExerciseForm/ExerciseVideo';
+import { ExerciseInstructionsRow } from './components/ExerciseInstructionsRow';
+import { SimpleList } from '../shared/lib/@consus/react-ui/SimpleList';
+import { TextCircle } from '../shared/lib/@consus/react-ui/TextCircle';
+import { ExerciseIntructionsCard } from './components/ExerciseDetailsPage/components/ExerciseIntructionsCard/ExerciseIntructionsCard';
 
 const TagsContainer = styled.div`
   display: flex;
@@ -40,7 +44,10 @@ const TagsContainer = styled.div`
 
 const DescriptionCard = styled(ExerciseDetailsItemCard)`
     font-size: ${({ theme }) => theme.font.size.xs}px;
+    height: 100%;
+    box-sizing: border-box;
 `
+
 
 export const ExerciseDetailsPage = () => {
     const { id } = useParams<{ id: string }>();
@@ -64,58 +71,6 @@ export const ExerciseDetailsPage = () => {
         await removeExercise(exercise._id as string);
         await history.push('/ejercicios');
     }, [exercise]);
-
-    const InformationDetails = () => (
-        <>
-            {
-                exercise?.description && <>
-                    <ExerciseDetailsPageDescriptionRow>
-                        <Text size={'sm'} weight={'bold'}>Descripción </Text>
-                        <Description content={exercise.description} />
-                    </ExerciseDetailsPageDescriptionRow>
-                    <Divider />
-                </>
-            }
-            <ExerciseDataRow title={'Pertenece al grupo de '} showEmpty={!exercise.group}>
-                <MainTag render={'name'}>{toName(exercise.group)}</MainTag>
-            </ExerciseDataRow>
-            <Divider />
-            <ExerciseDataRow title={'Trabaja principalmente '} showEmpty={!exercise.mainMuscle}>
-                <MainTag render={'name'}>{toName(exercise.mainMuscle)}</MainTag>
-            </ExerciseDataRow>
-            <Divider />
-            <ExerciseDataRow title={'Trabaja secundariamente '} showEmpty={exercise.secondaryMuscles.length === 0}>
-                <TagsContainer>
-                    {
-                        exercise.secondaryMuscles.map((muscle) => <SecondaryTag
-                            key={muscle._id}>{toName(muscle)}</SecondaryTag>)
-                    }
-                </TagsContainer>
-            </ExerciseDataRow>
-            <Divider />
-            <ExerciseDataRow title={'¿Que acción realiza? '} showEmpty={!exercise.action}>
-                <MainTag render={'name'}>{toName(exercise.action)}</MainTag>
-            </ExerciseDataRow>
-            <Divider />
-            <ExerciseDataRow title={'¿Donde puedo hacer este ejercicio?'} showEmpty={exercise.modalities.length === 0}>
-                <TagsContainer>
-                    {
-                        exercise.modalities.map((modality) => <SecondaryTag
-                            key={modality._id}>{toName(modality)}</SecondaryTag>)
-                    }
-                </TagsContainer>
-            </ExerciseDataRow>
-            <Divider />
-            <ExerciseDataRow title={'¿Que necesito?'} showEmpty={exercise.requiredEquipments.length === 0}>
-                <TagsContainer>
-                    {
-                        exercise.requiredEquipments.map((requiredEquipment) => <SecondaryTag
-                            key={requiredEquipment._id}>{toName(requiredEquipment)}</SecondaryTag>)
-                    }
-                </TagsContainer>
-            </ExerciseDataRow>
-        </>
-    )
 
     const informationItems = useMemo(() => {
         if (!exercise) return [];
@@ -150,50 +105,44 @@ export const ExerciseDetailsPage = () => {
     if (loading) return <ExerciseDetailsPageSkeleton />
     if (!exercise) return <></>
 
+    const shouldDo = exercise?.howTo?.shouldDo || [];
+    const shouldNotDo = exercise?.howTo?.shouldNotDo || [];
+
     return (<ExerciseDetailsPageContainer>
         <ExerciseDetailsHeader exercise={exercise} onExerciseRemove={handleRemoveExercise} showButtons={true} />
-        <FlexContainer direction='row'>
-{
-    exercise.videos.map((v, index) => <ExerciseVideo key={`video-${index}`} video={v.url as string}/>)
-}
-        </FlexContainer>
-        <FlexContainer direction='column'>
-            {/* <ExerciseDetailsMedia exercise={exercise} /> */}
-            <ExerciseMediaMultiCarousel exercise={exercise} />
+        <ExerciseMediaMultiCarousel exercise={exercise} />
+        <GridContainer columns={2}>
+            <ExerciseDetailsItemCard title='Información Principal'>
+                <GridContainer columns={2} gap='xs'>
+                    {
+                        informationItems.map(({ title, content }) => (
+                            <>
+                                <Text size='sm' weight='semiBold' key={title}>{title}</Text>
+                                <Text size='sm' key={`${title}-content`} color={content ? 'solid' : 'fade'}>{content || 'Sin especificar'}</Text>
+                            </>
+                        ))
+                    }
+                </GridContainer>
+            </ExerciseDetailsItemCard>
             <DescriptionCard title='Description'>
                 <Description content={exercise.description} />
             </DescriptionCard>
-        </FlexContainer>
-        <ExerciseDetailsItemCard title='Información Principal'>
-            <GridContainer columns={2} gap='xs'>
-                {
-                    informationItems.map(({ title, content }) => (
-                        <>
-                            <Text size='sm' weight='semiBold' key={title}>{title}</Text>
-                            <Text size='sm' key={`${title}-content`} color={content ? 'solid' : 'fade'}>{content || 'Sin especificar'}</Text>
-                        </>
-                    ))
-                }
-            </GridContainer>
-        </ExerciseDetailsItemCard>
-        {/* <ExerciseDetailsPageContent>
-            <ExerciseDetailsPageInformation>
-                <ExerciseDetailsMedia exercise={exercise}/>
-            </ExerciseDetailsPageInformation>
-            <VerticalDivider/>
-            <ExerciseDetailsPageInformation>
-                <Switcher title={'Információn'}
-                                secondaryTitle={'Instrucciones'}
-                                onChange={changeDetailsView}
-                                state={detailsView}
-                                primary={'details'}
-                                secondary={'instructions'}
-                />
-                {
-                    detailsView === 'details' ? <InformationDetails/> : <ExerciseInstructionsDetails exercise={exercise}/>
-                }
-            </ExerciseDetailsPageInformation>
-        </ExerciseDetailsPageContent> */}
-        <ExerciseInstructionsDetails exercise={exercise}/>
+            <ExerciseIntructionsCard title={'Pasos'}
+                showEmpty={exercise.steps.length === 0}
+                items={exercise.steps}
+            />
+            <ExerciseIntructionsCard title={'Como hacer el ejercicio'}
+                showEmpty={shouldDo.length === 0}
+                items={shouldDo}
+            />
+            <ExerciseIntructionsCard title={'Errores comunes'}
+                showEmpty={shouldNotDo.length === 0}
+                items={shouldNotDo}
+            />
+            <ExerciseIntructionsCard title={'Observaciones'}
+                showEmpty={exercise.observations.length === 0}
+                items={exercise.observations}
+            />
+        </GridContainer>
     </ExerciseDetailsPageContainer>)
 };

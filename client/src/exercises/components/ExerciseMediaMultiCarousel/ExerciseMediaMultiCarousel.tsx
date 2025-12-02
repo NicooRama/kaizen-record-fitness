@@ -4,6 +4,7 @@ import { Exercise } from "../../exercise.interface";
 import { ExerciseImage } from "../ExerciseImage";
 import { FlexContainer } from "@consus/react-ui";
 import styled from "styled-components";
+import { ExerciseVideo } from "../ExerciseForm/ExerciseVideo";
 
 export interface ExerciseMediaMultiCarouselProps {
     exercise: Exercise;
@@ -29,10 +30,12 @@ const StyledCarousel = styled(Carousel)`
 `
 
 function centerFirstElement(array) {
+  if (!array || array.length <= 1) return array?.slice() || [];
   const half = Math.floor(array.length / 2);
+  const pivot = array.length - half;
   return [
-    ...array.slice(-half),         // last elements move to the front
-    ...array.slice(0, array.length - half) // first elements move to the center
+    ...array.slice(pivot),
+    ...array.slice(0, pivot)
   ];
 }
 
@@ -40,6 +43,8 @@ export const ExerciseMediaMultiCarousel = ({
     exercise
 }) => {
     const images = centerFirstElement(exercise.images);
+
+    console.log(images);
 
     return (<StyledCarousel
         additionalTransfrom={0}
@@ -97,6 +102,11 @@ export const ExerciseMediaMultiCarousel = ({
         {
             images.map((image, i) => <FlexContainer padding='sm'>
                 <ExerciseDetailsImage key={`${exercise.name + i}`} image={image} name={exercise.name} />
+            </FlexContainer>)
+        }
+        {
+            exercise.videos.map((video, i) => <FlexContainer padding='sm'>
+                <ExerciseVideo key={`${exercise.name + i}`} video={video.storedUrl || video.url}/>
             </FlexContainer>)
         }
     </StyledCarousel>)

@@ -5,10 +5,11 @@ import {storageService} from "../shared/storage.service";
 import {logger} from "../core/logger";
 import {Media} from "./exercise.interface";
 
-const isMediaDefine = media => media.url || media.file
+const isImageDefine = media => media.url || media.file
+const isVideoToUpload = video => video.file;
 
 export const uploadImages = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
-    if (!req.body.images.some(isMediaDefine)) {
+    if (!req.body.images.some(isImageDefine)) {
         return next();
     };
 
@@ -18,7 +19,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
         req.body._id = _id;
     }
 
-    const images: Media[] = req.body.images.filter(isMediaDefine);
+    const images: Media[] = req.body.images.filter(isImageDefine);
 
     let lastIndex = 0;
     try {
@@ -44,7 +45,7 @@ export const uploadImages = async (req: LoggedRequest, res: Response, next: Next
 }
 
 export const uploadVideos = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
-    if (!req.body.videos.some(isMediaDefine)) {
+    if (!req.body.videos.some(isVideoToUpload)) {
         return next();
     };
 
@@ -54,14 +55,14 @@ export const uploadVideos = async (req: LoggedRequest, res: Response, next: Next
         req.body._id = _id;
     }
 
-    const videos: Media[] = req.body.videos.filter(isMediaDefine);
+    const videos: Media[] = req.body.videos.filter(isVideoToUpload);
 
     let lastIndex = 0;
     try {
         for (let i = 0; i < videos.length; i++) {
             lastIndex = i;
             const video = videos[i];
-            video.storedUrl = await uploadImage(_id, i, video.file || video.url, !!video.file)
+            video.storedUrl = await uploadImage(_id, i, video.file, !!video.file)
         }
     } catch (error) {
         logger.error('Error found on video upload', {
@@ -70,7 +71,7 @@ export const uploadVideos = async (req: LoggedRequest, res: Response, next: Next
             params: {
                 _id: req.body.id + lastIndex,
                 url: videos[lastIndex]?.url,
-                file: videos[lastIndex]?.file.substring(0, 50),
+                file: videos[lastIndex]?.file?.substring(0, 50),
             }
         });
         // next(error);
