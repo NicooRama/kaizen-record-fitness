@@ -6,6 +6,7 @@ import {trainingMessages} from "./training.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
 import {TrainingController} from "./training.controller";
+import { addUpdatedAtToBody } from "../exercise/exercise.middleware";
 export const trainingRouter = Router();
 
 const trainingController = ApiController(TrainingModel, {
@@ -39,6 +40,7 @@ trainingRouter.patch('/:id', [
     validateBody(trainingValidationSchema(false)),
     validateOwnership(TrainingModel),
     addUserToBody,
+    addUpdatedAtToBody,
     checkTrainingExists,
 ], trainingController.update);
 

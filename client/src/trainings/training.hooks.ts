@@ -95,7 +95,7 @@ export const useTrainings = () => {
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
-        sort: '-createdAt',
+        sort: '-updatedAt',
     })
 
     const {data, isLoading} = useQuery([key, {filters}], () => TrainingService.all(params));

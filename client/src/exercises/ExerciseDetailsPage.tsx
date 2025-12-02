@@ -29,6 +29,7 @@ import { useExercise, useRemoveExercise } from "./exercise.hooks";
 import { ExerciseMediaMultiCarousel } from './components/ExerciseMediaMultiCarousel/ExerciseMediaMultiCarousel';
 import { ExerciseDetailsItemCard } from './components/ExerciseDetailsItemCard/ExerciseDetailsItemCard';
 import { GridContainer } from '@consus/react-ui';
+import { ExerciseVideo } from './components/ExerciseForm/ExerciseVideo';
 
 const TagsContainer = styled.div`
   display: flex;
@@ -151,6 +152,11 @@ export const ExerciseDetailsPage = () => {
 
     return (<ExerciseDetailsPageContainer>
         <ExerciseDetailsHeader exercise={exercise} onExerciseRemove={handleRemoveExercise} showButtons={true} />
+        <FlexContainer direction='row'>
+{
+    exercise.videos.map((v, index) => <ExerciseVideo key={`video-${index}`} video={v.url as string}/>)
+}
+        </FlexContainer>
         <FlexContainer direction='column'>
             {/* <ExerciseDetailsMedia exercise={exercise} /> */}
             <ExerciseMediaMultiCarousel exercise={exercise} />

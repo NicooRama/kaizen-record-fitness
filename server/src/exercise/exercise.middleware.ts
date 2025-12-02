@@ -101,3 +101,8 @@ export const addBaseId = async (req: LoggedRequest, res: Response, next: NextFun
     }
     next();
 }
+
+export const addUpdatedAtToBody = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
+    req.body.updatedAt = new Date();
+    next();
+}

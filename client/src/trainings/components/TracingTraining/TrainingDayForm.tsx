@@ -53,6 +53,7 @@ export const TrainingDayForm = ({
                                     onSubmit,
                                 }: TrainingDayFormProps) => {
     const handleSubmit = async (values: any, {setSubmitting}: any) => {
+        console.log(values);
         setSubmitting(true);
         try {
             await onSubmit(values);

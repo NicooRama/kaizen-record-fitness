@@ -19,6 +19,8 @@ const trainingExerciseSetSchema = Joi.object({
     type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
     value: Joi.string().allow(''),
     weight: Joi.number().allow(null, ''),
+    ...metadataSchema,
+    ...timemstampSchema,
 })
 
 const trainingExerciseSchema = Joi.object({
@@ -29,6 +31,8 @@ const trainingExerciseSchema = Joi.object({
     nextSet: Joi.string().allow(null).valid('increase', 'decrease', 'keep'),
     observations: Joi.array().items(Joi.string().max(1000)),
     performedSets: Joi.array().items(trainingExerciseSetSchema),
+    ...metadataSchema,
+    ...timemstampSchema,
 })
 
 const trainingExerciseGroupSchema = Joi.object({
@@ -37,6 +41,8 @@ const trainingExerciseGroupSchema = Joi.object({
     type: Joi.string().valid('normal', 'superset'),
     rest: Joi.number().allow(null),
     exercises: Joi.array().items(trainingExerciseSchema),
+    ...metadataSchema,
+    ...timemstampSchema,
 })
 
 const trainingDaySchema = Joi.object({
@@ -52,6 +58,8 @@ const trainingDaySchema = Joi.object({
     serieType: Joi.string().valid('conventional', 'rounds'),
     roundsQuantity: Joi.number(),
     exerciseGroups: Joi.array().items(trainingExerciseGroupSchema),
+    ...metadataSchema,
+    ...timemstampSchema,
 });
 
 const requiredFields = ['name', 'routine'];
