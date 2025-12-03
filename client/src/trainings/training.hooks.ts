@@ -88,17 +88,18 @@ export const useUpdateTraining = (redirect = true): [(values: any) => Promise<Ax
 }
 
 export const useTrainings = () => {
-    const {name} = useQueryParams();
+    const {name, routineName, sort} = useQueryParams();
     const filters: any = deleteUndefinedProps({
         name: name || undefined,
+        'routine.name': routineName || undefined,
     });
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
-        sort: '-updatedAt',
+        sort: sort || '-updatedAt',
     })
 
-    const {data, isLoading} = useQuery([key, {filters}], () => TrainingService.all(params));
+    const {data, isLoading} = useQuery([key, {filters, sort}], () => TrainingService.all(params));
     return [data || [], isLoading]
 }
 
@@ -112,4 +113,12 @@ export const useSelectedTraining = (id: string) => {
 
 export const useSearchedName = () => {
     return (useQueryParamValue('name') as string)?.replace('contains:', '') || '';
+}
+
+export const useSearchedRoutineName = () => {
+    return (useQueryParamValue('routineName') as string)?.replace('contains:', '') || '';
+}
+
+export const useSelectedSort = () => {
+    return useQueryParamValue('sort') || '-updatedAt';
 }
