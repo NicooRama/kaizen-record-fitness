@@ -10,7 +10,8 @@ export interface FilterNameProps {
 
 export const FilterName = ({
                                queryKey = 'name',
-                               placeholder = 'Buscar por nombre...'
+                               placeholder = 'Buscar por nombre...',
+                               ...props
                            }: FilterNameProps) => {
     const initialName = useSearchedName({key: queryKey}) as string;
     const [name, setName] = useState(initialName as string);
@@ -40,8 +41,6 @@ export const FilterName = ({
 
 
     return (
-        <div>
-            <Input value={name} onTextChange={setName} placeholder={placeholder}/>
-        </div>
+        <Input value={name} onTextChange={setName} placeholder={placeholder} {...props}/>
     )
 };

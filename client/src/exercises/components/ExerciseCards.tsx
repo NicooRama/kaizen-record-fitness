@@ -4,9 +4,9 @@ import styled from "styled-components";
 import {Exercise} from "../exercise.interface";
 import {ExerciseCard} from "./ExerciseCard/ExerciseCard";
 import {Grid} from "../../shared/lib/layout";
-import {mobileMediaQuery} from "@consus/react-ui";
+import {GridContainer, mobileMediaQuery} from "@consus/react-ui";
 
-const Container = styled(Grid({columns: '1fr 1fr 1fr', gap: 'xs'}))`
+const Container = styled(GridContainer).attrs({columns: 3, gap: 'sm'})`
   height: fit-content;
 
   ${mobileMediaQuery} {

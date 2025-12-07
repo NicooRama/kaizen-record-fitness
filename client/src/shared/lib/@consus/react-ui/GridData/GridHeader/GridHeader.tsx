@@ -12,7 +12,7 @@ export interface GridHeaderProps {
     className?: string;
     leftContent?: React.ReactNode;
     rightContent?: React.ReactNode;
-    items: any[];
+    itemsCount: number;
     itemsText: string;
     sortOptions: SortOption[];
     defaultSortOption: string;
@@ -22,7 +22,7 @@ export const GridHeader = ({
                                className = '',
                                leftContent,
                                rightContent,
-                               items,
+                               itemsCount,
                                itemsText,
                                sortOptions,
                                defaultSortOption
@@ -31,7 +31,7 @@ export const GridHeader = ({
         <Container className={className}>
             {
                 leftContent || <Text size='sm' tag='span'><Text weight='semiBold'
-                                                                tag='span'>{items?.length || 0}</Text>{' '}{itemsText}
+                                                                tag='span'>{itemsCount || 0}</Text>{' '}{itemsText}
                 </Text>
             }
             {rightContent || <SortSelect

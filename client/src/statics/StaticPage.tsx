@@ -92,7 +92,7 @@ export const StaticPage = ({formView = false}: Props) => {
             <PageTitle>Estáticos</PageTitle>
             <FlexContainer gap='md' direction='column'>
                 <FilterName/>
-                <GridHeader items={staticTypes} itemsText={'estáticos'}
+                <GridHeader itemsCount={staticTypes.length} itemsText={'estáticos'}
                             sortOptions={sortOptions}
                             defaultSortOption={'name'}
                 />

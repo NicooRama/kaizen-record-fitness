@@ -1,11 +1,17 @@
 import { Text, ConsusTheme } from '@consus/react-ui';
 import styled, { useTheme } from 'styled-components';
 import { ResponsiveLine } from '@nivo/line';
-import { ExerciseHistoryGraphicTooltip } from './ExerciseHistoryWeightGraphicTooltip';
+import { ExerciseHistoryGraphicTooltip } from './ExerciseHistoryGraphicTooltip';
 
 const GraphicContainer = styled.div`
     height: auto;
     min-height: 400px;
+`
+
+const NoDataGraphicContainer = styled(GraphicContainer)`
+    display: flex;
+    align-items: center;
+    justify-content: center;
 `
 
 interface ExerciseHistoryGraphicProps {
@@ -15,6 +21,14 @@ interface ExerciseHistoryGraphicProps {
 
 export const ExerciseHistoryGraphic = ({ historyData, axisTitle }: ExerciseHistoryGraphicProps) => {
     const theme = useTheme() as ConsusTheme;
+
+    if (!historyData || historyData[0]?.data?.length === 0) {
+        return (
+            <NoDataGraphicContainer>
+                <Text size="md" color="fade">Sin datos</Text>
+            </NoDataGraphicContainer>
+        );
+    }
 
     return (
         <GraphicContainer>

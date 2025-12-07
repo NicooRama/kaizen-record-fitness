@@ -49,9 +49,10 @@ const CardContent = styled.div`
 `
 
 const TagContainer = styled.div`
-  display: flex;
-  gap: ${({ theme }: any) => theme.spacing.xs}px;
-  flex-wrap: wrap;
+    display: flex;
+    flex: 1;
+    gap: ${({theme}: any) => theme.spacing.xs}px;
+    flex-wrap: wrap;
 `
 
 const RequiredEquipmentsContainer = styled.div`

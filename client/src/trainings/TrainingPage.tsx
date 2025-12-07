@@ -82,7 +82,7 @@ export const TrainingPage = () => {
                         <FilterName queryKey='routineName' placeholder={'Buscar por rutina...'}/>
                     </GridContainer>
                 </FlexContainer>
-                <GridHeader items={trainings} itemsText={'entrenamientos'}
+                <GridHeader itemsCount={trainings.length} itemsText={'entrenamientos'}
                             sortOptions={sortOptions}
                             defaultSortOption={'-updatedAt'}
                 />

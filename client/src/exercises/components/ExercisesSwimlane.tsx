@@ -51,6 +51,7 @@ export const SkeletonExerciseCard = styled(SkeletonCard)`
 
 export const ExercisesSwimlane = () => {
     const [exercises,
+        totalExercises,
         loading,
         fetchNextPage,
     ] = useInfiniteExercises();

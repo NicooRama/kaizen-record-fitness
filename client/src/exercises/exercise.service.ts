@@ -29,6 +29,7 @@ export const ExerciseService = {
     },
     allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{
         items: Exercise[],
+        totalCount: number,
         prevPage?: number,
         nextPage?: number
     }> => {
@@ -40,6 +41,7 @@ export const ExerciseService = {
             const hasNextPage = (pageNumber * limit) < totalCount;
             return {
                 items: response.data,
+                totalCount,
                 prevPage: pageNumber !== 1 ? pageNumber - 1 : undefined,
                 nextPage: hasNextPage ? pageNumber + 1 : undefined,
             }

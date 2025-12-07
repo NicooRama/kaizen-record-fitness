@@ -103,8 +103,8 @@ export const useExercises = () => {
     return [data || [], isLoading]
 }
 
-export const useInfiniteExercises = (): [Exercise[], boolean, () => void] => {
-    const {modality, action, requiredEquipments, muscles, secondaryMuscles, group, name} = useQueryParams();
+export const useInfiniteExercises = (): [Exercise[], number, boolean, () => void] => {
+    const {modality, action, requiredEquipments, muscles, secondaryMuscles, group, name, sort} = useQueryParams();
     const filters: any = deleteUndefinedProps({
         group: group ? {name: group} : undefined,
         name: name || undefined,
@@ -117,7 +117,7 @@ export const useInfiniteExercises = (): [Exercise[], boolean, () => void] => {
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
-        sort: 'name',
+        sort: sort || 'name',
         limit: 10,
     })
 
@@ -125,7 +125,7 @@ export const useInfiniteExercises = (): [Exercise[], boolean, () => void] => {
         data,
         isFetching,
         fetchNextPage,
-    } = useInfiniteQuery([key, {filters}],
+    } = useInfiniteQuery([key, {filters, sort}],
         ({pageParam = 1}) => ExerciseService.allPaginated(pageParam, params),
         {
             getPreviousPageParam: (firstPage) => firstPage.prevPage ?? undefined,
@@ -140,6 +140,7 @@ export const useInfiniteExercises = (): [Exercise[], boolean, () => void] => {
 
     return [
         exercises,
+        pages[0]?.totalCount || 0,
         isFetching,
         normalizedFetchNextPage,
     ]
@@ -176,7 +177,7 @@ export const useSelectedSecondaryMuscles = (statics: Static[]) => {
 export const useExerciseHistoryData = (trainingExerciseHistory: TrainingExerciseHistory | undefined) => {
     return useMemo(() => {
         if (!trainingExerciseHistory) return { historyWeights: [], historyReps: [], highestWeightSet: null, highestValueSet: null };
-        
+
         const parsedHistory = trainingExerciseHistory.exercises.map(e => ({
             performedSets: e.performedSets,
             date: e.updatedAt,

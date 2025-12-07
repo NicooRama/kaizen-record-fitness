@@ -25,9 +25,9 @@ const meta: Meta<typeof GridHeader> = {
             control: 'text',
             description: 'Content to display on the right side',
         },
-        items: {
-            control: 'object',
-            description: 'Array of items for count display',
+        itemsCount: {
+            control: 'number',
+            description: 'Number of items for count display',
         },
         itemsText: {
             control: 'text',
@@ -58,7 +58,7 @@ const mockItems = Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: `Item 
 
 export const Default: Story = {
     args: {
-        items: mockItems,
+        itemsCount: 5,
         itemsText: 'entrenamientos',
         sortOptions: mockSortOptions,
         defaultSortOption: '-updatedAt',
@@ -69,7 +69,7 @@ export const CustomLeftContent: Story = {
     args: {
         leftContent: <Text size="md" weight="bold">Custom Header Text</Text>,
         rightContent: <Text size="sm">Right side content</Text>,
-        items: [],
+        itemsCount: 0,
         itemsText: '',
         sortOptions: [],
         defaultSortOption: '',
@@ -78,7 +78,7 @@ export const CustomLeftContent: Story = {
 
 export const NoItems: Story = {
     args: {
-        items: [],
+        itemsCount: 0,
         itemsText: 'entrenamientos',
         sortOptions: mockSortOptions,
         defaultSortOption: '-updatedAt',
@@ -87,7 +87,7 @@ export const NoItems: Story = {
 
 export const ManyItems: Story = {
     args: {
-        items: Array.from({ length: 150 }, (_, i) => ({ id: i + 1, name: `Item ${i + 1}` })),
+        itemsCount: 150,
         itemsText: 'ejercicios',
         sortOptions: mockSortOptions,
         defaultSortOption: 'name',
@@ -96,7 +96,7 @@ export const ManyItems: Story = {
 
 export const MinimalSortOptions: Story = {
     args: {
-        items: mockItems,
+        itemsCount: 5,
         itemsText: 'items',
         sortOptions: [
             { value: 'name', label: 'Name (A-Z)', icon: 'sort' },
@@ -108,9 +108,9 @@ export const MinimalSortOptions: Story = {
 
 export const CustomRightContent: Story = {
     args: {
-        items: mockItems,
+        itemsCount: 5,
         itemsText: 'results',
-        leftContent: <Text size="sm"><Text weight="semiBold">{mockItems.length}</Text> results found</Text>,
+        leftContent: <Text size="sm"><Text weight="semiBold">5</Text> results found</Text>,
         rightContent: <Text size="sm" color="fade">Last updated: Today</Text>,
         sortOptions: [],
         defaultSortOption: '',

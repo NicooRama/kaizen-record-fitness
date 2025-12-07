@@ -18,7 +18,7 @@ import {
 } from './components/ExerciseDetailsPage/components/ExerciseIntructionsCard/ExerciseIntructionsCard';
 import {
     ExerciseHistoryGraphic
-} from './components/ExerciseDetailsPage/components/ExerciseHistoryGraphic/ExerciseHistoryWeightGraphic';
+} from './components/ExerciseDetailsPage/components/ExerciseHistoryGraphic/ExerciseHistoryGraphic';
 import {ExerciseDetailsHeader} from "./components/ExerciseDetailsPage/ExerciseDetailsHeader";
 import {ExerciseDetailsPageContainer} from "./components/ExerciseDetailsPage/ExerciseDetailsPageContainer";
 import {ExerciseDetailsPageSkeleton} from "./components/ExerciseDetailsPage/ExerciseDetailsPageSkeleton";

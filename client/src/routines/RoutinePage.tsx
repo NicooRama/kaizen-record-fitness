@@ -76,7 +76,7 @@ export const RoutinePage = () => {
                 <FlexContainer direction='column' gap='xs'>
                     <FilterName/>
                 </FlexContainer>
-                <GridHeader items={routines} itemsText={'rutinas'}
+                <GridHeader itemsCount={routines.length} itemsText={'rutinas'}
                             sortOptions={sortOptions}
                             defaultSortOption={'name'}
                 />
