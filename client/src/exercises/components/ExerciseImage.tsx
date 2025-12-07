@@ -61,11 +61,15 @@ const StyledImage = styled.img<{ isLoading: boolean, hasError?: boolean, fit?: '
 export const ExerciseImage = ({image, name, fit, className}: Props) => {
     const [imageLoaded, setImageLoaded] = useState(false);
     const [hasError, setHasError] = useState(false);
+    const [prevImage, setPrevImage] = useState(image);
 
     useEffect(() => {
-        setImageLoaded(false);
-        setHasError(false);
-    }, [image])
+        if (image !== prevImage) {
+            setImageLoaded(false);
+            setHasError(false);
+            setPrevImage(image);
+        }
+    }, [image, prevImage])
 
     return (<Container imageLoaded={imageLoaded} className={`exercise-image ${className}`}>
         {!imageLoaded && <FontAwesomeIcon icon={faImage} size={'4x'}/>}
@@ -79,7 +83,6 @@ export const ExerciseImage = ({image, name, fit, className}: Props) => {
                      onError={() => {
                          setHasError(true);
                      }}
-                     onClick={() => console.log('cliick')}
                      fit={fit}
         >
         </StyledImage>

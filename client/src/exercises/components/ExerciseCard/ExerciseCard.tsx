@@ -90,7 +90,7 @@ export const ExerciseCard = ({ exercise, draggable = false, className = '', onCl
   return (<Container className={`exercise-card ${className}`} dragId={exercise._id as string}>
     <>
       {/* <ExerciseMedia exercise={exercise} /> */}
-      <StyledExerciseImage image={exercise.images?.[0]} name={exercise.name} key={exercise.name} />
+      <StyledExerciseImage image={exercise.images?.[0]} name={exercise.name}/>
       <CardContent>
         <CardHeader entity={exercise} onClick={onClick} />
         <Divider />

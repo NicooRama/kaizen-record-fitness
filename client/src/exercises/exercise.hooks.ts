@@ -10,6 +10,10 @@ import {AxiosResponse} from "axios";
 import {useHistory} from "react-router-dom";
 import {NotifierService} from "../shared/notifier/notifier.service";
 import {ExerciseMessages} from "./exercise.messages";
+import {useMemo} from "react";
+import {TrainingExerciseHistory} from "../trainings/training.interface";
+import {getHighestValueSet, getHighestWeightSet} from "./exercise.utils";
+import {toName} from "../statics/static.utils";
 
 const key = 'exercises';
 
@@ -167,4 +171,97 @@ export const useSelectedMuscles = (statics: Static[]) => {
 
 export const useSelectedSecondaryMuscles = (statics: Static[]) => {
     return useSelectedStatics('secondaryMuscles', statics, '|');
+}
+
+export const useExerciseHistoryData = (trainingExerciseHistory: TrainingExerciseHistory | undefined) => {
+    return useMemo(() => {
+        if (!trainingExerciseHistory) return { historyWeights: [], historyReps: [], highestWeightSet: null, highestValueSet: null };
+        
+        const parsedHistory = trainingExerciseHistory.exercises.map(e => ({
+            performedSets: e.performedSets,
+            date: e.updatedAt,
+            _id: e._id
+        }));
+
+        // Find the performed set with the highest weight
+        const highestWeightSet = getHighestWeightSet(trainingExerciseHistory.exercises);
+        const highestValueSet = getHighestValueSet(trainingExerciseHistory.exercises);
+
+        const weights: any[] = [];
+        const reps: any[] = [];
+
+        let index = 1;
+        parsedHistory.slice(-6).forEach((h, i) => {
+            h.performedSets.forEach((p, j) => {
+                index = index + 1;
+
+                const metadata = {
+                    weight: p.weight,
+                    reps: p.value,
+                    date: h.date
+                }
+
+                weights.push({
+                    x: index,
+                    y: p.weight,
+                    metadata
+                })
+
+                reps.push({
+                    x: index,
+                    y: p.value,
+                    metadata
+                })
+            })
+        })
+
+        return {
+            historyWeights: [
+                {
+                    data: weights,
+                    id: 'weight'
+                }
+            ],
+            historyReps: [
+                {
+                    data: reps,
+                    id: 'reps'
+                }
+            ],
+            highestWeightSet,
+            highestValueSet,
+        }
+    }, [trainingExerciseHistory])
+}
+
+export const useExerciseInformationItems = (exercise: Exercise | undefined) => {
+    return useMemo(() => {
+        if (!exercise) return [];
+        return [
+            {
+                title: "Grupo",
+                content: toName(exercise.group)
+            },
+            {
+                title: 'Músculo principal',
+                content: toName(exercise.mainMuscle)
+            },
+            {
+                title: 'Músculos secundarios',
+                content: exercise.secondaryMuscles.map(m => toName(m)).join(', ')
+            },
+            {
+                title: 'Acción',
+                content: toName(exercise.action)
+            },
+            {
+                title: "Modalidad",
+                content: exercise.modalities.map(m => toName(m)).join(', ')
+            },
+            {
+                title: 'Equipamiento necesario',
+                content: exercise.requiredEquipments.map(m => toName(m)).join(', ')
+            }
+        ]
+    }, [exercise])
 }

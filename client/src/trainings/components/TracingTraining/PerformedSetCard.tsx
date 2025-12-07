@@ -21,8 +21,8 @@ interface Props {
 }
 
 export const PerformedSetCard = ({performedSet, highlightWeight = false, highlightValue = false, ...props}: Props) => {
-    const hasValueAndWeight = performedSet.value && performedSet.weight;
-    const hasOnlyValue = performedSet.value;
+    const hasValueAndWeight = performedSet?.value && performedSet?.weight;
+    const hasOnlyValue = performedSet?.value;
     const isEmpty = !hasValueAndWeight && !hasOnlyValue;
 
     if(isEmpty) {

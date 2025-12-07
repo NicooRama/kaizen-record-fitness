@@ -1,4 +1,4 @@
-import {Button, Card, LoaderWrapper, Text} from "@consus/react-ui"
+import {Button, Card, FlexContainer, LoaderWrapper, Text} from "@consus/react-ui"
 import {Form, Formik} from "formik"
 import * as Yup from 'yup';
 import {FormDateTimeInput, FormInput, StandardValidations} from "@consus/react-forms";
@@ -6,9 +6,9 @@ import styled from 'styled-components';
 
 
 const Container = styled(Card)`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.md}px;
-  flex-direction: column;
+    display: flex;
+    gap: ${({theme}: any) => theme.spacing.md}px;
+    flex-direction: column;
 `
 
 interface RunningFormProps {
@@ -16,12 +16,12 @@ interface RunningFormProps {
 }
 
 const DurationContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xxs}px;
+    display: flex;
+    gap: ${({theme}: any) => theme.spacing.xxs}px;
 `
 
 const TimeNumberInput = styled(FormInput)`
-  max-width: 73px;
+    max-width: 73px;
 `
 
 const InputText = styled(Text)`
@@ -97,25 +97,36 @@ export const RunningForm = ({
                 <Container>
                     <Text size={'md'} weight={'bold'}>Registrar corrida</Text>
                     <FormDateTimeInput name={'date'} timeName={'time'} label={'Fecha'}/>
-                    <DurationContainer>
-                        <TimeNumberInput name={'duration.hours'} type={'number'} placeholder={'00'} min={1} max={60} step={1}
-                                   fast/>
-                        <InputText>:</InputText>
-                        <TimeNumberInput name={'duration.minutes'} type={'number'} placeholder={'00\''} min={1} max={60}
-                                   step={1} fast/>
-                        <InputText>:</InputText>
-                        <TimeNumberInput name={'duration.seconds'} type={'number'} placeholder={'00"'} min={1} max={60}
-                                   step={1} fast/>
-                    </DurationContainer>
+                    <FlexContainer gap={'xxs'} direction={'column'}>
+                        <Text size={'sm'}>Duración</Text>
+                        <DurationContainer>
+                            <TimeNumberInput name={'duration.hours'} type={'number'} placeholder={'00'} min={1} max={60}
+                                             step={1}
+                                             fast/>
+                            <InputText>:</InputText>
+                            <TimeNumberInput name={'duration.minutes'} type={'number'} placeholder={'00\''} min={1}
+                                             max={60}
+                                             step={1} fast/>
+                            <InputText>:</InputText>
+                            <TimeNumberInput name={'duration.seconds'} type={'number'} placeholder={'00"'} min={1}
+                                             max={60}
+                                             step={1} fast/>
+                        </DurationContainer>
+                    </FlexContainer>
                     <FormInput name={'distance'} type={'number'} label={'Distancia'} placholder={'En kms'} fast/>
-                    <DurationContainer>
-                        <TimeNumberInput name={'rate.minutes'} type={'number'} placeholder={'00\''} min={1} max={60} step={1}
-                                   fast/>
-                        <InputText>:</InputText>
-                        <TimeNumberInput name={'rate.seconds'} type={'number'} placeholder={'00"'} min={1} max={60} step={1}
-                                   fast/>
-                        <InputText>/kms</InputText>
-                    </DurationContainer>
+                    <FlexContainer gap={'xxs'} direction={'column'}>
+                        <Text size={'sm'}>Velocidad media</Text>
+                        <DurationContainer>
+                            <TimeNumberInput name={'rate.minutes'} type={'number'} placeholder={'00\''} min={1} max={60}
+                                             step={1}
+                                             fast/>
+                            <InputText>:</InputText>
+                            <TimeNumberInput name={'rate.seconds'} type={'number'} placeholder={'00"'} min={1} max={60}
+                                             step={1}
+                                             fast/>
+                            <InputText>/kms</InputText>
+                        </DurationContainer>
+                    </FlexContainer>
                     <LoaderWrapper loading={isSubmitting} center={true}>
                         <Button type={'submit'} onClick={handleSubmit}>Guardar</Button>
                     </LoaderWrapper>

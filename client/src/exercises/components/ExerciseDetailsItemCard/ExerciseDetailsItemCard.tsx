@@ -8,7 +8,7 @@ const Container = styled.div`
 
 export interface ExerciseDetailsItemCardProps {
     className?: string;
-    title: string;
+    title: string | React.ReactNode;
     children: React.ReactNode;
 }
 

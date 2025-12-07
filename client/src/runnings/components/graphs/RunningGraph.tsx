@@ -35,6 +35,7 @@ export const RunningGraph = ({values, data, valueKey, valueDisplayFunc, valueLab
             <LineChart
                 data={data}
                 margin={{
+                    left: 4,
                     top: 8,
                     right: 8,
                 }}

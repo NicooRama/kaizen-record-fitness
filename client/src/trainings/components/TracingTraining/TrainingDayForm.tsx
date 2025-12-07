@@ -53,10 +53,19 @@ export const TrainingDayForm = ({
                                     onSubmit,
                                 }: TrainingDayFormProps) => {
     const handleSubmit = async (values: any, {setSubmitting}: any) => {
-        console.log(values);
+        const valuesToSubmit = clone(values);
+        valuesToSubmit.exerciseGroups.forEach((exerciseGroup: any) => {
+            exerciseGroup.exercises.forEach((exercise: any) => {
+                exercise.updatedAt = new Date();
+                exercise.performedSets.forEach((set: any) => {
+                    set.updatedAt = new Date();
+                })
+            })
+        })
+
         setSubmitting(true);
         try {
-            await onSubmit(values);
+            await onSubmit(valuesToSubmit);
         } catch (e) {
             setSubmitting(false);
             console.error(e);

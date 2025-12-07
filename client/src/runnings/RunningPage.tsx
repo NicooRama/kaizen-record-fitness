@@ -1,7 +1,7 @@
 
 import {useRemoveRunning, useRunnings, useSelectedRunning} from "./running.hooks";
 import {Running} from "./running.interface";
-import {Card, Container, SkeletonLoader} from '@consus/react-ui';
+import {Card, Container, GridContainer, SkeletonLoader} from '@consus/react-ui';
 import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
 import {useParams} from "react-router-dom";
 import {history} from "../shared/history";
@@ -10,6 +10,7 @@ import styled from "styled-components";
 import {RunningDurationGraph} from "./components/graphs/RunningDurationGraph";
 import {RunningRateGraph} from "./components/graphs/RunningRateGraph";
 import {RunningDistanceGraph} from "./components/graphs/RunningDistanceGraph";
+import {PageTitle} from "../shared/lib/@consus/react-ui/GridData/PageTitle/PageTitle";
 
 const GraphsContainer = styled(EntityDetails)`
   display: flex;
@@ -36,27 +37,30 @@ export const RunningPage = () => {
         history.push(`/corridas`)
     }
     return (<Container>
-        <StyledApiPageContainer>
-            <SkeletonLoader loading={loading} skeleton={<div></div>}>
-                <RunningList runnings={runnings}
-                             onRunningClick={selectRunning}
-                             selectedRunning={selectedRunning}
-                             onRemoveRunningClick={handleRemoveRunning}
-                />
-            </SkeletonLoader>
-            <SkeletonLoader loading={loadingRunning} skeleton={<div/>}>
-                <GraphsContainer>
-                    <Card>
-                        <RunningDurationGraph runnings={runnings}/>
-                    </Card>
-                    <Card>
-                        <RunningRateGraph runnings={runnings}/>
-                    </Card>
-                    <Card>
-                        <RunningDistanceGraph runnings={runnings}/>
-                    </Card>
-                </GraphsContainer>
-            </SkeletonLoader>
-        </StyledApiPageContainer>
+        <GridContainer gap={'lg'}>
+            <PageTitle>Corridas</PageTitle>
+            <StyledApiPageContainer>
+                <SkeletonLoader loading={loading} skeleton={<div></div>}>
+                    <RunningList runnings={runnings}
+                                 onRunningClick={selectRunning}
+                                 selectedRunning={selectedRunning}
+                                 onRemoveRunningClick={handleRemoveRunning}
+                    />
+                </SkeletonLoader>
+                <SkeletonLoader loading={loadingRunning} skeleton={<div/>}>
+                    <GraphsContainer>
+                        <Card>
+                            <RunningDurationGraph runnings={runnings}/>
+                        </Card>
+                        <Card>
+                            <RunningRateGraph runnings={runnings}/>
+                        </Card>
+                        <Card>
+                            <RunningDistanceGraph runnings={runnings}/>
+                        </Card>
+                    </GraphsContainer>
+                </SkeletonLoader>
+            </StyledApiPageContainer>
+        </GridContainer>
     </Container>)
 };

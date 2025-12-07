@@ -120,5 +120,5 @@ export const useSearchedRoutineName = () => {
 }
 
 export const useSelectedSort = () => {
-    return useQueryParamValue('sort') || '-updatedAt';
+    return useQueryParamValue('sort');
 }

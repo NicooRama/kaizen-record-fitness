@@ -10,6 +10,9 @@ import {Static} from "./static.interfaces";
 import {history} from "../shared/history";
 import {StaticTypeAccessors} from "./static.enums";
 import {byAccessor} from "./static.utils";
+import {useQueryParams} from "../core/router.hooks";
+import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js-utils/ObjectUtils";
+import {ObjectUtils} from "@consus/js-utils";
 
 const staticQueryKey = 'statics';
 const staticTypeQueryKey = 'staticTypes';
@@ -29,7 +32,17 @@ export const useStatics = () => {
 }
 
 export const useStaticTypes = () => {
-    const {data, isLoading} = useQuery(staticTypeQueryKey, StaticTypeService.all)
+    const {name, sort} = useQueryParams();
+    const filters: any = deleteUndefinedProps({
+        name: name || undefined,
+    });
+
+    const params: any = deleteUndefinedProps({
+        filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
+        sort: sort || 'name',
+    })
+
+    const {data, isLoading} = useQuery([staticTypeQueryKey, {filters, sort}], () => StaticTypeService.all(params));
     return [data || [], isLoading];
 }
 

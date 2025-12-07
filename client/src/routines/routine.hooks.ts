@@ -76,17 +76,17 @@ export const useUpdateRoutine = (): [(values: any) => Promise<AxiosResponse>, bo
 }
 
 export const useRoutines = () => {
-    const {name} = useQueryParams();
+    const {name, sort} = useQueryParams();
     const filters: any = deleteUndefinedProps({
         name: name || undefined,
     });
 
     const params: any = deleteUndefinedProps({
         filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
-        sort: 'name',
+        sort: sort || 'name',
     })
 
-    const {data, isLoading} = useQuery([key, {filters}], () => RoutineService.all(params));
+    const {data, isLoading} = useQuery([key, {filters, sort}], () => RoutineService.all(params));
     return [data || [], isLoading]
 }
 

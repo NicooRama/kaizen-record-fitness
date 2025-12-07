@@ -10,4 +10,5 @@ export const TextCircle = styled(Text)`
     justify-content: center;
     background-color: ${({ theme }: any) => theme.colors.primary.lightest};
     color: ${({ theme }: any) => theme.colors.primary.darkest};
+    flex-shrink: 0;
 `

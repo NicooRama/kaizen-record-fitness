@@ -1,6 +1,6 @@
 
 
-import {Card, Container, PlusButton, SkeletonLoader} from "@consus/react-ui";
+import {Card, Container, PlusButton, SkeletonLoader, FlexContainer, GridContainer, mobileMediaQuery} from "@consus/react-ui";
 import {ApiPageContainer, EntityDetails, NewLink} from "../shared/components/apiList.layout";
 import {StaticTypeList} from "./components/StaticTypeList";
 import {
@@ -20,10 +20,35 @@ import {Static} from "./static.interfaces";
 import {StaticTypeListSkeleton} from "./components/StaticTypeListSkeleton";
 import {StaticTypeCardDetailsSkeleton} from "./components/StaticTypeCardDetailsSkeleton";
 import styled from "styled-components";
+import {useGridData} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/useGridData";
+import {GridEmptyStateConnected} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/GridEmptyStateConnected";
+import {GridHeader} from "../shared/lib/@consus/react-ui/GridData/GridHeader/GridHeader";
+import {
+    faClock,
+    faSortAlphaDown,
+    faSortAlphaUp
+} from "@fortawesome/free-solid-svg-icons";
+import {PageTitle} from "../shared/lib/@consus/react-ui/GridData/PageTitle/PageTitle";
+import {FilterName} from "../shared/lib/@consus/react-ui/filters/FilterName";
 
 const StaticFormCardContainer = styled(Card)`
     width: fill-available;
 `
+
+const StyledApiPageContainer = styled(ApiPageContainer)`
+    grid-template-columns: 1fr 2fr;
+
+    ${mobileMediaQuery} {
+        grid-template-columns: 1fr;
+    }
+`
+
+const sortOptions = [
+    {value: '-updatedAt', label: 'Última actualización (reciente primero)', icon: faClock},
+    {value: 'updatedAt', label: 'Última actualización (antiguo primero)', icon: faClock},
+    {value: 'name', label: 'Nombre (A-Z)', icon: faSortAlphaDown},
+    {value: '-name', label: 'Nombre (Z-A)', icon: faSortAlphaUp},
+];
 
 interface Props {
     formView: boolean;
@@ -32,6 +57,10 @@ interface Props {
 export const StaticPage = ({formView = false}: Props) => {
     const params = useParams<{ id: string }>();
     const [staticTypes, loading] = useStaticTypes();
+    const {isEmpty} = useGridData({
+        items: staticTypes,
+        loading
+    })
     const [selectedStaticType, loadingStaticType]: any = useSelectedStaticType(params.id);
     const [saveStaticType, saving] = useSaveStaticType();
     const [saveStaticValue] = useSaveStaticValue();
@@ -59,33 +88,47 @@ export const StaticPage = ({formView = false}: Props) => {
     }
 
     return (<Container>
-        <ApiPageContainer>
-            <SkeletonLoader loading={loading} skeleton={<StaticTypeListSkeleton/>}>
-                <StaticTypeList staticTypes={staticTypes}
-                                onStaticTypeClick={selectStaticType}
-                                selectedStaticType={selectedStaticType}
-                                onRemoveStaticTypeClick={handleRemoveStaticType}
+        <GridContainer gap='lg'>
+            <PageTitle>Estáticos</PageTitle>
+            <FlexContainer gap='md' direction='column'>
+                <FilterName/>
+                <GridHeader items={staticTypes} itemsText={'estáticos'}
+                            sortOptions={sortOptions}
+                            defaultSortOption={'name'}
                 />
-            </SkeletonLoader>
-            <SkeletonLoader loading={loadingStaticType} skeleton={<StaticTypeCardDetailsSkeleton/>}>
-                <div>
-                    {
-                        formView ? <StaticFormCardContainer>
-                                <StaticTypeForm onSubmit={handleSaveStaticType} saving={saving}/>
-                            </StaticFormCardContainer>:
-                            selectedStaticType && <EntityDetails>
-                                <StaticTypeDetails staticType={selectedStaticType}
-                                                   onNewStaticValue={handleSaveStaticValue}
-                                                   onRemoveStaticValue={handleRemoveStaticValue}
+                {
+                    isEmpty ? <GridEmptyStateConnected
+                            title={'No se ha encontrado ningún estático para los filtros seleccionados.'}/> :
+                        <StyledApiPageContainer>
+                            <SkeletonLoader loading={loading} skeleton={<StaticTypeListSkeleton/>}>
+                                <StaticTypeList staticTypes={staticTypes}
+                                                onStaticTypeClick={selectStaticType}
+                                                selectedStaticType={selectedStaticType}
+                                                onRemoveStaticTypeClick={handleRemoveStaticType}
                                 />
-                            </EntityDetails>
-                    }
-                </div>
-            </SkeletonLoader>
-            <NewLink to={'/estaticos/nuevo'}>
-                <PlusButton onClick={() => {
-                }}>Nuevo tipo de estático</PlusButton>
-            </NewLink>
-        </ApiPageContainer>
+                            </SkeletonLoader>
+                            <SkeletonLoader loading={loadingStaticType} skeleton={<StaticTypeCardDetailsSkeleton/>}>
+                                <div>
+                                    {
+                                        formView ? <StaticFormCardContainer>
+                                                <StaticTypeForm onSubmit={handleSaveStaticType} saving={saving}/>
+                                            </StaticFormCardContainer>:
+                                            selectedStaticType && <EntityDetails>
+                                                <StaticTypeDetails staticType={selectedStaticType}
+                                                                   onNewStaticValue={handleSaveStaticValue}
+                                                                   onRemoveStaticValue={handleRemoveStaticValue}
+                                                />
+                                            </EntityDetails>
+                                    }
+                                </div>
+                            </SkeletonLoader>
+                            <NewLink to={'/estaticos/nuevo'}>
+                                <PlusButton onClick={() => {
+                                }}>Nuevo tipo de estático</PlusButton>
+                            </NewLink>
+                        </StyledApiPageContainer>
+                }
+            </FlexContainer>
+        </GridContainer>
     </Container>)
 };

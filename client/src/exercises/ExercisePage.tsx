@@ -1,17 +1,17 @@
-
-
-import { Button, Container, mobileMediaQuery, SkeletonLoader, Text, GridContainer } from "@consus/react-ui";
+import {Container, GridContainer, mobileMediaQuery, SkeletonLoader, Text} from "@consus/react-ui";
 import styled from "styled-components";
-import { Grid } from "../shared/lib/layout";
-import { ExerciseCards } from "./components/ExerciseCards";
-import { useInfiniteExercises } from "./exercise.hooks";
-import { ExerciseFilters } from "./components/ExerciseFilters/ExerciseFilters";
-import { useStatics } from "../statics/static.hooks";
-import { useEffect } from "react";
-import { SkeletonExerciseCards } from "./components/SkeletonExerciseCards";
-import { useInView } from "react-intersection-observer";
-import { usePageHooks } from "../core/page.hooks";
-import { ExerciseFiltersSkeleton } from "./components/ExerciseFilters/ExerciseFiltersSkeleton";
+import {Grid} from "../shared/lib/layout";
+import {ExerciseCards} from "./components/ExerciseCards";
+import {useInfiniteExercises} from "./exercise.hooks";
+import {ExerciseFilters} from "./components/ExerciseFilters/ExerciseFilters";
+import {useStatics} from "../statics/static.hooks";
+import {useEffect} from "react";
+import {SkeletonExerciseCards} from "./components/SkeletonExerciseCards";
+import {useInView} from "react-intersection-observer";
+import {usePageHooks} from "../core/page.hooks";
+import {ExerciseFiltersSkeleton} from "./components/ExerciseFilters/ExerciseFiltersSkeleton";
+import {GridEmptyStateConnected} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/GridEmptyStateConnected";
+import {useGridData} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/useGridData";
 
 export const Content = styled(Grid({
     columns: '1fr 4fr',
@@ -27,15 +27,6 @@ export const ExerciseCardsContainer = styled(Grid({
     gap: 'md'
 }))`
   height: fit-content
-`
-
-const EmptyState = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }: any) => theme.spacing.sm}px;
-  place-items: center;
-  place-content: center;
-  min-height: 250px;
 `
 
 export const ExercisePage = () => {
@@ -57,7 +48,11 @@ export const ExercisePage = () => {
         loadingStatics
     } = useStatics();
 
-    const { cleanFilters, viewDetails } = usePageHooks('ejercicios');
+    const { viewDetails } = usePageHooks(`ejercicios`);
+    const { isEmpty } = useGridData({
+        items: exercises,
+        loading
+    })
 
     useEffect(() => {
         if (inView) {
@@ -84,13 +79,7 @@ export const ExercisePage = () => {
                         loading && <SkeletonExerciseCards />
                     }
                     {
-                        !loading && exercises.length === 0 &&
-                        <EmptyState>
-                            <Text size={'md'} weight={'semiBold'} color={'fade'}>
-                                No se ha encontrado ningun ejercicio para los filtros seleccionados.
-                            </Text>
-                            <Button variant={'secondary'} onClick={cleanFilters}>Limpiar filtros</Button>
-                        </EmptyState>
+                        isEmpty && <GridEmptyStateConnected title={'No se ha encontrado ningun ejercicio para los filtros seleccionados.'}/>
                     }
                 </ExerciseCardsContainer>
                 <div ref={loadMoreRef} />

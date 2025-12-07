@@ -40,6 +40,7 @@ export interface TrainingDay extends RoutineDay{
 }
 
 export interface TrainingExerciseRecord {
+    _id: string;
     nextSet?: NextSet,
     observations: string[];
     performedSets: PerformedSet[]

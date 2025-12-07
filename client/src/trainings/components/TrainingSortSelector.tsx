@@ -1,27 +1,12 @@
-import { useSelectedSort } from "../training.hooks";
-import { useHistory } from "react-router-dom";
-import { useQueryParams } from "../../core/router.hooks";
-import { queryParamsObjectToString } from "../../core/router.utils";
-import { scrollToTop } from "../../shared/lib/@consus/react-ui";
-import { Text, FlexContainer } from "@consus/react-ui";
-import { fontAwesomeToIcon, Icon, Select, mobileMediaQuery } from "@consus/react-ui";
-import { faSort, faSortAlphaDown, faSortAlphaUp, faSortAmountDown, faSortAmountUp, faClock, faCalendarAlt } from "@fortawesome/free-solid-svg-icons";
-import { useState, useRef, useEffect } from "react";
-import styled from "styled-components";
-
-const StyledText = styled(Text)`
-    flex-shrink: 0;
-
-    ${mobileMediaQuery} {
-        display: none;
-    }
-`
-
-interface SortOption {
-    value: string;
-    label: string;
-    icon: any;
-}
+import {
+    faCalendarAlt,
+    faClock,
+    faSortAlphaDown,
+    faSortAlphaUp,
+    faSortAmountDown,
+    faSortAmountUp
+} from "@fortawesome/free-solid-svg-icons";
+import {SortSelect} from "../../shared/lib/@consus/react-ui/GridData/SortSelect/SortSelect";
 
 const sortOptions = [
     { value: '-updatedAt', label: 'Última actualización (reciente primero)', icon: faClock },
@@ -38,34 +23,15 @@ export interface TrainingSortSelectorProps {
     className?: string;
 }
 
-export const TrainingSortSelector = ({ className }: TrainingSortSelectorProps) => {
-    const selectedSort = useSelectedSort() as string;
-    const queryParams = useQueryParams();
-    const history = useHistory();
-
-
-    const currentOption = sortOptions.find(option => option.value === selectedSort) || sortOptions[0];
-
-    const handleSortChange = (item: SortOption) => {
-        const updatedQueryParams = { ...queryParams };
-
-        if (item.value === '-updatedAt') {
-            delete updatedQueryParams.sort;
-        } else {
-            updatedQueryParams.sort = item.value;
-        }
-
-        history.push({
-            search: queryParamsObjectToString(updatedQueryParams)
-        });
-        scrollToTop();
-    };
-
-
+export const TrainingSortSelector = ({
+    className,
+}: TrainingSortSelectorProps) => {
     return (
-        <FlexContainer gap='xs' align='center'>
-            <StyledText size='sm'>Ordenar por</StyledText>
-            <Select items={sortOptions} render={"label"} onChange={handleSortChange} selected={currentOption} className={className} />
-        </FlexContainer>
-    )
+        <SortSelect
+            className={className}
+            options={sortOptions}
+            defaultOption="-updatedAt"
+            text="Ordenar por"
+        />
+    );
 };
