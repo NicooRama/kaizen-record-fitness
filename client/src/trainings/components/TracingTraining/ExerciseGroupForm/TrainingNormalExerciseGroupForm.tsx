@@ -1,4 +1,3 @@
-
 import styled from 'styled-components';
 import {TrainingDay, TrainingExerciseGroup} from "../../../training.interface";
 import {ExerciseMedia} from "../../../../exercises/components/ExerciseMedia";
@@ -25,12 +24,13 @@ import {ExerciseViewContainer} from "./components/ExerciseViewContainer";
 import {ExerciseViewOptionContainer} from './components/ExerciseViewOptionContainer';
 import {TrainingExerciseHeader} from "./components/TrainingExerciseHeader";
 import {ExerciseObservationsForm} from "./components/ExerciseObservationsForm";
+import {ExerciseImage} from "../../../../exercises/components/ExerciseImage";
 
 const Container = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-  padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
+    display: flex;
+    gap: ${({theme}: any) => theme.spacing.xs}px;
+    flex-direction: column;
+    padding-bottom: ${({theme}: any) => theme.spacing.xs}px;
 `
 
 interface Props {
@@ -70,7 +70,15 @@ export const TrainingNormalExerciseGroupForm = ({
                                 previousExercises={previousExercises}/>
         <ExerciseContent>
             <ExerciseMediaContainer>
-                <ExerciseMedia exercise={baseExercise}/>
+                {/*<ExerciseMedia exercise={baseExercise}/>*/}
+                <ExerciseImage image={baseExercise.images?.[0]} fullSize/>
+                {/*<img src={baseExercise.images?.[0]?.storedUrl} style={{*/}
+                {/*    width: '100%',*/}
+                {/*    height: 'auto',*/}
+                {/*    objectFit: 'contain',*/}
+                {/*}}*/}
+                {/*     alt={baseExercise.name}*/}
+                {/*/>*/}
             </ExerciseMediaContainer>
             <ExerciseViewContainer>
                 <ExerciseViewOptionContainer>
@@ -82,7 +90,8 @@ export const TrainingNormalExerciseGroupForm = ({
                             </ExerciseControlHeader>
                             <PerformedSetsForm name={performedSetsName} previousExercise={previousExercise}/>
                             <NextTimeForm name={nextSetName}/>
-                            <ExerciseObservationsForm name={observationsName} previousObservations={previousObservations} />
+                            <ExerciseObservationsForm name={observationsName}
+                                                      previousObservations={previousObservations}/>
                         </> : <TrainingExerciseInstructions trainingExercise={exercise}/>
                     }
                 </ExerciseViewOptionContainer>

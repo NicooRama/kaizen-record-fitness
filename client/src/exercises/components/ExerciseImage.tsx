@@ -11,9 +11,10 @@ interface Props {
     name: string;
     fit?: 'cover' | 'contain';
     className?: string;
+    fullSize?: boolean;
 }
 
-const Container = styled.div<{ imageLoaded: boolean }>`
+const Container = styled.div<{ imageLoaded: boolean, fullSize?: boolean }>`
   width: 100%;
   min-height: 320px;
   display: flex;
@@ -42,9 +43,15 @@ const Container = styled.div<{ imageLoaded: boolean }>`
             }
           `
   }
+
+  ${({fullSize}) => fullSize && css`
+      width: 100%;
+      height: auto;
+      min-height: unset;
+  `}
 `
 
-const StyledImage = styled.img<{ isLoading: boolean, hasError?: boolean, fit?: 'cover' | 'contain' }>`
+const StyledImage = styled.img<{ isLoading: boolean, hasError?: boolean, fit?: 'cover' | 'contain', fullSize?: boolean }>`
   width: 100%;
   height: 100%;
   max-width: 100%;
@@ -55,10 +62,16 @@ const StyledImage = styled.img<{ isLoading: boolean, hasError?: boolean, fit?: '
   ${({ isLoading, hasError }) => (isLoading || hasError) && css`
     display: none !important;
   `}
+
+  ${({fullSize}) => fullSize && css`
+      width: 100%;
+      height: auto;
+      min-height: unset;
+  `}
 `
 
 
-export const ExerciseImage = ({image, name, fit, className}: Props) => {
+export const ExerciseImage = ({image, name, fit, className, fullSize}: Props) => {
     const [imageLoaded, setImageLoaded] = useState(false);
     const [hasError, setHasError] = useState(false);
     const [prevImage, setPrevImage] = useState(image);
@@ -71,7 +84,7 @@ export const ExerciseImage = ({image, name, fit, className}: Props) => {
         }
     }, [image, prevImage])
 
-    return (<Container imageLoaded={imageLoaded} className={`exercise-image ${className}`}>
+    return (<Container imageLoaded={imageLoaded} className={`exercise-image ${className}`} fullSize={fullSize}>
         {!imageLoaded && <FontAwesomeIcon icon={faImage} size={'4x'}/>}
         <StyledImage src={image?.storedUrl || image?.url || image?.file}
                      alt={name}
@@ -84,6 +97,7 @@ export const ExerciseImage = ({image, name, fit, className}: Props) => {
                          setHasError(true);
                      }}
                      fit={fit}
+                     fullSize={fullSize}
         >
         </StyledImage>
     </Container>)
