@@ -30,6 +30,7 @@ export interface TrainingExercise extends RoutineExercise {
 }
 
 export interface TrainingExerciseGroup extends ExerciseGroup {
+    _id?: string;
     exercises: TrainingExercise[];
 }
 

@@ -71,7 +71,7 @@ export const TrainingNormalExerciseGroupForm = ({
         <ExerciseContent>
             <ExerciseMediaContainer>
                 {/*<ExerciseMedia exercise={baseExercise}/>*/}
-                <ExerciseImage image={baseExercise.images?.[0]} fullSize/>
+                <ExerciseImage image={baseExercise.images?.[0]} fullSize name={baseExercise.name}/>
                 {/*<img src={baseExercise.images?.[0]?.storedUrl} style={{*/}
                 {/*    width: '100%',*/}
                 {/*    height: 'auto',*/}

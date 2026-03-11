@@ -132,3 +132,15 @@ export const isPerformedSetEmpty = (performedSet: PerformedSet) => {
 export const arePerformedSetsEmpty = (performedSets: PerformedSet[]) => {
     return performedSets.every(isPerformedSetEmpty);
 };
+
+export const getTotalExercisesQuantity = (days: TrainingDay[]): number => {
+    return days.map(d => d.exerciseGroups).flat().reduce((total, group) => {
+        return total + group.exercises.length;
+    }, 0);
+}
+
+export const getCompletedExercisesQuantity = (days: TrainingDay[]): number => {
+    return days.map(d => d.exerciseGroups).flat().reduce((total, group) => {
+        return total + group.exercises.filter(e => e.performedSets.length >= 1).length;
+    }, 0);
+}

@@ -3,7 +3,7 @@ import {config as dotEnvConfig} from "dotenv";
 dotEnvConfig();
 
 export const config = {
-    port: process.env.PORT,
+    port: process.env.PORT || 8080,
     mongoUri: process.env.MONGO_URI,
     logPath: process.env.LOG_PATH,
     jwtSecret: process.env.JWT_SECRET,
@@ -13,3 +13,5 @@ export const config = {
     },
     apiKey: process.env.X_API_KEY,
 };
+
+console.log(config);

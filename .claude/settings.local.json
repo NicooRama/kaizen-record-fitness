@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -r \"REACT_APP\\\\|VITE_\" F:/Proyectos/kaizen-record-fitness/client/src --include=\"*.ts\" --include=\"*.tsx\" -l 2>/dev/null | head -5)",
+      "Bash(grep -r \"import.meta.env\\\\|process.env\" F:/Proyectos/kaizen-record-fitness/client/src --include=\"*.ts\" --include=\"*.tsx\" -h 2>/dev/null | sort -u)"
+    ]
+  }
+}

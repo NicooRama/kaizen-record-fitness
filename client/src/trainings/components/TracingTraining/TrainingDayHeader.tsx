@@ -1,12 +1,11 @@
-
 import styled from 'styled-components';
-import { TrainingDay } from '../../training.interface';
+import {TrainingDay} from '../../training.interface';
 import {DayHeader} from "../../../routines/components/details/DayHeader";
 import {Text} from '@consus/react-ui';
 
 const Container = styled.div`
-  display: flex;
-  align-items: center;
+    display: flex;
+    align-items: center;
 `
 
 interface Props {
@@ -15,10 +14,12 @@ interface Props {
 }
 
 export const TrainingDayHeader = ({
-    day, index
+                                      day, index
                                   }: Props) => {
+
+
     return (<Container>
-        <DayHeader day={day} index={index} />
+        <DayHeader day={day} index={index}/>
         <Text size={'sm'}>{day.date}</Text>
     </Container>)
 };

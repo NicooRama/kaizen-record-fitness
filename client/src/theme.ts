@@ -2,13 +2,13 @@ import {ConsusTheme} from "@consus/react-ui";
 
 const primary = {
     black: 'hsla(13, 100%, 41%, 1)',
-    darkest: 'hsla(16, 100%, 45%, 1)',
-    darken: 'hsla(22, 100%, 50%, 1)',
-    dark: 'hsla(22, 100%, 53%, 0.85)',
-    normal: 'hsla(35, 100%, 50%, 1)',
-    light: 'hsla(36, 100%, 50%, 0.85)',
-    lighten: 'hsla(35, 100%, 71%, 1)',
-    lightest: 'hsla(35, 96%, 83%, 1)',
+    darkest: 'hsla(207, 45%, 23%, 1)',
+    darken: 'hsla(208, 63%, 27%, 1)',
+    dark: 'hsla(207, 64%, 39%, 1)',
+    normal: '#2f96b4',
+    light: 'hsla(208, 60%, 62%, 1)',
+    lighten: 'hsla(206, 79%, 81%, 1)',
+    lightest: 'hsla(206, 100%, 97%, 1)',
     white: 'hsla(35, 100%, 82%, 0.24)',
 };
 
@@ -52,7 +52,6 @@ export const theme: ConsusTheme = {
             darken: 'hsla(208, 63%, 27%, 1)',
             dark: 'hsla(207, 64%, 39%, 1)',
             normal: '#2f96b4',
-            // normal: 'hsla(207, 61%, 49%, 1)',
             light: 'hsla(208, 60%, 62%, 1)',
             lighten: 'hsla(206, 79%, 81%, 1)',
             lightest: 'hsla(206, 100%, 97%, 1)',

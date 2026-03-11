@@ -7,6 +7,7 @@ export interface ExerciseSet {
 }
 
 export interface RoutineExercise{
+    _id?: string;
     base: Exercise;
     sets: ExerciseSet[];
     description?: string;

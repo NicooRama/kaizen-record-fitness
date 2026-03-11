@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GITHUB_TOKEN: ${GITHUB_TOKEN}
+        BRANCH: ${BRANCH:-master}
+        VITE_AUTHENTICATION_API: https://authapi.vercel.app
+    container_name: kaizen-record-fitness-app
+    restart: unless-stopped
+    ports:
+      - "9640:8080"
+    env_file:
+      - .env.production
+    environment:
+      NODE_ENV: production

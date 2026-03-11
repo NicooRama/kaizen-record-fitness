@@ -1,0 +1,52 @@
+
+# Stage 1: Build
+FROM node:18-alpine AS builder
+
+RUN apk add --no-cache git
+
+WORKDIR /app
+
+ARG GITHUB_TOKEN
+ARG BRANCH=master
+
+RUN git clone --depth 1 --branch $BRANCH https://NicooRama:${GITHUB_TOKEN}@bitbucket.org/NicooRama/kaizen-record-fitness.git .
+
+# Build client
+WORKDIR /app/client
+
+RUN npm ci --legacy-peer-deps
+
+ARG VITE_AUTHENTICATION_API
+ENV VITE_AUTHENTICATION_API=$VITE_AUTHENTICATION_API
+
+RUN npm run build
+
+# Build server
+WORKDIR /app/server
+
+RUN npm ci
+
+RUN npm run build
+
+# Stage 2: Production
+FROM node:18-alpine AS production
+
+WORKDIR /app
+
+# Install server production dependencies only
+COPY --from=builder /app/server/package.json /app/server/package-lock.json ./server/
+RUN cd server && npm ci --omit=dev
+
+# Copy compiled server
+COPY --from=builder /app/server/dist ./server/dist
+
+# Copy compiled client (served statically by the server)
+COPY --from=builder /app/client/build ./client/build
+
+WORKDIR /app/server
+
+ENV NODE_ENV=production
+
+EXPOSE 8080
+
+CMD ["node", "dist/app.js"]
