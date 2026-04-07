@@ -1,7 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react';
 import {TrainingExerciseCard} from './TrainingExerciseCard';
 import {Exercise} from '../../../exercises/exercise.interface';
-import {TrainingExercise, TrainingExerciseHistory, NextSet} from '../../training.interface';
+import {TrainingExercise, NextSet} from '../../training.interface';
 
 const meta: Meta<typeof TrainingExerciseCard> = {
     title: 'Trainings/TrainingExerciseCard',
@@ -34,7 +34,7 @@ const mockExerciseBase: Exercise = {
     secondaryMuscles: [],
     images: [{
         url: 'https://images.unsplash.com/photo-1534368959876-26bf04f2c947?w=600',
-        storedUrl: '',
+        storedUrl: 'http://localhost:9614/storage/public/Fitness/Exercises/639b7760e7d8c04144df5a7d-0.jpg',
     }],
     description: 'Press de banca con barra',
     observations: [],
@@ -73,34 +73,29 @@ const notStartedExercise: TrainingExercise = {
     observations: [],
 };
 
-const mockHistory: TrainingExerciseHistory = {
+const mockPrevExercise: TrainingExercise = {
+    _id: 'prev-1',
     base: mockExerciseBase,
-    exercises: [
-        {
-            _id: 'record-1',
-            nextSet: NextSet.keep,
-            observations: [],
-            performedSets: [
-                {value: 10, weight: 60, quantity: '10', type: 'quantity'},
-                {value: 10, weight: 60, quantity: '10', type: 'quantity'},
-                {value: 8, weight: 55, quantity: '10', type: 'quantity'},
-                {value: 8, weight: 55, quantity: '8', type: 'quantity'},
-            ],
-            sets: [
-                {quantity: '10', type: 'quantity'},
-                {quantity: '10', type: 'quantity'},
-                {quantity: '10', type: 'quantity'},
-                {quantity: '8', type: 'quantity'},
-            ],
-            updatedAt: new Date('2023-12-01'),
-        }
-    ]
+    sets: [
+        {quantity: '10', type: 'quantity'},
+        {quantity: '10', type: 'quantity'},
+        {quantity: '10', type: 'quantity'},
+        {quantity: '8', type: 'quantity'},
+    ],
+    performedSets: [
+        {value: 10, weight: 60, quantity: '10', type: 'quantity'},
+        {value: 10, weight: 60, quantity: '10', type: 'quantity'},
+        {value: 8, weight: 55, quantity: '10', type: 'quantity'},
+        {value: 8, weight: 55, quantity: '8', type: 'quantity'},
+    ],
+    nextSet: NextSet.keep,
+    observations: [],
 };
 
 export const NotStarted: Story = {
     args: {
         exercise: notStartedExercise,
-        history: mockHistory,
+        prevExercise: mockPrevExercise,
         rest: 90,
     },
 };
@@ -132,7 +127,7 @@ const partiallyCompletedExercise: TrainingExercise = {
 export const PartiallyCompleted: Story = {
     args: {
         exercise: partiallyCompletedExercise,
-        history: mockHistory,
+        prevExercise: mockPrevExercise,
         rest: 60,
     },
 };
@@ -214,5 +209,31 @@ const noRestExercise: TrainingExercise = {
 export const NoRest: Story = {
     args: {
         exercise: noRestExercise,
+    },
+};
+
+// --- Long Name ---
+
+const longNameExercise: TrainingExercise = {
+    _id: 'ex-6',
+    base: createExercise({
+        name: 'Single Arm Incline Dumbbell Hammer Curl With Pause At The Top',
+        group: {...mockExerciseBase.group!, name: 'Bíceps / Antebrazo'},
+    }),
+    sets: [
+        {quantity: '12', type: 'quantity'},
+        {quantity: '12', type: 'quantity'},
+        {quantity: '10', type: 'quantity'},
+    ],
+    performedSets: [],
+    nextSet: NextSet.keep,
+    observations: [],
+};
+
+export const LongName: Story = {
+    args: {
+        exercise: longNameExercise,
+        prevExercise: mockPrevExercise,
+        rest: 60,
     },
 };

@@ -1,11 +1,11 @@
 import type {Meta, StoryObj} from '@storybook/react';
-import {NextSessionButton} from './NextSessionButton';
+import {NextSessionButtons} from './NextSessionButtons';
 import {NextSet} from '../../training.interface';
 import {useState} from 'react';
 
-const meta: Meta<typeof NextSessionButton> = {
+const meta: Meta<typeof NextSessionButtons> = {
     title: 'Trainings/NextSessionButton',
-    component: NextSessionButton,
+    component: NextSessionButtons,
     parameters: {},
     tags: ['autodocs'],
 };
@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 
 const NextSessionButtonWithState = (args: any) => {
     const [value, setValue] = useState<NextSet | undefined>(args.value);
-    return <NextSessionButton {...args} value={value} onChange={setValue}/>;
+    return <NextSessionButtons {...args} value={value} onChange={setValue}/>;
 };
 
 export const NoSelection: Story = {

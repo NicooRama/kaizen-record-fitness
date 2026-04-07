@@ -3,10 +3,11 @@ import {useForm, useFieldArray, Controller} from "react-hook-form";
 import {Divider, FlexContainer, ProgressBar, Text} from "@consus/react-ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faClock} from "@fortawesome/free-solid-svg-icons";
-import {TrainingExercise, TrainingExerciseHistory, PerformedSet, NextSet} from "../../training.interface";
+import {TrainingExercise, PerformedSet, NextSet} from "../../training.interface";
 import {completedPerformedSetsQuantity, displaySet, isPerformedSetCompleted} from "../../training.utils";
 import {ExerciseImageHeader} from "../ExerciseImageHeader/ExerciseImageHeader";
-import {NextSessionButton} from "../NextSessionButton/NextSessionButton";
+import {NextSessionButtons} from "../NextSessionButtons/NextSessionButtons";
+import {NextSessionButton} from "../NextSessionButtons/NextSessionButton";
 
 interface SetFormValues {
     weight: number | string;
@@ -21,7 +22,7 @@ interface ExerciseFormValues {
 
 export interface TrainingExerciseCardProps {
     exercise: TrainingExercise;
-    history?: TrainingExerciseHistory;
+    prevExercise?: TrainingExercise;
     rest?: number;
     className?: string;
     onSubmitSet?: (setIndex: number, data: { weight: number; value: number }) => void;
@@ -34,6 +35,17 @@ const CardContainer = styled.div`
     overflow: hidden;
     background-color: ${({theme}: any) => theme.colors.card.background};
     border: ${({theme}: any) => theme.border};
+`;
+
+const EllipsisText = styled(Text)`
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+`;
+
+const NameContainer = styled(FlexContainer)`
+    overflow: hidden;
+    min-width: 0;
 `;
 
 const CheckContainer = styled.div`
@@ -83,18 +95,10 @@ const SetRow = styled.div<{ completed?: boolean }>`
     `}
 `;
 
-const SetNumberCell = styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-`;
-
-const PreviousCell = styled.div`
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: ${({theme}: any) => theme.colors.typographic.fade};
+const CenteredCell = styled(FlexContainer).attrs({
+    items: 'center',
+    justify: 'center'
+})`
 `;
 
 const SetInput = styled.input<{ hasValue?: boolean }>`
@@ -141,16 +145,6 @@ const RestContainer = styled(FlexContainer)`
 
 // --- Helpers ---
 
-const getLastHistoryPerformedSets = (history?: TrainingExerciseHistory): PerformedSet[] => {
-    if (!history?.exercises?.length) return [];
-    const sorted = [...history.exercises].sort((a, b) => {
-        const dateA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
-        const dateB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
-        return dateB - dateA;
-    });
-    return sorted[0]?.performedSets || [];
-};
-
 const formatPrevious = (set?: PerformedSet): string => {
     if (!set || (!set.value && !set.weight)) return '-';
     return `${set.value} x ${set.weight}`;
@@ -160,13 +154,13 @@ const formatPrevious = (set?: PerformedSet): string => {
 
 export const TrainingExerciseCard = ({
                                          exercise,
-                                         history,
+                                         prevExercise,
                                          rest,
                                          className = '',
                                          onSubmitSet,
                                      }: TrainingExerciseCardProps) => {
     const groupName = exercise.base.group?.name;
-    const previousSets = getLastHistoryPerformedSets(history);
+    const previousSets = prevExercise?.performedSets || [];
 
     const totalSetsCount = exercise.sets.length;
 
@@ -205,23 +199,26 @@ export const TrainingExerciseCard = ({
         <CardContainer className={className}>
             <ExerciseImageHeader exercise={exercise.base}/>
             <CardBody>
-                <FlexContainer>
-                    {imageSrc && (
-                        <ExerciseIcon
-                            src={imageSrc}
-                            alt={exercise.base.name}
-                        />
-                    )}
-                    <FlexContainer direction={'column'} gap={'none'}>
-                        <Text size={'md'} weight={'bold'}>
-                            {exercise.base.name}
-                        </Text>
-                        {groupName && (
-                            <Text size={'xs'} color={'fade'}>
-                                {groupName}
-                            </Text>
+                <FlexContainer justify={'space-between'}>
+                    <NameContainer>
+                        {imageSrc && (
+                            <ExerciseIcon
+                                src={imageSrc}
+                                alt={exercise.base.name}
+                            />
                         )}
-                    </FlexContainer>
+                        <FlexContainer direction={'column'} gap={'none'} style={{overflow: 'hidden'}}>
+                            <EllipsisText size={'md'} weight={'bold'} title={exercise.base.name}>
+                                {exercise.base.name}
+                            </EllipsisText>
+                            {groupName && (
+                                <EllipsisText size={'xs'} color={'fade'}>
+                                    {groupName}
+                                </EllipsisText>
+                            )}
+                        </FlexContainer>
+                    </NameContainer>
+                    {prevExercise?.nextSet && <NextSessionButton type={prevExercise?.nextSet} active={true} onClick={() => {}}/>}
                 </FlexContainer>
                 <FlexContainer direction={'column'} gap={'xxs'}>
                     <ProgressBar color={'primary.normal'} completed={completedPercentage}/>
@@ -249,22 +246,22 @@ export const TrainingExerciseCard = ({
 
                         return (
                             <SetRow key={field.id} completed={isCompleted}>
-                                <SetNumberCell>
+                                <CenteredCell>
                                     <Text size={'xxs'} color={'fade'}>
                                         {index + 1}
                                     </Text>
-                                </SetNumberCell>
+                                </CenteredCell>
 
-                                <PreviousCell>
+                                <CenteredCell>
                                     <Text size={'xxs'}>
                                         {formatPrevious(previous)}
                                     </Text>
-                                </PreviousCell>
-                                <PreviousCell>
+                                </CenteredCell>
+                                <CenteredCell>
                                     <Text size={'xxs'}>
                                         {set.quantity} {displaySet(set)}
                                     </Text>
-                                </PreviousCell>
+                                </CenteredCell>
 
                                 <Controller
                                     control={control}
@@ -305,7 +302,7 @@ export const TrainingExerciseCard = ({
                         <Text size={'xs'} color={'fade'}>
                             The next sesion:
                         </Text>
-                        <NextSessionButton value={nextSet} onChange={(value) => {
+                        <NextSessionButtons value={nextSet} onChange={(value) => {
                             setValue('nextSet', value);
                         }}/>
                     </FlexContainer>
