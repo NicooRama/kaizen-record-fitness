@@ -1,0 +1,632 @@
+[
+  {
+    "id": "639b7627e7d8c04144df5655",
+    "name": "Elevaciones del tronco en el suelo",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b776fe7d8c04144df5aab",
+    "name": "Dips o fondos en paralelas",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b770be7d8c04144df5967",
+    "name": "Elevacion de la pelvis en el suelo",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b76fae7d8c04144df593d",
+    "name": "Zancadas con mancuernas",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77d5e7d8c04144df5be8",
+    "name": "Cruce de poleas hacia arriba",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77f3e7d8c04144df5c14",
+    "name": "Chin ups",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77dae7d8c04144df5bf1",
+    "name": "Cruce de poleas hacia el medio",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77dfe7d8c04144df5bfa",
+    "name": "Press de banca de triceps",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7829e7d8c04144df5cbe",
+    "name": "Zancada de copa con mancuerna para abductores",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b782ee7d8c04144df5cce",
+    "name": "Zancada lateral con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7842e7d8c04144df5d92",
+    "name": "Tijeras en V",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7804e7d8c04144df5c4c",
+    "name": "Contraccion de pantorrillas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7816e7d8c04144df5c9e",
+    "name": "Plancha lateral",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7816e7d8c04144df5c9e",
+    "name": "Plancha lateral",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7816e7d8c04144df5c9e",
+    "name": "Plancha lateral",
+    "imageIndex": 2,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7835e7d8c04144df5cea",
+    "name": "Molino",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77e6e7d8c04144df5c08",
+    "name": "Hyper Y-W",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77f6e7d8c04144df5c20",
+    "name": "Curl de arrastre con trampa",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b77fbe7d8c04144df5c30",
+    "name": "Curl en pronacion hacia adentro",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7800e7d8c04144df5c3c",
+    "name": "Aperturas con mancuernas en banco declinado",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b780ae7d8c04144df5c8a",
+    "name": "Plancha",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b780ae7d8c04144df5c8a",
+    "name": "Plancha",
+    "imageIndex": 1,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b780ae7d8c04144df5c8a",
+    "name": "Plancha",
+    "imageIndex": 2,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7822e7d8c04144df5cb0",
+    "name": "Squat bulgaro",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b785ce7d8c04144df5dbe",
+    "name": "Subida de escalon explosiva",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7848e7d8c04144df5d9d",
+    "name": "Talones al cielo",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7855e7d8c04144df5db3",
+    "name": "Subida de escalon",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b786ae7d8c04144df5dd4",
+    "name": "Subida de escalon con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7880e7d8c04144df5df7",
+    "name": "Sentadillas con jalon de banda elastica, terminando parado",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7887e7d8c04144df5e04",
+    "name": "Sentadilla con una sola pierna con empuje de pelota medicinal",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b789ae7d8c04144df5e27",
+    "name": "Sentadilla con mancuerna o bala",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78b3e7d8c04144df5e57",
+    "name": "Remo rotacional con polea baja",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78d6e7d8c04144df5e92",
+    "name": "Remo elevado rotacional",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78dfe7d8c04144df5e9d",
+    "name": "Remo con mancuernas, de pie",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b792ee7d8c04144df5f0a",
+    "name": "Peso muerto rumano con una sola pierna y con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7947e7d8c04144df5f2f",
+    "name": "Paso hacia afuera, ejercicio excentrico",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7966e7d8c04144df5f52",
+    "name": "Limpia parabrisas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79fce7d8c04144df60c0",
+    "name": "Flexiones de pecho pliometricas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a0be7d8c04144df60d6",
+    "name": "Flexiones de pecho de diamante",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a28e7d8c04144df60fb",
+    "name": "Flexiones con banda elastica para biceps, de pie",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a43e7d8c04144df6120",
+    "name": "Empuje hacia afuera con banda elastica, para triceps",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a54e7d8c04144df613a",
+    "name": "Empuje alternado en banca inclinada, con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78a5e7d8c04144df5e3f",
+    "name": "Saltos de esquiador",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78f3e7d8c04144df5eb7",
+    "name": "Prensa de hombros rotacional con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b790de7d8c04144df5ede",
+    "name": "Plancha, tocando rodilla y codo del mismo lado",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7914e7d8c04144df5ee9",
+    "name": "Plancha con rodilla tocando codo opuesto",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b791de7d8c04144df5ef4",
+    "name": "Plancha con marcha",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7936e7d8c04144df5f17",
+    "name": "Peso muerto rumano (3 direcciones) con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b793de7d8c04144df5f24",
+    "name": "Pelota de ejercicio alrededor del mundo",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7952e7d8c04144df5f3a",
+    "name": "Pases con pelota de ejercicio",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7971e7d8c04144df5f5d",
+    "name": "Leñador con cuerda o banda elastica",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79a7e7d8c04144df5fa9",
+    "name": "Levantamiento de espada",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79cfe7d8c04144df5fd7",
+    "name": "Gusanito",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a04e7d8c04144df60cb",
+    "name": "Flexiones de pecho inclinadas con peso corporal",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a1de7d8c04144df60ee",
+    "name": "Flexiones de biceps inclinadas con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7861e7d8c04144df5dc9",
+    "name": "Subida de escalon cruzada",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7878e7d8c04144df5dec",
+    "name": "Sentadillas con una sola pierna, con pequeños saltos",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b788de7d8c04144df5e0f",
+    "name": "Sentadilla con una pierna con rotacion y pelota medicinal",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7893e7d8c04144df5e1a",
+    "name": "Sentadilla con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78a0e7d8c04144df5e34",
+    "name": "Saltos en plataforma",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78bee7d8c04144df5e6f",
+    "name": "Remo o serrucho con una mano y mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78cbe7d8c04144df5e87",
+    "name": "Remo invertido (piernas rectas)",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78fae7d8c04144df5ec4",
+    "name": "Prensa de Hombro Con Rotación Con Mancuerna (Alternando)",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7923e7d8c04144df5eff",
+    "name": "Piramide de flexiones de pecho con burpee",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b795ce7d8c04144df5f45",
+    "name": "Movimiento hacia atras con banda elastica para triceps",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b798be7d8c04144df5f82",
+    "name": "Levantamiento lateral con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79c5e7d8c04144df5fcc",
+    "name": "Hiperextensiones con pelota de ejercicio",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79e9e7d8c04144df6064",
+    "name": "Flexiones tipo martillo con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79f1e7d8c04144df60b1",
+    "name": "Flexiones de pecho tipo spiderman",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a13e7d8c04144df60e1",
+    "name": "Flexiones de jardinero central con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a31e7d8c04144df6108",
+    "name": "Estrella de mar",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b784ee7d8c04144df5da8",
+    "name": "Subida lateral de escalon",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7871e7d8c04144df5de1",
+    "name": "Sosteniendo discos en posicion de bateo",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78ade7d8c04144df5e4a",
+    "name": "Rotacion externa con banda elastica",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78b8e7d8c04144df5e62",
+    "name": "Remo renegado con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78c4e7d8c04144df5e7c",
+    "name": "Remo invertido, con plantas del pie sobre el suelo",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b78e9e7d8c04144df5eaa",
+    "name": "Press de banca con agarre neutral con mancuernas (alternando)",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7905e7d8c04144df5ed1",
+    "name": "Prensa de banca con mancuernas (agarre natural)",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b797ce7d8c04144df5f6a",
+    "name": "Levantamientos de cadera y flexiones en tabla o superficie deslizante",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7983e7d8c04144df5f75",
+    "name": "Levantamiento y empuje de mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7994e7d8c04144df5f8f",
+    "name": "Levantamiento en L para hombro, con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b799fe7d8c04144df5f9c",
+    "name": "Levantamiento de peso muerto con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79b0e7d8c04144df5fb4",
+    "name": "Levantamiento de cadera",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79bbe7d8c04144df5fbf",
+    "name": "Jalon y movimiento hacia atras de triceps con mancuerna, de pie",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b79dee7d8c04144df5fed",
+    "name": "Frenazos de emergencia excentricos",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a38e7d8c04144df6113",
+    "name": "Empuje y flexiones con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a4ae7d8c04144df612d",
+    "name": "Empuje de rotacion con cable",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a90e7d8c04144df61fa",
+    "name": "Desplantes alternados con salto",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a66e7d8c04144df61c1",
+    "name": "Desplazamientos sobre una caja en posicion de flexiones de pecho",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a9ae7d8c04144df6205",
+    "name": "Desplante hacia atras con inclinacion",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7adce7d8c04144df62c1",
+    "name": "Abdominales de navajas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7ae4e7d8c04144df62cc",
+    "name": "Abdominales con brazos extendidos",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7aeee7d8c04144df62d7",
+    "name": "Abdominal ruso en V",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7af6e7d8c04144df62e2",
+    "name": "Abdominal inverso isometrico",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a75e7d8c04144df61d9",
+    "name": "Desplantes hacia 3 lados, con largo alcance",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a6de7d8c04144df61cc",
+    "name": "Desplantes laterales con mancuernas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7abae7d8c04144df6293",
+    "name": "Desplante cruzado",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7acde7d8c04144df62a9",
+    "name": "Balanceos de mancuerna o bala",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a5be7d8c04144df6147",
+    "name": "Ejercicio sentadilla con una pierna, con mancuerna",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a7fe7d8c04144df61e4",
+    "name": "Desplantes en reversa, con flexiones de brazo",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7a87e7d8c04144df61ef",
+    "name": "Desplantes con rotacion y empuje de cadera",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7aa4e7d8c04144df6210",
+    "name": "Desplante hacia 3 lados con largo alcance",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7aafe7d8c04144df621b",
+    "name": "Desplante de lanzador con largo alcance",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7ac3e7d8c04144df629e",
+    "name": "Canoas",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  },
+  {
+    "id": "639b7ad5e7d8c04144df62b6",
+    "name": "Abdominales en banca",
+    "imageIndex": 0,
+    "error": "Request failed with status code 500"
+  }
+]

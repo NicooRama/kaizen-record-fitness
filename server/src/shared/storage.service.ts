@@ -15,6 +15,7 @@ const instance = axios.create({
     timeout: 300000, // 5 minutes timeout for large uploads
 });
 
+
 // Configure axios defaults for large payloads (using any to bypass TypeScript limitations in older axios)
 (instance.defaults as any).maxBodyLength = 500 * 1024 * 1024; // 500MB
 (instance.defaults as any).maxContentLength = 500 * 1024 * 1024; // 500MB
@@ -28,6 +29,7 @@ const uploadFileByUrl = (name: string, url: string, path: string) => {
 }
 
 const uploadFileByBase64 = (name: string, data: string, path: string) => {
+    console.log("Uploading file by base64", `${instance.defaults.baseURL}/api/storage/files/base64`, name, path, data.substring(0, 20));
     return instance.post('/api/storage/files/base64', {name, data, path});
 }
 

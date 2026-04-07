@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "639b7627e7d8c04144df5655",
+    "name": "Elevaciones del tronco en el suelo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7623e7d8c04144df5649",
+    "name": "Encogimientos abdominales o crunch",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7632e7d8c04144df566a",
+    "name": "Encogimientos abdominales con los pies apoyados en un banco o crunch",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b764fe7d8c04144df56cd",
+    "name": "Flexion lateral del tronco con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7668e7d8c04144df5730",
+    "name": "Biceps con los brazos en cruz en polea alta",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b767be7d8c04144df5761",
+    "name": "Extension de las muñecas con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b768de7d8c04144df57b1",
+    "name": "Triceps en polea altas posterior",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b769fe7d8c04144df5803",
+    "name": "Extension de los brazos, sentado, con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76a2e7d8c04144df5811",
+    "name": "Dippings entre dos bancos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76aee7d8c04144df583c",
+    "name": "Traccion pecho en polea alta",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76bee7d8c04144df5869",
+    "name": "Pull over con polea alta brazos extendidos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76cde7d8c04144df58a5",
+    "name": "Remo en barra T con apoyo ventral",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76e5e7d8c04144df58ef",
+    "name": "Extension del tronco en maquina especifica",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76f4e7d8c04144df592b",
+    "name": "Levantamiento de hombros con carga guiada o en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76f7e7d8c04144df5934",
+    "name": "Flexiones anteriores de una pierna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7702e7d8c04144df594c",
+    "name": "Extension de la cadera en polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b771ce7d8c04144df598f",
+    "name": "Abductores, sentado en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b772ce7d8c04144df59c6",
+    "name": "Elevaciones laterales, tronco inclinado hacia adelante",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b773ee7d8c04144df5a08",
+    "name": "Elevacion anterior en polea baja, mano en semipronacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7741e7d8c04144df5a11",
+    "name": "Cara posterior de los hombros en polea doble",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7744e7d8c04144df5a1a",
+    "name": "Rotacion externa del brazo en polea",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7747e7d8c04144df5a23",
+    "name": "Elevaciones laterales con polea baja, tronco inclinado hacia adelante",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b774ae7d8c04144df5a2c",
+    "name": "Elevaciones laterales alternas con polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7757e7d8c04144df5a5f",
+    "name": "Elevaciones laterales en la maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7779e7d8c04144df5ac3",
+    "name": "Press con mancuernas en banco plano",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7788e7d8c04144df5b04",
+    "name": "Cruces de pie con poleas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b778ce7d8c04144df5b0d",
+    "name": "Pull over con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7792e7d8c04144df5b23",
+    "name": "Flexion de rodillas con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77bde7d8c04144df5b9d",
+    "name": "Aductores en polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77cfe7d8c04144df5bd6",
+    "name": "Extension de los pies, sentado, en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b763ce7d8c04144df568d",
+    "name": "Encogimientos abdominales o crunch con polea alta",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7649e7d8c04144df56b1",
+    "name": "Elevaciones de piernas, suspendido en barra fija",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7652e7d8c04144df56db",
+    "name": "Flexion lateral del tronco en banco",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7658e7d8c04144df56ed",
+    "name": "Flexion alterna con rotacion de la muñeca y elevacion de los codos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7665e7d8c04144df5727",
+    "name": "Flexion de los codos con polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7674e7d8c04144df574b",
+    "name": "Biceps en el banco scott",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7681e7d8c04144df577d",
+    "name": "Curl de biceps con barra y agarre en pronacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7684e7d8c04144df578f",
+    "name": "Extensiones de triceps en polea alta, manos en pronacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b768ae7d8c04144df57a7",
+    "name": "Extension alterna de los antebrazos en polea alta, manos en supinacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7693e7d8c04144df57cb",
+    "name": "Extension de los brazos en posicion tendida con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76b1e7d8c04144df5845",
+    "name": "Traccion tras nuca en polea alta",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76b8e7d8c04144df5857",
+    "name": "Remo en polea baja, agarre estrecho, manos en semipronacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76bbe7d8c04144df5860",
+    "name": "Remo en polea baja con barra ancha, manos en pronacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76c7e7d8c04144df588e",
+    "name": "Remo horizontal con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76cae7d8c04144df589c",
+    "name": "Remo en barra T sin apoyo ventral",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76d0e7d8c04144df58ae",
+    "name": "Peso muerto, piernas extendidas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76d6e7d8c04144df58ca",
+    "name": "Peso muerto con barra",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b76ebe7d8c04144df5906",
+    "name": "Encogimiento de hombros con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76fae7d8c04144df593d",
+    "name": "Zancadas con mancuernas",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b7713e7d8c04144df5974",
+    "name": "Abduccion de la cadera de pie en polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7719e7d8c04144df5986",
+    "name": "Abduccion de la cadera, acostado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7720e7d8c04144df5998",
+    "name": "Press tras nuca con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b773be7d8c04144df59ff",
+    "name": "Elevaciones anteriores alternas con polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7753e7d8c04144df5a51",
+    "name": "Traccion vertical en la barra, manos separadas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7760e7d8c04144df5a7d",
+    "name": "Press de banco plano",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b7769e7d8c04144df5a95",
+    "name": "Press de banco declinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b776ce7d8c04144df5aa0",
+    "name": "Press de banco inclinado en la maquina convergente",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b776fe7d8c04144df5aab",
+    "name": "Dips o fondos en paralelas",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b7795e7d8c04144df5b2e",
+    "name": "Flexion de rodillas con una haltera sujeta entre las piernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b779be7d8c04144df5b40",
+    "name": "El squat o sentadillas",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b77a4e7d8c04144df5b54",
+    "name": "Press de piernas inclinado (prensa)",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77b6e7d8c04144df5b8a",
+    "name": "Isquiotibiales sentado en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77bae7d8c04144df5b93",
+    "name": "Flexion anterior del tronco o buenos dias",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77c3e7d8c04144df5baf",
+    "name": "Flexion y extension de los pies",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77c6e7d8c04144df5bb9",
+    "name": "Extension de los tobillos en la maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77c9e7d8c04144df5bc2",
+    "name": "Extension de un pie con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b762fe7d8c04144df5661",
+    "name": "Elevaciones del tronco en espaldera",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7642e7d8c04144df569f",
+    "name": "Elevaciones de piernas en planca inclinada con enrrollamiento vertebral y elevacion de la pelvis",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b764ce7d8c04144df56bf",
+    "name": "Rotacion del tronco con baston",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b765be7d8c04144df56f9",
+    "name": "Flexion alterna del codo con mancuerna; codo apoyado sobre muslo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b765fe7d8c04144df5707",
+    "name": "Flexion de los codos con mancuernas en el banco inclinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b767ee7d8c04144df576f",
+    "name": "Flexion de las muñecas con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7687e7d8c04144df579b",
+    "name": "Extensiones de triceps en polea alta, agarre invertido o en supinacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7696e7d8c04144df57d9",
+    "name": "Extension vertical alternada de los brazos con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76a6e7d8c04144df581d",
+    "name": "Traccion o dominadas amplia en barra fija",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b76abe7d8c04144df582c",
+    "name": "Traccion o dominadas en barra fija con agarre estrecho en supinacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76b5e7d8c04144df584e",
+    "name": "Polea al pecho con agarre estrecho",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76c1e7d8c04144df5872",
+    "name": "Remo horizontal a una mano con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76c4e7d8c04144df5880",
+    "name": "Traccion horizontal con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76dce7d8c04144df58d9",
+    "name": "Levantamiento de peso muerto pesado con barra trap",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b76e2e7d8c04144df58e6",
+    "name": "Extension del tronco en banco",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76f1e7d8c04144df5922",
+    "name": "Elevacion de los hombros, con barra trap",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7704e7d8c04144df5955",
+    "name": "Extension de la cadera en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7707e7d8c04144df595e",
+    "name": "Extension de la cadera en el suelo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7716e7d8c04144df597d",
+    "name": "Abduccion de la cadera, de pie, en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7723e7d8c04144df59a1",
+    "name": "Press frontal con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7726e7d8c04144df59aa",
+    "name": "Press sentado con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7729e7d8c04144df59b8",
+    "name": "Press anterior con rotacion de la muñeca",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b772fe7d8c04144df59d4",
+    "name": "Elevaciones laterales de los brazos con mancuernas",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b7735e7d8c04144df59e3",
+    "name": "Elevaciones anteriores alternas con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7776e7d8c04144df5aba",
+    "name": "Flexiones de brazos en el suelo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b778fe7d8c04144df5b18",
+    "name": "Pull over con barra en banco plano",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77a1e7d8c04144df5b4a",
+    "name": "Squat o sentadillas piernas separadas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77ade7d8c04144df5b6f",
+    "name": "Extension de rodillas en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77cce7d8c04144df5bcd",
+    "name": "Gemelos en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77d5e7d8c04144df5be8",
+    "name": "Cruce de poleas hacia arriba",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7636e7d8c04144df5676",
+    "name": "Elevaciones del tronco en banco inclinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7639e7d8c04144df5684",
+    "name": "Elevaciones del tronco en suspension en el banco especifico",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b763fe7d8c04144df5696",
+    "name": "Encogimientos abdominales o crunch en maquina especifica",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7645e7d8c04144df56a8",
+    "name": "Elevaciones de rodillas en paralelas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7655e7d8c04144df56e4",
+    "name": "Rotacion del tronco, de pie en maquina de giros",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7662e7d8c04144df5719",
+    "name": "Flexion del codo con mancuernas cortas y presa de martillo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b766be7d8c04144df5739",
+    "name": "Flexion de codos con barra, manos en supinacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7678e7d8c04144df5756",
+    "name": "Curl de biceps en el banco scott",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7690e7d8c04144df57bd",
+    "name": "Extension de los brazos con barra en banco plano",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7699e7d8c04144df57e7",
+    "name": "Extension alterna de los codos con mancuerna, tronco inclinado hacia adelante",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b769ce7d8c04144df57f5",
+    "name": "Extension de los brazos, sentado con una mancuerna cogida a dos manos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76d3e7d8c04144df58bc",
+    "name": "Peso muerto estilo sumo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76e8e7d8c04144df58f8",
+    "name": "Remo al cuello, con manos juntas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b76eee7d8c04144df5914",
+    "name": "Encogimiento y rotacion de los hombros con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b770be7d8c04144df5967",
+    "name": "Elevacion de la pelvis en el suelo",
+    "removed": 2,
+    "remaining": 0
+  },
+  {
+    "id": "639b7738e7d8c04144df59f1",
+    "name": "Elevaciones laterales, acostado de lado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b774de7d8c04144df5a35",
+    "name": "Elevaciones frontales con una mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7750e7d8c04144df5a43",
+    "name": "Elevaciones anteriores o frontales con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b775ae7d8c04144df5a68",
+    "name": "Parte posterior de los hombros en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b775de7d8c04144df5a71",
+    "name": "Press de banco inclinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7766e7d8c04144df5a8a",
+    "name": "Press de banco plano, manos juntas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b777ce7d8c04144df5ad3",
+    "name": "Aperturas con mancuernas en banco plano",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b777fe7d8c04144df5ae0",
+    "name": "Press con mancuernas en banco inclinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7782e7d8c04144df5aed",
+    "name": "Aperturas con mancuernas en banco inclinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7785e7d8c04144df5afb",
+    "name": "Apertuar en contractor de pecho",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7798e7d8c04144df5b37",
+    "name": "Squat o sentadillas frontales con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77a7e7d8c04144df5b5d",
+    "name": "Press inclinado o hack squat",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77aae7d8c04144df5b66",
+    "name": "Box squat, tecnica de intensificacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77b0e7d8c04144df5b78",
+    "name": "Isquiotibiales, en posicion tendida o en maquina o leg curl",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77b3e7d8c04144df5b81",
+    "name": "Isquiotibiales alterno, de pie, en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77c0e7d8c04144df5ba6",
+    "name": "Aductores en maquina",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77d2e7d8c04144df5bdf",
+    "name": "Soleos con barra",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77fbe7d8c04144df5c30",
+    "name": "Curl en pronacion hacia adentro",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77dae7d8c04144df5bf1",
+    "name": "Cruce de poleas hacia el medio",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b780ae7d8c04144df5c8a",
+    "name": "Plancha",
+    "removed": 3,
+    "remaining": 0
+  },
+  {
+    "id": "639b7835e7d8c04144df5cea",
+    "name": "Molino",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7842e7d8c04144df5d92",
+    "name": "Tijeras en V",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b784ee7d8c04144df5da8",
+    "name": "Subida lateral de escalon",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7855e7d8c04144df5db3",
+    "name": "Subida de escalon",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b785ce7d8c04144df5dbe",
+    "name": "Subida de escalon explosiva",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78a0e7d8c04144df5e34",
+    "name": "Saltos en plataforma",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78b8e7d8c04144df5e62",
+    "name": "Remo renegado con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78d6e7d8c04144df5e92",
+    "name": "Remo elevado rotacional",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78dfe7d8c04144df5e9d",
+    "name": "Remo con mancuernas, de pie",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b790de7d8c04144df5ede",
+    "name": "Plancha, tocando rodilla y codo del mismo lado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b792ee7d8c04144df5f0a",
+    "name": "Peso muerto rumano con una sola pierna y con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7971e7d8c04144df5f5d",
+    "name": "Leñador con cuerda o banda elastica",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77dfe7d8c04144df5bfa",
+    "name": "Press de banca de triceps",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77f3e7d8c04144df5c14",
+    "name": "Chin ups",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7800e7d8c04144df5c3c",
+    "name": "Aperturas con mancuernas en banco declinado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7822e7d8c04144df5cb0",
+    "name": "Squat bulgaro",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7829e7d8c04144df5cbe",
+    "name": "Zancada de copa con mancuerna para abductores",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7832e7d8c04144df5cdc",
+    "name": "Abducción de la cadera de pie, con banda",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7848e7d8c04144df5d9d",
+    "name": "Talones al cielo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7861e7d8c04144df5dc9",
+    "name": "Subida de escalon cruzada",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7871e7d8c04144df5de1",
+    "name": "Sosteniendo discos en posicion de bateo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7893e7d8c04144df5e1a",
+    "name": "Sentadilla con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78b3e7d8c04144df5e57",
+    "name": "Remo rotacional con polea baja",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78cbe7d8c04144df5e87",
+    "name": "Remo invertido (piernas rectas)",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78f3e7d8c04144df5eb7",
+    "name": "Prensa de hombros rotacional con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b791de7d8c04144df5ef4",
+    "name": "Plancha con marcha",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7947e7d8c04144df5f2f",
+    "name": "Paso hacia afuera, ejercicio excentrico",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7952e7d8c04144df5f3a",
+    "name": "Pases con pelota de ejercicio",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b795ce7d8c04144df5f45",
+    "name": "Movimiento hacia atras con banda elastica para triceps",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7966e7d8c04144df5f52",
+    "name": "Limpia parabrisas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77f6e7d8c04144df5c20",
+    "name": "Curl de arrastre con trampa",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7804e7d8c04144df5c4c",
+    "name": "Contraccion de pantorrillas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b782ee7d8c04144df5cce",
+    "name": "Zancada lateral con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7880e7d8c04144df5df7",
+    "name": "Sentadillas con jalon de banda elastica, terminando parado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7887e7d8c04144df5e04",
+    "name": "Sentadilla con una sola pierna con empuje de pelota medicinal",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78bee7d8c04144df5e6f",
+    "name": "Remo o serrucho con una mano y mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78c4e7d8c04144df5e7c",
+    "name": "Remo invertido, con plantas del pie sobre el suelo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78e9e7d8c04144df5eaa",
+    "name": "Press de banca con agarre neutral con mancuernas (alternando)",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78fae7d8c04144df5ec4",
+    "name": "Prensa de Hombro Con Rotación Con Mancuerna (Alternando)",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7905e7d8c04144df5ed1",
+    "name": "Prensa de banca con mancuernas (agarre natural)",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7923e7d8c04144df5eff",
+    "name": "Piramide de flexiones de pecho con burpee",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b793de7d8c04144df5f24",
+    "name": "Pelota de ejercicio alrededor del mundo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b77e6e7d8c04144df5c08",
+    "name": "Hyper Y-W",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7816e7d8c04144df5c9e",
+    "name": "Plancha lateral",
+    "removed": 3,
+    "remaining": 0
+  },
+  {
+    "id": "639b786ae7d8c04144df5dd4",
+    "name": "Subida de escalon con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7878e7d8c04144df5dec",
+    "name": "Sentadillas con una sola pierna, con pequeños saltos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b788de7d8c04144df5e0f",
+    "name": "Sentadilla con una pierna con rotacion y pelota medicinal",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b789ae7d8c04144df5e27",
+    "name": "Sentadilla con mancuerna o bala",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78a5e7d8c04144df5e3f",
+    "name": "Saltos de esquiador",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b78ade7d8c04144df5e4a",
+    "name": "Rotacion externa con banda elastica",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7914e7d8c04144df5ee9",
+    "name": "Plancha con rodilla tocando codo opuesto",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7936e7d8c04144df5f17",
+    "name": "Peso muerto rumano (3 direcciones) con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b797ce7d8c04144df5f6a",
+    "name": "Levantamientos de cadera y flexiones en tabla o superficie deslizante",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7983e7d8c04144df5f75",
+    "name": "Levantamiento y empuje de mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b798be7d8c04144df5f82",
+    "name": "Levantamiento lateral con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7994e7d8c04144df5f8f",
+    "name": "Levantamiento en L para hombro, con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79e9e7d8c04144df6064",
+    "name": "Flexiones tipo martillo con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79fce7d8c04144df60c0",
+    "name": "Flexiones de pecho pliometricas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a54e7d8c04144df613a",
+    "name": "Empuje alternado en banca inclinada, con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a66e7d8c04144df61c1",
+    "name": "Desplazamientos sobre una caja en posicion de flexiones de pecho",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a90e7d8c04144df61fa",
+    "name": "Desplantes alternados con salto",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a9ae7d8c04144df6205",
+    "name": "Desplante hacia atras con inclinacion",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7ad5e7d8c04144df62b6",
+    "name": "Abdominales en banca",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79a7e7d8c04144df5fa9",
+    "name": "Levantamiento de espada",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a04e7d8c04144df60cb",
+    "name": "Flexiones de pecho inclinadas con peso corporal",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a43e7d8c04144df6120",
+    "name": "Empuje hacia afuera con banda elastica, para triceps",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7aa4e7d8c04144df6210",
+    "name": "Desplante hacia 3 lados con largo alcance",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7ac3e7d8c04144df629e",
+    "name": "Canoas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7acde7d8c04144df62a9",
+    "name": "Balanceos de mancuerna o bala",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7aeee7d8c04144df62d7",
+    "name": "Abdominal ruso en V",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7af6e7d8c04144df62e2",
+    "name": "Abdominal inverso isometrico",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79b0e7d8c04144df5fb4",
+    "name": "Levantamiento de cadera",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79cfe7d8c04144df5fd7",
+    "name": "Gusanito",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79dee7d8c04144df5fed",
+    "name": "Frenazos de emergencia excentricos",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79f1e7d8c04144df60b1",
+    "name": "Flexiones de pecho tipo spiderman",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a31e7d8c04144df6108",
+    "name": "Estrella de mar",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a38e7d8c04144df6113",
+    "name": "Empuje y flexiones con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a5be7d8c04144df6147",
+    "name": "Ejercicio sentadilla con una pierna, con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a6de7d8c04144df61cc",
+    "name": "Desplantes laterales con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a75e7d8c04144df61d9",
+    "name": "Desplantes hacia 3 lados, con largo alcance",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a87e7d8c04144df61ef",
+    "name": "Desplantes con rotacion y empuje de cadera",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7adce7d8c04144df62c1",
+    "name": "Abdominales de navajas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b799fe7d8c04144df5f9c",
+    "name": "Levantamiento de peso muerto con mancuernas",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79bbe7d8c04144df5fbf",
+    "name": "Jalon y movimiento hacia atras de triceps con mancuerna, de pie",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b79c5e7d8c04144df5fcc",
+    "name": "Hiperextensiones con pelota de ejercicio",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a0be7d8c04144df60d6",
+    "name": "Flexiones de pecho de diamante",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a13e7d8c04144df60e1",
+    "name": "Flexiones de jardinero central con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a1de7d8c04144df60ee",
+    "name": "Flexiones de biceps inclinadas con mancuerna",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a28e7d8c04144df60fb",
+    "name": "Flexiones con banda elastica para biceps, de pie",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a4ae7d8c04144df612d",
+    "name": "Empuje de rotacion con cable",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7a7fe7d8c04144df61e4",
+    "name": "Desplantes en reversa, con flexiones de brazo",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7aafe7d8c04144df621b",
+    "name": "Desplante de lanzador con largo alcance",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7abae7d8c04144df6293",
+    "name": "Desplante cruzado",
+    "removed": 1,
+    "remaining": 0
+  },
+  {
+    "id": "639b7ae4e7d8c04144df62cc",
+    "name": "Abdominales con brazos extendidos",
+    "removed": 1,
+    "remaining": 0
+  }
+]

@@ -1,6 +1,7 @@
-import {ExerciseGroup, RoutineDay, RoutineExercise} from "../routines/routine.interface";
+import {ExerciseGroup, ExerciseSet, RoutineDay, RoutineExercise} from "../routines/routine.interface";
 import {PerformedSet, Training, TrainingDay, TrainingExercise, TrainingExerciseRecord} from "./training.interface";
 import {Exercise} from "../exercises/exercise.interface";
+import {SetType} from "../routines/routine.utils";
 
 export const splitDaysInWeeks = (training: Training) => {
     const totalDays = training?.routine?.days.length;
@@ -129,8 +130,16 @@ export const isPerformedSetEmpty = (performedSet: PerformedSet) => {
     return !performedSet.value && !performedSet.weight;
 }
 
+export const isPerformedSetCompleted = (performedSet?: PerformedSet) => {
+    return performedSet && (performedSet.value || performedSet.weight) && performedSet.value > 0;
+}
+
 export const arePerformedSetsEmpty = (performedSets: PerformedSet[]) => {
     return performedSets.every(isPerformedSetEmpty);
+};
+
+export const completedPerformedSetsQuantity = (performedSets: PerformedSet[]) => {
+    return performedSets.filter(isPerformedSetCompleted).length;
 };
 
 export const getTotalExercisesQuantity = (days: TrainingDay[]): number => {
@@ -143,4 +152,15 @@ export const getCompletedExercisesQuantity = (days: TrainingDay[]): number => {
     return days.map(d => d.exerciseGroups).flat().reduce((total, group) => {
         return total + group.exercises.filter(e => e.performedSets.length >= 1).length;
     }, 0);
+}
+
+const displaySetMap = {
+    time: 'secs',
+    quantity: 'reps',
+    'min-max': 'min-max',
+    'failure': 'failure'
+}
+
+export const displaySet = (set: ExerciseSet)=> {
+    return displaySetMap[set.type] ?? '';
 }

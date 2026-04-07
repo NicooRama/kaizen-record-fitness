@@ -13,5 +13,3 @@ export const config = {
     },
     apiKey: process.env.X_API_KEY,
 };
-
-console.log(config);

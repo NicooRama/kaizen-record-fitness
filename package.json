@@ -12,7 +12,8 @@
     "build": "cd ./server/dist && npm install",
     "build:all": "cd ./server && npm run build && cd ../client && npm run build && cd ../",
     "install": "cd ./server && npm install --legacy-peer-deps && cd ../client && npm install --legacy-peer-deps && cd ../",
-    "docker:up": "docker rm -f kaizen-record-fitness-app & docker compose --env-file .env.production up -d",
+    "docker:start": "start \"\" \"C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe\"",
+    "docker:up": "docker compose --env-file .env.production up -d",
     "deploy:docker": "docker compose --env-file .env.production build --no-cache && npm run docker:up",
     "deploy:docker:cached": "docker compose --env-file .env.production build && npm run docker:up"
   },
