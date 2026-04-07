@@ -1,14 +1,12 @@
 import styled, {css} from "styled-components";
 import {useForm, useFieldArray, Controller} from "react-hook-form";
-import {FlexContainer, ProgressBar, Text} from "@consus/react-ui";
+import {Divider, FlexContainer, ProgressBar, Text} from "@consus/react-ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faCheck, faClock} from "@fortawesome/free-solid-svg-icons";
-import {faImage} from "@fortawesome/free-regular-svg-icons";
-import {TrainingExercise, TrainingExerciseHistory, PerformedSet} from "../../training.interface";
-import {useState} from "react";
+import {TrainingExercise, TrainingExerciseHistory, PerformedSet, NextSet} from "../../training.interface";
 import {completedPerformedSetsQuantity, displaySet, isPerformedSetCompleted} from "../../training.utils";
-
-// --- Types ---
+import {ExerciseImageHeader} from "../ExerciseImageHeader/ExerciseImageHeader";
+import {NextSessionButton} from "../NextSessionButton/NextSessionButton";
 
 interface SetFormValues {
     weight: number | string;
@@ -18,6 +16,7 @@ interface SetFormValues {
 
 interface ExerciseFormValues {
     sets: SetFormValues[];
+    nextSet: NextSet;
 }
 
 export interface TrainingExerciseCardProps {
@@ -47,42 +46,6 @@ const CheckContainer = styled.div`
     align-items: center;
     justify-content: center;
     justify-self: center;
-`;
-
-const ImageHeader = styled.div<{ hasImage: boolean }>`
-    position: relative;
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: ${({theme}: any) => theme.colors.gray.darken};
-
-    ${({hasImage}) => !hasImage && css`
-        svg {
-            font-size: 48px;
-            color: ${({theme}: any) => theme.colors.gray.dark};
-        }
-    `}
-`;
-
-const ExerciseImg = styled.img`
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-`;
-
-const ImageOverlay = styled.div`
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: ${({theme}: any) => theme.spacing.sm}px;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-    display: flex;
-    align-items: flex-end;
-    gap: ${({theme}: any) => theme.spacing.xs}px;
 `;
 
 const ExerciseIcon = styled.img`
@@ -166,31 +129,6 @@ const SetInput = styled.input<{ hasValue?: boolean }>`
     -moz-appearance: textfield;
 `;
 
-const CheckButton = styled.button<{ completed?: boolean }>`
-    width: 36px;
-    height: 36px;
-    border-radius: ${({theme}: any) => theme.inputs.borderRadius}px;
-    border: ${({theme}: any) => theme.border};
-    background-color: ${({theme}: any) => theme.colors.gray.darken};
-    color: ${({theme}: any) => theme.colors.typographic.fade};
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    margin: 0 auto;
-
-    &:hover {
-        border-color: ${({theme}: any) => theme.colors.primary.normal};
-    }
-
-    ${({theme, completed}: any) => completed && css`
-        background-color: ${theme.colors.success.dark};
-        border-color: ${theme.colors.success.dark};
-        color: white;
-    `}
-`;
-
 const RestContainer = styled(FlexContainer)`
     padding-top: ${({theme}: any) => theme.spacing.xxs}px;
     border-top: ${({theme}: any) => theme.border};
@@ -227,11 +165,8 @@ export const TrainingExerciseCard = ({
                                          className = '',
                                          onSubmitSet,
                                      }: TrainingExerciseCardProps) => {
-    const image = exercise.base.images?.[0];
-    const imageSrc = image?.storedUrl || image?.url || image?.file;
     const groupName = exercise.base.group?.name;
     const previousSets = getLastHistoryPerformedSets(history);
-    const [imageLoaded, setImageLoaded] = useState(false);
 
     const totalSetsCount = exercise.sets.length;
 
@@ -248,8 +183,11 @@ export const TrainingExerciseCard = ({
     const {control, watch, setValue, getValues} = useForm<ExerciseFormValues>({
         defaultValues: {
             sets: defaultSets,
+            nextSet: exercise.nextSet ?? '',
         },
     });
+
+    const nextSet = watch('nextSet');
 
     const {fields} = useFieldArray({
         control,
@@ -260,26 +198,12 @@ export const TrainingExerciseCard = ({
     const completedSetsCount = completedPerformedSetsQuantity(watchedSets)
     const completedPercentage = Math.floor((completedSetsCount / exercise.sets.length) * 100);
 
+    const image = exercise.base.images?.[0];
+    const imageSrc = image?.storedUrl || image?.url || image?.file;
+
     return (
         <CardContainer className={className}>
-            <ImageHeader hasImage={!!imageSrc}>
-                {imageSrc ? (
-                    <>
-                        {!imageLoaded && <FontAwesomeIcon icon={faImage}/>}
-                        <ExerciseImg
-                            src={imageSrc}
-                            alt={exercise.base.name}
-                            onLoad={() => setImageLoaded(true)}
-                            style={!imageLoaded ? {display: 'none'} : undefined}
-                        />
-                    </>
-                ) : (
-                    <FontAwesomeIcon icon={faImage}/>
-                )}
-                <ImageOverlay>
-                </ImageOverlay>
-            </ImageHeader>
-
+            <ExerciseImageHeader exercise={exercise.base}/>
             <CardBody>
                 <FlexContainer>
                     {imageSrc && (
@@ -374,6 +298,17 @@ export const TrainingExerciseCard = ({
                             </SetRow>
                         );
                     })}
+                </FlexContainer>
+                <Divider />
+                <FlexContainer align={'center'} justify={'space-between'}>
+                    <FlexContainer align={'center'}>
+                        <Text size={'xs'} color={'fade'}>
+                            The next sesion:
+                        </Text>
+                        <NextSessionButton value={nextSet} onChange={(value) => {
+                            setValue('nextSet', value);
+                        }}/>
+                    </FlexContainer>
                 </FlexContainer>
 
                 {/*{rest && rest > 0 && (*/}
