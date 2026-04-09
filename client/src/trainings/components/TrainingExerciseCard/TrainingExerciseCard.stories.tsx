@@ -237,3 +237,14 @@ export const LongName: Story = {
         rest: 60,
     },
 };
+
+// --- Superset ---
+
+export const Superset: Story = {
+    args: {
+        exercise: notStartedExercise,
+        prevExercise: mockPrevExercise,
+        rest: 90,
+        superset: 'A',
+    },
+};

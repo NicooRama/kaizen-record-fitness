@@ -8,6 +8,7 @@ import {completedPerformedSetsQuantity, displaySet, isPerformedSetCompleted} fro
 import {ExerciseImageHeader} from "../ExerciseImageHeader/ExerciseImageHeader";
 import {NextSessionButtons} from "../NextSessionButtons/NextSessionButtons";
 import {NextSessionButton} from "../NextSessionButtons/NextSessionButton";
+import {SetInput} from "../SetInput/SetInput";
 
 interface SetFormValues {
     weight: number | string;
@@ -24,17 +25,22 @@ export interface TrainingExerciseCardProps {
     exercise: TrainingExercise;
     prevExercise?: TrainingExercise;
     rest?: number;
+    superset?: string;
     className?: string;
     onSubmitSet?: (setIndex: number, data: { weight: number; value: number }) => void;
 }
 
 // --- Styled Components ---
 
-const CardContainer = styled.div`
+const CardContainer = styled.div<{ superset?: string }>`
     border-radius: ${({theme}: any) => theme.borderRadius}px;
     overflow: hidden;
     background-color: ${({theme}: any) => theme.colors.card.background};
     border: ${({theme}: any) => theme.border};
+
+    ${({theme, superset}: any) => superset && css`
+        border-left: 3px solid ${theme.colors.primary.normal};
+    `}
 `;
 
 const EllipsisText = styled(Text)`
@@ -95,43 +101,21 @@ const SetRow = styled.div<{ completed?: boolean }>`
     `}
 `;
 
+const SupersetText = styled(Text)`
+    background-color: ${({theme}: any) => theme.colors.primary.lightest};
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+`;
+
 const CenteredCell = styled(FlexContainer).attrs({
     items: 'center',
     justify: 'center'
 })`
 `;
 
-const SetInput = styled.input<{ hasValue?: boolean }>`
-    width: 100%;
-    padding: ${({theme}: any) => theme.spacing.xxs}px ${({theme}: any) => theme.spacing.xs}px;
-    border-radius: ${({theme}: any) => theme.inputs.borderRadius}px;
-    border: ${({theme}: any) => theme.border};
-    background-color: ${({theme}: any) => theme.colors.gray.darken};
-    color: ${({theme}: any) => theme.colors.typographic.solid};
-    text-align: center;
-    font-size: ${({theme}: any) => theme.font.size.sm}px;
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color 0.2s ease;
-
-    &:focus {
-        border-color: ${({theme}: any) => theme.colors.primary.normal};
-    }
-
-    ${({theme, hasValue}: any) => hasValue && css`
-        background-color: ${theme.colors.primary.darken};
-        border-color: ${theme.colors.primary.dark};
-        color: ${theme.colors.primary.light};
-        font-weight: ${theme.font.weight.semiBold};
-    `}
-    &::-webkit-inner-spin-button,
-    &::-webkit-outer-spin-button {
-        -webkit-appearance: none;
-        margin: 0;
-    }
-
-    -moz-appearance: textfield;
-`;
 
 const RestContainer = styled(FlexContainer)`
     padding-top: ${({theme}: any) => theme.spacing.xxs}px;
@@ -156,6 +140,7 @@ export const TrainingExerciseCard = ({
                                          exercise,
                                          prevExercise,
                                          rest,
+                                         superset,
                                          className = '',
                                          onSubmitSet,
                                      }: TrainingExerciseCardProps) => {
@@ -196,7 +181,7 @@ export const TrainingExerciseCard = ({
     const imageSrc = image?.storedUrl || image?.url || image?.file;
 
     return (
-        <CardContainer className={className}>
+        <CardContainer className={className} superset={superset}>
             <ExerciseImageHeader exercise={exercise.base}/>
             <CardBody>
                 <FlexContainer justify={'space-between'}>
@@ -208,9 +193,14 @@ export const TrainingExerciseCard = ({
                             />
                         )}
                         <FlexContainer direction={'column'} gap={'none'} style={{overflow: 'hidden'}}>
-                            <EllipsisText size={'md'} weight={'bold'} title={exercise.base.name}>
-                                {exercise.base.name}
-                            </EllipsisText>
+                            <FlexContainer direction={'row'} gap={'xs'} align={'center'}>
+                                {superset && (
+                                    <SupersetText size={'sm'} weight={'semiBold'} color={'primary.dark'}>{superset}</SupersetText>
+                                )}
+                                <EllipsisText size={'md'} weight={'bold'} title={exercise.base.name}>
+                                    {exercise.base.name}
+                                </EllipsisText>
+                            </FlexContainer>
                             {groupName && (
                                 <EllipsisText size={'xs'} color={'fade'}>
                                     {groupName}
