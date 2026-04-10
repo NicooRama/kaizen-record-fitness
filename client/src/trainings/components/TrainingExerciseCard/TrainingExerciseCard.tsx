@@ -1,8 +1,9 @@
+import {useState} from "react";
 import styled, {css} from "styled-components";
 import {useForm, useFieldArray, Controller} from "react-hook-form";
 import {Divider, FlexContainer, ProgressBar, Text} from "@consus/react-ui";
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faCheck, faClock} from "@fortawesome/free-solid-svg-icons";
+import {faBolt, faCheck, faClock, faComment, faRetweet} from "@fortawesome/free-solid-svg-icons";
 import {TrainingExercise, PerformedSet, NextSet} from "../../training.interface";
 import {completedPerformedSetsQuantity, displaySet, isPerformedSetCompleted} from "../../training.utils";
 import {ExerciseImageHeader} from "../ExerciseImageHeader/ExerciseImageHeader";
@@ -19,6 +20,7 @@ interface SetFormValues {
 interface ExerciseFormValues {
     sets: SetFormValues[];
     nextSet: NextSet;
+    observation: string;
 }
 
 export interface TrainingExerciseCardProps {
@@ -127,7 +129,132 @@ const RestContainer = styled(FlexContainer)`
     }
 `;
 
+const SetInputCell = styled.div`
+    position: relative;
+`;
+
+const RepeatButton = styled.button`
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    background: ${({theme}: any) => theme.colors.card.background};
+    border: ${({theme}: any) => theme.border};
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    color: ${({theme}: any) => theme.colors.typographic.fade};
+    font-size: 11px;
+    z-index: 1;
+
+    &:hover {
+        color: ${({theme}: any) => theme.colors.primary.normal};
+        border-color: ${({theme}: any) => theme.colors.primary.normal};
+    }
+`;
+
+const ShortcutsContainer = styled.div`
+    grid-column: 1 / 6;
+    display: flex;
+    gap: ${({theme}: any) => theme.spacing.xxs}px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: ${({theme}: any) => theme.spacing.xxs}px 0;
+`;
+
+const ShortcutChip = styled.button`
+    background: none;
+    border: ${({theme}: any) => theme.border};
+    border-radius: ${({theme}: any) => theme.inputs.borderRadius}px;
+    color: ${({theme}: any) => theme.colors.typographic.solid};
+    font-size: ${({theme}: any) => theme.font.size.xxs}px;
+    padding: 2px ${({theme}: any) => theme.spacing.xs}px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+        background-color: ${({theme}: any) => theme.colors.primary.darken};
+        color: ${({theme}: any) => theme.colors.primary.light};
+        border-color: ${({theme}: any) => theme.colors.primary.dark};
+    }
+`;
+
+const ObservationButton = styled.button<{ active?: boolean }>`
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: ${({theme}: any) => theme.spacing.xxs}px;
+    color: ${({theme}: any) => theme.colors.typographic.fade};
+    font-size: ${({theme}: any) => theme.font.size.sm}px;
+    transition: color 0.15s ease;
+
+    ${({theme, active}: any) => active && css`
+        color: ${theme.colors.primary.normal};
+    `}
+
+    &:hover {
+        color: ${({theme}: any) => theme.colors.primary.normal};
+    }
+`;
+
+const ObservationTextarea = styled.textarea`
+    width: 100%;
+    padding: ${({theme}: any) => theme.spacing.xs}px;
+    border-radius: ${({theme}: any) => theme.inputs.borderRadius}px;
+    border: ${({theme}: any) => theme.border};
+    background-color: ${({theme}: any) => theme.colors.gray.darken};
+    color: ${({theme}: any) => theme.colors.typographic.solid};
+    font-size: ${({theme}: any) => theme.font.size.xs}px;
+    box-sizing: border-box;
+    outline: none;
+    resize: vertical;
+    min-height: 60px;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+        border-color: ${({theme}: any) => theme.colors.primary.normal};
+    }
+
+    &::placeholder {
+        color: ${({theme}: any) => theme.colors.typographic.fade};
+    }
+`;
+
 // --- Helpers ---
+
+interface SetShortcut {
+    value: number | string;
+    weight?: number;
+}
+
+const buildShortcuts = (set: { quantity: string; type: string }, prevPerformedSet?: PerformedSet): SetShortcut[] => {
+    let quantity: number;
+    try {
+        quantity = Number(set.quantity);
+    } catch {
+        return [];
+    }
+
+    const quantities = [quantity, quantity - 1, quantity - 2].filter(q => q > 0);
+
+    if (!prevPerformedSet) return quantities.map(q => ({value: q}));
+
+    if (set.type === 'quantity') {
+        return quantities.map(q => ({value: q, weight: prevPerformedSet.weight}));
+    }
+
+    return quantities.map(q => ({value: q}));
+};
+
+const displayShortcut = (shortcut: SetShortcut): string => {
+    if (!shortcut.weight) return String(shortcut.value);
+    return `${shortcut.value} x ${shortcut.weight}`;
+};
 
 const formatPrevious = (set?: PerformedSet): string => {
     if (!set || (!set.value && !set.weight)) return '-';
@@ -159,10 +286,13 @@ export const TrainingExerciseCard = ({
         };
     });
 
+    const [showObservation, setShowObservation] = useState(!!exercise.observations?.length);
+
     const {control, watch, setValue, getValues} = useForm<ExerciseFormValues>({
         defaultValues: {
             sets: defaultSets,
             nextSet: exercise.nextSet ?? '',
+            observation: exercise.observations?.join('\n') || '',
         },
     });
 
@@ -233,6 +363,7 @@ export const TrainingExerciseCard = ({
                         const weightValue = watchedSets?.[index]?.weight;
                         const repsValue = watchedSets?.[index]?.value;
                         const set = exercise.sets[index];
+                        const shortcuts = buildShortcuts(set, previous);
 
                         return (
                             <SetRow key={field.id} completed={isCompleted}>
@@ -253,35 +384,72 @@ export const TrainingExerciseCard = ({
                                     </Text>
                                 </CenteredCell>
 
-                                <Controller
-                                    control={control}
-                                    name={`sets.${index}.value`}
-                                    render={({field: inputField}) => (
-                                        <SetInput
-                                            {...inputField}
-                                            type="number"
-                                            placeholder="-"
-                                            hasValue={!!repsValue}
-                                        />
+                                <SetInputCell>
+                                    {previous?.value && (
+                                        <RepeatButton
+                                            type="button"
+                                            onClick={() => setValue(`sets.${index}.value`, previous.value)}
+                                        >
+                                            <FontAwesomeIcon icon={faRetweet}/>
+                                        </RepeatButton>
                                     )}
-                                />
+                                    <Controller
+                                        control={control}
+                                        name={`sets.${index}.value`}
+                                        render={({field: inputField}) => (
+                                            <SetInput
+                                                {...inputField}
+                                                type="number"
+                                                placeholder="-"
+                                                hasValue={!!repsValue}
+                                            />
+                                        )}
+                                    />
+                                </SetInputCell>
 
-                                <Controller
-                                    control={control}
-                                    name={`sets.${index}.weight`}
-                                    render={({field: inputField}) => (
-                                        <SetInput
-                                            {...inputField}
-                                            type="number"
-                                            placeholder="-"
-                                            hasValue={!!weightValue}
-                                        />
+                                <SetInputCell>
+                                    {previous?.weight && (
+                                        <RepeatButton
+                                            type="button"
+                                            onClick={() => setValue(`sets.${index}.weight`, previous.weight)}
+                                        >
+                                            <FontAwesomeIcon icon={faRetweet}/>
+                                        </RepeatButton>
                                     )}
-                                />
+                                    <Controller
+                                        control={control}
+                                        name={`sets.${index}.weight`}
+                                        render={({field: inputField}) => (
+                                            <SetInput
+                                                {...inputField}
+                                                type="number"
+                                                placeholder="-"
+                                                hasValue={!!weightValue}
+                                            />
+                                        )}
+                                    />
+                                </SetInputCell>
+
                                 {isPerformedSetCompleted(watchedSets?.[index]) &&
                                     <CheckContainer>
                                         <FontAwesomeIcon icon={faCheck} size={'xs'}/>
                                     </CheckContainer>}
+
+                                {shortcuts.length > 0 && !isCompleted && (
+                                    <ShortcutsContainer>
+                                        <FontAwesomeIcon icon={faBolt} size={'xs'}/>
+                                        {shortcuts.map((s, i) => (
+                                            <ShortcutChip key={`shortcut-${index}-${i}`} type="button" onClick={() => {
+                                                setValue(`sets.${index}.value`, s.value);
+                                                if (s.weight) {
+                                                    setValue(`sets.${index}.weight`, s.weight);
+                                                }
+                                            }}>
+                                                {displayShortcut(s)}
+                                            </ShortcutChip>
+                                        ))}
+                                    </ShortcutsContainer>
+                                )}
                             </SetRow>
                         );
                     })}
@@ -296,7 +464,27 @@ export const TrainingExerciseCard = ({
                             setValue('nextSet', value);
                         }}/>
                     </FlexContainer>
+                    <ObservationButton
+                        type="button"
+                        active={showObservation}
+                        onClick={() => setShowObservation(!showObservation)}
+                    >
+                        <FontAwesomeIcon icon={faComment}/>
+                    </ObservationButton>
                 </FlexContainer>
+
+                {showObservation && (
+                    <Controller
+                        control={control}
+                        name="observation"
+                        render={({field}) => (
+                            <ObservationTextarea
+                                {...field}
+                                placeholder="Add observation..."
+                            />
+                        )}
+                    />
+                )}
 
                 {/*{rest && rest > 0 && (*/}
                 {/*    <RestContainer gap={'xxs'} align={'center'} justify={'center'}>*/}

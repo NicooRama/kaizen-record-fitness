@@ -11,9 +11,11 @@ export const SetInput = styled.input<{ hasValue?: boolean }>`
     box-sizing: border-box;
     outline: none;
     transition: border-color 0.2s ease;
+    position: inherit;
 
     &:focus {
         border-color: ${({theme}: any) => theme.colors.primary.normal};
+        z-index: 1;
     }
 
     ${({theme, hasValue}: any) => hasValue && css`

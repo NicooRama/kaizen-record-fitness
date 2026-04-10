@@ -132,6 +132,21 @@ export const PartiallyCompleted: Story = {
     },
 };
 
+
+export const Desktop: Story = {
+    args: {
+        exercise: partiallyCompletedExercise,
+        prevExercise: mockPrevExercise,
+        rest: 60,
+    },
+    parameters: {
+        layout: 'normal',
+    },
+    decorators: [(Story) => <div style={{width: 1280}}>
+        <Story/>
+    </div>],
+};
+
 // --- Fully Completed ---
 
 const fullyCompletedExercise: TrainingExercise = {
