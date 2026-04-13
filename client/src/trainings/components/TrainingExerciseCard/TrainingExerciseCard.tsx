@@ -257,7 +257,7 @@ export const TrainingExerciseCard = ({
     });
 
     const watchedSets = watch('sets');
-    const completedSetsCount = completedPerformedSetsQuantity(watchedSets)
+    const completedSetsCount = completedPerformedSetsQuantity(watchedSets as unknown as PerformedSet[])
     const completedPercentage = Math.floor((completedSetsCount / exercise.sets.length) * 100);
 
     return (
@@ -367,7 +367,7 @@ export const TrainingExerciseCard = ({
                                         />
                                     )}
                                 />
-                                {isPerformedSetCompleted(watchedSets?.[index]) &&
+                                {isPerformedSetCompleted(watchedSets?.[index] as unknown as PerformedSet) &&
                                     <CheckContainer>
                                         <FontAwesomeIcon icon={faCheck} size={'xs'}/>
                                     </CheckContainer>}

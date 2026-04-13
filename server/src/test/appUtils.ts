@@ -1,4 +1,5 @@
-import {app, server} from '../app';
+import app from '../app';
+export { app };
 import mongoose from 'mongoose';
 import request from 'supertest';
 import * as jwt from 'jsonwebtoken';
@@ -6,7 +7,6 @@ import {config} from "../core/config";
 
 export const closeAll = async (): Promise<void> => {
   await mongoose.disconnect();
-  await server.close();
 };
 
 export const createAgent = () => request.agent(app);
