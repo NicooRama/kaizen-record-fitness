@@ -304,7 +304,7 @@ export const TrainingExerciseCard = ({
     });
 
     const watchedSets = watch('sets');
-    const completedSetsCount = completedPerformedSetsQuantity(watchedSets)
+    const completedSetsCount = completedPerformedSetsQuantity(watchedSets as unknown as PerformedSet[])
     const completedPercentage = Math.floor((completedSetsCount / exercise.sets.length) * 100);
 
     const image = exercise.base.images?.[0];

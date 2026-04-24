@@ -1,19 +1,16 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "./server/dist/app.js",
-      "use": "@vercel/node"
+  "installCommand": "cd server && PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true PUPPETEER_SKIP_DOWNLOAD=true npm install --legacy-peer-deps && cd ../client && npm install --legacy-peer-deps",
+  "buildCommand": "cd server && npm run build && cd ../client && npm run build",
+  "outputDirectory": "client/build",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30
     }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/server/dist/app.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/server/dist/app.js"
-    }
+  },
+  "rewrites": [
+    { "source": "/fitness/api/:path*", "destination": "/api" },
+    { "source": "/fitness/:path*", "destination": "/:path*" },
+    { "source": "/:path((?!api).*)", "destination": "/index.html" }
   ]
 }
