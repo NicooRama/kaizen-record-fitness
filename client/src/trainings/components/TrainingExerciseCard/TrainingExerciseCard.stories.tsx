@@ -142,7 +142,7 @@ export const Desktop: Story = {
     parameters: {
         layout: 'normal',
     },
-    decorators: [(Story) => <div style={{width: 1280}}>
+    decorators: [(Story) => <div style={{width: 768, margin: 12}}>
         <Story/>
     </div>],
 };

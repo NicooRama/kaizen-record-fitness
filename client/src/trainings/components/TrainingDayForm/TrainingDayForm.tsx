@@ -36,7 +36,7 @@ const SaveButtonContainer = styled.div`
     position: sticky;
     bottom: 0;
     padding-bottom: ${({theme}: any) => theme.spacing.md}px;
-    background-color: white;
+    background-color: #f7f7f7;
     display: flex;
     flex-direction: column;
     gap: ${({theme}: any) => theme.spacing.md}px;

@@ -13,6 +13,7 @@
     "image:persistor": "ts-node ./src/scripts/images.persistor.ts",
     "routineImages:normalizer": "ts-node ./src/scripts/routineImages.normalizer.ts",
     "trainingImages:normalizer": "ts-node ./src/scripts/trainingImages.normalizer.ts",
+    "prodToDev:migration": "ts-node ./src/scripts/prodToDev.migration.ts",
     "clean": "rimraf ./dist/",
     "copy-pkg": "copyfiles ./package.json ./dist",
     "build": "npm run clean && tsc && npm run copy-pkg"

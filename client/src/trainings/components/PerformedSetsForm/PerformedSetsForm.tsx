@@ -127,6 +127,10 @@ const CheckContainer = styled.div`
     justify-self: center;
 `;
 
+const StyledFlexContainer = styled(FlexContainer)`
+    flex: 1;
+`
+
 interface SetFormValue {
     weight: number | string;
     value: number | string;
@@ -144,7 +148,7 @@ export interface PerformedSetsFormProps {
 
 export const PerformedSetsForm = ({fields, previousSets, watchedSets, sets, control, setValue}: PerformedSetsFormProps) => {
     return (
-        <FlexContainer direction={'column'} gap={'xxs'}>
+        <StyledFlexContainer direction={'column'} gap={'xxs'}>
             <SetsHeader/>
 
             {fields.map((field, index) => {
@@ -243,6 +247,6 @@ export const PerformedSetsForm = ({fields, previousSets, watchedSets, sets, cont
                     </SetRow>
                 );
             })}
-        </FlexContainer>
+        </StyledFlexContainer>
     );
 };

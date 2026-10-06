@@ -1,7 +1,7 @@
-import {useState} from 'react';
+import {Fragment, useState} from 'react';
 import styled from 'styled-components';
 import {useParams} from 'react-router-dom';
-import {Container, PlusButton, Text} from '@consus/react-ui';
+import {Container, Divider, PlusButton, Text} from '@consus/react-ui';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faArrowLeft} from '@fortawesome/free-solid-svg-icons';
 import {useSelectedTraining, useUpdateTraining} from './training.hooks';
@@ -22,7 +22,7 @@ interface SelectedDay {
 }
 
 const PageContent = styled(TracingTrainingPageContent)`
-    padding: ${({theme}: any) => theme.spacing.md}px;
+    // padding: ${({theme}: any) => theme.spacing.md}px;
 `;
 
 const WeeksContainer = styled.div`
@@ -121,12 +121,14 @@ export const NewTracingTrainingPage = () => {
                 <Text size={'sm'} weight={'semiBold'}>{training.name}</Text>
                 <WeeksContainer>
                     {weeks.map((week, weekIndex) => (
-                        <TrainingWeekDetails
-                            key={weekIndex}
-                            days={week}
-                            number={weekIndex + 1}
-                            onDayClick={handleDayClick(weekIndex)}
-                        />
+                        <Fragment key={weekIndex}>
+                            {weekIndex > 0 && <Divider/>}
+                            <TrainingWeekDetails
+                                days={week}
+                                number={weekIndex + 1}
+                                onDayClick={handleDayClick(weekIndex)}
+                            />
+                        </Fragment>
                     ))}
                 </WeeksContainer>
                 <StyledPlusButton variant={'secondary'} onClick={handleAddWeek}>

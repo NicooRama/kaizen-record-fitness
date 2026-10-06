@@ -43,6 +43,12 @@ const CardContainer = styled.div<{ superset?: string }>`
     ${({theme, superset}: any) => superset && css`
         border-left: 3px solid ${theme.colors.primary.normal};
     `}
+
+    @media (min-width: 768px) {
+        display: grid;
+        grid-template-columns: 0.3fr 1fr;
+        flex-direction: row;
+    }
 `;
 
 const CardBody = styled.div`

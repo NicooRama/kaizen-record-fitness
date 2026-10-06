@@ -23,6 +23,7 @@ const StatusContainer = styled(FlexContainer<{ status: string }>)`
     border-radius: 12px;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 
     ${({theme, status}: any) =>
             status === 'completed' &&

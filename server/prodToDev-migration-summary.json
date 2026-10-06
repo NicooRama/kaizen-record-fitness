@@ -1,0 +1,32 @@
+[
+  {
+    "collection": "exercises",
+    "sourceCount": 232,
+    "targetCountBefore": 0,
+    "targetCountAfter": 232,
+    "upserted": 232,
+    "modified": 0,
+    "matched": 0,
+    "errors": []
+  },
+  {
+    "collection": "routines",
+    "sourceCount": 10,
+    "targetCountBefore": 0,
+    "targetCountAfter": 10,
+    "upserted": 10,
+    "modified": 0,
+    "matched": 0,
+    "errors": []
+  },
+  {
+    "collection": "trainings",
+    "sourceCount": 23,
+    "targetCountBefore": 0,
+    "targetCountAfter": 23,
+    "upserted": 23,
+    "modified": 0,
+    "matched": 0,
+    "errors": []
+  }
+]

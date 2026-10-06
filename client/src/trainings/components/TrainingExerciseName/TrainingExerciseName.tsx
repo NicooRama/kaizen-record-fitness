@@ -39,9 +39,9 @@ const SupersetText = styled(Text)`
 export const TrainingExerciseName = ({name, imageSrc, superset, groupName}: TrainingExerciseNameProps) => {
     return (
         <NameContainer>
-            {imageSrc && (
-                <ExerciseIcon src={imageSrc} alt={name}/>
-            )}
+            {/*{imageSrc && (*/}
+            {/*    <ExerciseIcon src={imageSrc} alt={name}/>*/}
+            {/*)}*/}
             <FlexContainer direction={'column'} gap={'none'} style={{overflow: 'hidden'}}>
                 <FlexContainer direction={'row'} gap={'xs'} align={'center'}>
                     {superset && (

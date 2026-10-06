@@ -150,7 +150,10 @@ export const getTotalExercisesQuantity = (days: TrainingDay[]): number => {
 
 export const getCompletedExercisesQuantity = (days: TrainingDay[]): number => {
     return days.map(d => d.exerciseGroups).flat().reduce((total, group) => {
-        return total + group.exercises.filter(e => e.performedSets.length >= 1).length;
+        return total + group.exercises.filter(e =>
+            e.performedSets.length >= 1
+            && e.performedSets.every(set => !isPerformedSetEmpty(set))
+        ).length;
     }, 0);
 }
 

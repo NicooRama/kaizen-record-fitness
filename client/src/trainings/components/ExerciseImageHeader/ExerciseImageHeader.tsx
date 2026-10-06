@@ -20,12 +20,23 @@ const ImageHeaderContainer = styled.div<{ hasImage: boolean }>`
             color: ${({theme}: any) => theme.colors.gray.dark};
         }
     `}
+    
+    @media (min-width: 768px) {
+        height: 100%;
+        border-right: 1px solid ${({theme}: any) => theme.colors.border};
+    }
 `;
 
 const ExerciseImg = styled.img`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    //
+    @media (min-width: 768px) {
+        box-sizing: border-box;
+        padding: 0 ${({theme}: any) => theme.spacing.sm}px;
+        background-color: white;
+    }
 `;
 
 const Overlay = styled.div`
@@ -38,6 +49,14 @@ const Overlay = styled.div`
     display: flex;
     align-items: flex-end;
     gap: ${({theme}: any) => theme.spacing.xs}px;
+
+    @media (min-width: 768px) {
+        display: none;
+        //top: 0;
+        //width: 4px;
+        //margin-left: auto;
+        //background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.8));
+    }
 `;
 
 export interface ExerciseImageHeaderProps {
