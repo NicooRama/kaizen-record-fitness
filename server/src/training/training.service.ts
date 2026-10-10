@@ -10,7 +10,8 @@ const findTrainingExerciseHistory = async (userId: string, baseId: string): Prom
             }
         },
         {
-            $unwind: "$days"
+            // El índice del día es el de la ruta para abrirlo (/entrenamientos/:id/dias/:dayIndex).
+            $unwind: {path: "$days", includeArrayIndex: "dayIndex"}
         },
         {
             $unwind: "$days.exerciseGroups"
@@ -34,7 +35,8 @@ const findTrainingExerciseHistory = async (userId: string, baseId: string): Prom
             $addFields: {
                 "days.exerciseGroups.exercises.dayId": "$days._id",
                 // La fecha en que se registró el día; es la que tiene que mostrar el historial.
-                "days.exerciseGroups.exercises.dayDate": "$days.date"
+                "days.exerciseGroups.exercises.dayDate": "$days.date",
+                "days.exerciseGroups.exercises.dayIndex": "$dayIndex"
             }
         },
         {

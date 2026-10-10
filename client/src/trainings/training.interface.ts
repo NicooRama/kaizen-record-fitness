@@ -59,6 +59,8 @@ export interface TrainingExerciseRecord {
     /** El entrenamiento al que pertenece; su id da la fecha cuando el registro no tiene una propia. */
     trainingId?: string;
     dayId?: string;
+    /** El índice del día en el entrenamiento: el de la ruta para abrirlo. */
+    dayIndex?: number;
     /** La fecha en que se registró el día. */
     dayDate?: string | null;
     nextSet?: NextSet | null;

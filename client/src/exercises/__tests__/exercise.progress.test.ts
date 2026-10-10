@@ -33,8 +33,21 @@ describe('exercise.progress', () => {
     });
 
     it('personalRecord es la serie más pesada y, a igual peso, la de más reps', () => {
-        expect(personalRecord(sessions)).toEqual({set: expect.objectContaining({value: 6, weight: 60}), date: '2026-09-12T10:00:00Z'});
+        expect(personalRecord(sessions)).toEqual({
+            set: expect.objectContaining({value: 6, weight: 60}),
+            date: '2026-09-12T10:00:00Z',
+            session: expect.objectContaining({date: '2026-09-12T10:00:00Z'}),
+        });
         expect(personalRecord([])).toBeNull();
+    });
+
+    it('cada sesión sabe en qué entrenamiento y día se registró (para abrirlo desde el récord)', () => {
+        const [session] = toSessions({
+            base: null,
+            exercises: [{_id: 'r1', trainingId: 't1', dayIndex: 4, dayDate: '2026-09-12T10:00:00Z', observations: [], sets: [],
+                performedSets: [{quantity: '8', type: 'quantity', value: '8', weight: 65}]}],
+        });
+        expect(session).toEqual(expect.objectContaining({trainingId: 't1', dayIndex: 4}));
     });
 
     it('progressInLast compara la primera y la última sesión del período', () => {

@@ -38,6 +38,11 @@ export interface TrainingDay extends RoutineDay{
 }
 
 export interface TrainingExerciseRecord {
+    trainingId?: string;
+    dayId?: string;
+    dayDate?: Date | null;
+    /** El índice del día en el entrenamiento: el de la ruta para abrirlo. */
+    dayIndex?: number;
     nextSet?: NextSet,
     observations: string[];
     performedSets: PerformedSet[]

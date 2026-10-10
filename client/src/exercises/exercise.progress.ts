@@ -12,6 +12,9 @@ export type ProgressMetric = 'weight' | 'reps' | 'volume';
 export interface Session {
     id: string;
     date: string;
+    /** Dónde se registró: para abrir ese día del entrenamiento. */
+    trainingId?: string;
+    dayIndex?: number;
     sets: NumericSet[];
     bestSetIndex: number;
     maxWeight: number;
@@ -22,6 +25,7 @@ export interface Session {
 export interface BestSet {
     set: NumericSet;
     date: string;
+    session: Session;
 }
 
 /** La fecha en que se creó un documento, sacada de su ObjectId (los primeros 8 hex son los segundos). */
@@ -63,6 +67,8 @@ export const toSessions = (history?: TrainingExerciseHistory | null): Session[] 
         .map(({record, date, sets}) => ({
             id: record._id,
             date: date as string,
+            trainingId: record.trainingId,
+            dayIndex: record.dayIndex,
             sets,
             bestSetIndex: bestSetIndex(sets),
             maxWeight: Math.max(...sets.map(set => set.weight || 0)),
@@ -77,7 +83,7 @@ export const personalRecord = (sessions: Session[]): BestSet | null =>
             const isBetter = !best
                 || set.weight > best.set.weight
                 || (set.weight === best.set.weight && set.value > best.set.value);
-            if (isBetter) best = {set, date: session.date};
+            if (isBetter) best = {set, date: session.date, session};
         });
         return best;
     }, null);
