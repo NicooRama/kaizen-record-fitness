@@ -1,11 +1,266 @@
-body {
-  margin: 0;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /*background-color: hsla(0, 0%, 97%, 1); !** gray.white **!*/
+@import "tailwindcss";
+
+/* Consus v5 ships its design tokens and base/vendor styles as compiled CSS.
+   They come after Tailwind's preflight so the token :root block wins, and
+   react-forms after react-ui (it only carries its own ~3KB of utilities). */
+@import "@consus/react-ui/styles.css";
+@import "@consus/react-forms/styles.css";
+@import "./lib/@consus/react-ui/legacy/legacy.css";
+
+/* Both libraries ship a pre-compiled Tailwind utility pool, and the two pools
+   flatten into the same `utilities` layer in import order. Tailwind only sorts
+   variants after base utilities *within one build*, so react-forms' plain
+   `.flex` / `.hidden` land after react-ui's `.lg\:flex` / `.lg\:hidden` and win
+   at equal specificity. That breaks the Sidebar: both of its hamburger buttons
+   (each `lg:hidden`) stay visible on desktop, and the collapse toggle
+   (`hidden lg:flex`) never appears.
+
+   Reordering the imports only moves the bug onto react-forms' own variants
+   (`max-mobile:*`, `hover:*`), and cascade layers are totally ordered so they
+   cannot fix it either. These two classes are react-ui's entire breakpoint
+   surface, so re-asserting them here — unlayered, which outranks every layer —
+   restores the intended behaviour. Revisit if either package starts shipping
+   more breakpoint variants. */
+@media (width >= 64rem) {
+    .lg\:flex {
+        display: flex;
+    }
+
+    .lg\:hidden {
+        display: none;
+    }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* ---------------------------------------------------------------------------
+   Brand (la misma rampa naranja que stockear; el diseño usa la marca naranja de consus).
+
+   v5 exposes the palette as a `--consus-brand-{50..950}` ramp that defaults to
+   blue. Rebranding is a matter of re-pointing that ramp: every semantic token
+   (bg-brand-solid, border-brand, fg-brand, nav-*) derives from it, so this one
+   block recolors the whole component library in both light and dark mode.
+
+   The ramp below is a custom warm scale built in OKLCH and gamut-mapped into
+   sRGB: even lightness steps, with the hue drifting from golden yellow at the
+   light end to burnt orange at the dark end. It replaces the library's amber
+   alias, whose 700-950 steps desaturate into an olive-brown.
+   --------------------------------------------------------------------------- */
+:root {
+    --consus-brand-50: #fff8e9;
+    --consus-brand-100: #ffedcd;
+    --consus-brand-200: #ffd9a0;
+    --consus-brand-300: #ffc370;
+    --consus-brand-400: #ffa838;
+    --consus-brand-500: #f78f00;
+    --consus-brand-600: #dc7100;
+    --consus-brand-700: #bc5a00;
+    --consus-brand-800: #9d4000;
+    --consus-brand-900: #782c07;
+    --consus-brand-950: #501a08;
+}
+
+/* ---------------------------------------------------------------------------
+   Brand-on-solid legibility.
+
+   `--consus-fg-on-solid` is white and is shared by every intent (danger and
+   success toasts included), so it cannot be darkened just for the brand. A
+   yellow bright enough to be worth having as a brand colour therefore cannot
+   carry a white label: white on brand-500 is only 2.6:1.
+
+   Rather than darken the whole ramp to suit one token, point the two
+   brand-specific tokens at deeper steps. The bright end stays free for tints,
+   borders, icons and the nav, while filled buttons and brand-coloured text
+   land on AA:
+     white on brand-700 .......... 4.56:1
+     white on brand-800 (hover) .. 6.63:1
+     brand-800 on white .......... 6.63:1
+     brand-800 on brand-100 ...... 5.76:1
+   --------------------------------------------------------------------------- */
+:root:not([data-theme="dark"]) {
+    --consus-bg-brand-solid: var(--consus-brand-700);
+    --consus-bg-brand-solid-hover: var(--consus-brand-800);
+    --consus-bg-brand-solid-active: var(--consus-brand-900);
+    --consus-fg-brand: var(--consus-brand-800);
+}
+
+/* El sidebar ya no necesita overrides de CSS: `AppSidebar` es propio y se pinta
+   con los tokens semánticos (`bg-surface`, `bg-brand-soft`, `fg-brand`), que la
+   librería ya tematiza para los dos esquemas de color. */
+
+/* ---------------------------------------------------------------------------
+   Consus tokens -> Tailwind utilities.
+
+   Every value below is a `var(--consus-*)` rather than a literal, so utilities
+   and library components resolve to the same value and follow the color scheme.
+   --------------------------------------------------------------------------- */
+@theme inline {
+    /* Spacing keyed by the v4 theme.spacing names, so `theme.spacing.xs` in a
+       styled block becomes `gap-xs` / `p-xs` with no arithmetic. The numbers are
+       already the consus scale (see the v4 theme alignment commit). */
+    --spacing-xxs: var(--consus-space-1); /* 2px  */
+    --spacing-xs: var(--consus-space-2); /* 4px  */
+    --spacing-sm: var(--consus-space-3); /* 8px  */
+    --spacing-md: var(--consus-space-4); /* 12px */
+    --spacing-lg: var(--consus-space-5); /* 16px */
+    --spacing-xlg: var(--consus-space-6); /* 24px */
+    --spacing-x1: var(--consus-space-7); /* 32px */
+    --spacing-x2: var(--consus-space-8); /* 48px */
+    --spacing-x3: var(--consus-space-9); /* 64px */
+    --spacing-x4: var(--consus-space-10); /* 96px */
+
+    /* Surfaces & text */
+    --color-canvas: var(--consus-bg-canvas);
+    --color-surface: var(--consus-bg-surface);
+    --color-surface-raised: var(--consus-bg-surface-raised);
+    --color-surface-sunken: var(--consus-bg-surface-sunken);
+    --color-overlay: var(--consus-bg-overlay);
+    --color-inverse: var(--consus-bg-inverse);
+    --color-disabled-bg: var(--consus-bg-disabled);
+
+    --color-fg: var(--consus-fg-default);
+    --color-fg-muted: var(--consus-fg-muted);
+    --color-fg-subtle: var(--consus-fg-subtle);
+    --color-fg-disabled: var(--consus-fg-disabled);
+    --color-fg-inverse: var(--consus-fg-inverse);
+    --color-fg-on-solid: var(--consus-fg-on-solid);
+
+    /* Borders */
+    --color-line: var(--consus-border-default);
+    --color-line-muted: var(--consus-border-muted);
+    --color-line-strong: var(--consus-border-strong);
+    --color-line-disabled: var(--consus-border-disabled);
+
+    /* Brand ramp — `bg-brand-500`, `text-brand-700`, … */
+    --color-brand-50: var(--consus-brand-50);
+    --color-brand-100: var(--consus-brand-100);
+    --color-brand-200: var(--consus-brand-200);
+    --color-brand-300: var(--consus-brand-300);
+    --color-brand-400: var(--consus-brand-400);
+    --color-brand-500: var(--consus-brand-500);
+    --color-brand-600: var(--consus-brand-600);
+    --color-brand-700: var(--consus-brand-700);
+    --color-brand-800: var(--consus-brand-800);
+    --color-brand-900: var(--consus-brand-900);
+    --color-brand-950: var(--consus-brand-950);
+
+    /* Semantic intents — the bg / fg / border triplet per intent */
+    --color-brand: var(--consus-bg-brand-solid);
+    --color-brand-soft: var(--consus-bg-brand-soft);
+    --color-brand-fg: var(--consus-fg-brand);
+    --color-brand-line: var(--consus-border-brand);
+
+    --color-success: var(--consus-bg-success-solid);
+    --color-success-soft: var(--consus-bg-success-soft);
+    --color-success-fg: var(--consus-fg-success);
+    --color-success-line: var(--consus-border-success);
+
+    --color-danger: var(--consus-bg-danger-solid);
+    --color-danger-soft: var(--consus-bg-danger-soft);
+    --color-danger-fg: var(--consus-fg-danger);
+    --color-danger-line: var(--consus-border-danger);
+
+    --color-warning: var(--consus-bg-warning-solid);
+    --color-warning-soft: var(--consus-bg-warning-soft);
+    --color-warning-fg: var(--consus-fg-warning);
+    --color-warning-line: var(--consus-border-warning);
+
+    --color-info: var(--consus-bg-info-solid);
+    --color-info-soft: var(--consus-bg-info-soft);
+    --color-info-fg: var(--consus-fg-info);
+    --color-info-line: var(--consus-border-info);
+
+    --color-neutral-soft: var(--consus-bg-neutral-soft);
+    --color-neutral-fg: var(--consus-fg-neutral);
+
+    /* Neutral ramp — the v4 theme.colors.gray.* equivalents */
+    --color-neutral-0: var(--consus-neutral-0);
+    --color-neutral-50: var(--consus-neutral-50);
+    --color-neutral-100: var(--consus-neutral-100);
+    --color-neutral-200: var(--consus-neutral-200);
+    --color-neutral-300: var(--consus-neutral-300);
+    --color-neutral-400: var(--consus-neutral-400);
+    --color-neutral-500: var(--consus-neutral-500);
+    --color-neutral-600: var(--consus-neutral-600);
+    --color-neutral-700: var(--consus-neutral-700);
+    --color-neutral-800: var(--consus-neutral-800);
+    --color-neutral-900: var(--consus-neutral-900);
+    --color-neutral-950: var(--consus-neutral-950);
+
+    /* Card surface, so app-level cards match library ones */
+    --color-card: var(--consus-card-bg);
+
+    /* Radii — `rounded-lg` etc. resolve to the library's scale */
+    --radius-sm: var(--consus-radius-sm);
+    --radius-md: var(--consus-radius-md);
+    --radius-lg: var(--consus-radius-lg);
+    --radius-xl: var(--consus-radius-xl);
+    --radius-card: var(--consus-card-radius);
+    --radius-control: var(--consus-control-radius);
+
+    /* Typography — the library's fluid clamp() scale */
+    --font-sans: var(--consus-font-sans);
+    --text-xxs: var(--consus-text-xxs);
+    --text-xs: var(--consus-text-xs);
+    --text-sm: var(--consus-text-sm);
+    --text-md: var(--consus-text-md);
+    --text-lg: var(--consus-text-lg);
+    --text-xlg: var(--consus-text-xlg);
+    --text-xxlg: var(--consus-text-xxlg);
+    --text-xxxlg: var(--consus-text-xxxlg);
+
+    --font-weight-light: var(--consus-weight-light);
+    --font-weight-regular: var(--consus-weight-regular);
+    --font-weight-semibold: var(--consus-weight-semibold);
+    --font-weight-bold: var(--consus-weight-bold);
+
+    /* Elevation */
+    --shadow-1: var(--consus-shadow-1);
+    --shadow-2: var(--consus-shadow-2);
+    --shadow-3: var(--consus-shadow-3);
+    --shadow-4: var(--consus-shadow-4);
+    --shadow-card: var(--consus-card-shadow);
+
+    /* Motion */
+    --ease-standard: var(--consus-ease-standard);
+    --ease-entrance: var(--consus-ease-entrance);
+    --ease-exit: var(--consus-ease-exit);
+
+    /* Z-scale */
+    --z-index-header: var(--consus-z-header);
+    --z-index-sticky: var(--consus-z-sticky);
+    --z-index-overlay: var(--consus-z-overlay);
+    --z-index-modal: var(--consus-z-modal);
+    --z-index-popover: var(--consus-z-popover);
+    --z-index-toast: var(--consus-z-toast);
+    --z-index-tooltip: var(--consus-z-tooltip);
+}
+
+/* The v4 theme declared a `mobile` breakpoint at max-width 991px that several
+   layouts still depend on, and Tailwind's md:/lg: do not line up with it. It
+   gets its own variant: `mobile:flex-col`. */
+@custom-variant mobile (@media (max-width: 991px));
+
+body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-y: scroll;
+    -ms-overflow-style: none; /* IE/Edge */
+    font-family: var(--consus-font-sans);
+    background: var(--consus-bg-canvas);
+    color: var(--consus-fg-default);
+}
+
+body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari y Edge */
+}
+
+/* Scroll sin barra visible: para tiras horizontales (pestañas de días) donde la
+   barra del sistema ocupa lugar y se ve como un control más. Se sigue pudiendo
+   scrollear con la rueda, el trackpad o el dedo. */
+@utility scrollbar-none {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }

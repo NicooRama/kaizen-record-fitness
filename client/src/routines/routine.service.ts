@@ -1,47 +1,19 @@
 import {apiAxiosInstance} from "../core/axios";
 import {Routine} from "./routine.interface";
-import {NotifierService} from "../shared/notifier/notifier.service";
-import {RoutineMessages} from "./routine.messages";
+
+const baseUrl = '/routines';
 
 export const RoutineService = {
-    delete: (id: string) => apiAxiosInstance.delete(`/routines/${id}`),
-    update: (routine: Routine) => apiAxiosInstance.patch(`/routines/${routine._id}`, routine),
-    create: (routine: Routine) => apiAxiosInstance.post(`/routines`, routine),
-    find: async (id: string, params = {}) => {
-        try {
-            const response = await apiAxiosInstance.get(`/routines/${id}`, {params})
-            return response.data;
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(RoutineMessages.LOAD_ERROR)
-        }
+    /** Las rutinas del usuario y las del sistema. Son pocas: se traen todas y se filtran en el front. */
+    all: async (): Promise<Routine[]> => {
+        const response = await apiAxiosInstance.get(baseUrl, {params: {sort: 'name'}});
+        return response.data || [];
     },
-    all: async (params: any = {}) => {
-        try {
-            const response = await apiAxiosInstance.get(`/routines`, {params});
-            return response.data;
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(RoutineMessages.LOAD_LIST_ERROR);
-        }
-        return [];
+    find: async (id: string): Promise<Routine> => {
+        const response = await apiAxiosInstance.get(`${baseUrl}/${id}`);
+        return response.data;
     },
-    allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{items: Routine[], prevPage?: number, nextPage?: number}> => {
-        const limit = 12;
-        const offset = (pageNumber - 1) * limit;
-        try {
-            const response = await apiAxiosInstance.get(`/routines`, {params: {...queryParams, offset, limit}});
-            const totalCount = Number(response.headers['x-total-count']);
-            const hasNextPage = (pageNumber * limit) < totalCount;
-            return {
-                items: response.data,
-                prevPage: pageNumber !== 1 ? pageNumber - 1 : undefined,
-                nextPage: hasNextPage ? pageNumber + 1 : undefined,
-            }
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(RoutineMessages.LOAD_LIST_ERROR);
-            throw e;
-        }
-    },
+    create: (routine: Partial<Routine>) => apiAxiosInstance.post<{ data: Routine }>(baseUrl, routine),
+    update: (routine: Partial<Routine>) => apiAxiosInstance.patch<{ data: Routine }>(`${baseUrl}/${routine._id}`, routine),
+    delete: (id: string) => apiAxiosInstance.delete(`${baseUrl}/${id}`),
 }

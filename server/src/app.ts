@@ -15,6 +15,7 @@ import {routineRouter} from "./routine/routine.router";
 import {trainingRouter} from "./training/training.router";
 import path from "path";
 import {runningRouter} from "./running/running.router";
+import {meRouter} from "./user/me.router";
 
 export const app = express();
 connectToMongo();
@@ -34,6 +35,7 @@ app.use(`${apiBaseUrl}/trainings`, trainingRouter);
 app.use(`${apiBaseUrl}/runnings`, runningRouter);
 app.use(`${apiBaseUrl}/statics`, staticRouter);
 app.use(`${apiBaseUrl}/static-types`, staticTypeRouter);
+app.use(`${apiBaseUrl}/me`, meRouter);
 
 app.get(`${apiBaseUrl}/api/health`, (_, res) => {
     res.json({status: "UP"})

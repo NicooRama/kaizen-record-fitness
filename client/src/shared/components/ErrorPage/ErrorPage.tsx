@@ -1,15 +1,17 @@
-import {Container, ErrorPage as ConsusErrorPage} from '@consus/react-ui';
-import { useHistory } from 'react-router-dom';
+import {ErrorPage as ConsusErrorPage} from '@consus/react-ui';
+import {FallbackProps} from "react-error-boundary";
+import {useNavigate} from "react-router-dom";
+import {MainContainer} from '../../../core/components/MainContainer';
 
-export const ErrorPage = ({resetErrorBoundary}: any) => {
-    const history = useHistory();
+export const ErrorPage = ({resetErrorBoundary}: FallbackProps) => {
+    const navigate = useNavigate();
 
     const onActionClick = () => {
-        history.push('/');
+        navigate('/');
         resetErrorBoundary();
     }
 
-    return (<Container>
-        <ConsusErrorPage onClick={onActionClick} />
-    </Container>)
+    return (<MainContainer>
+        <ConsusErrorPage onClick={onActionClick}/>
+    </MainContainer>)
 };

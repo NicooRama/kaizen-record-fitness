@@ -1,13 +1,20 @@
-import { ExercisePage } from "./ExercisePage"
-import {GuardedRoute} from "../shared/components/router/GuardedRoute";
-import { ExerciseDetailsPage } from "./ExerciseDetailsPage";
-import { ExerciseFormPage } from "./ExerciseFormPage";
+import {Route} from "react-router-dom";
+import {RequireAuth} from "../shared/components/router/RequireAuth";
+import {lazyPage} from "../shared/lazyPage";
 
-export const exerciseRoutes = (isLoggedIn: boolean) => {
+const ExercisePage = lazyPage(() => import("./ExercisePage"), 'ExercisePage');
+const ExerciseDetailsPage = lazyPage(() => import("./ExerciseDetailsPage"), 'ExerciseDetailsPage');
+const ExerciseFormPage = lazyPage(() => import("./ExerciseFormPage"), 'ExerciseFormPage');
+
+const baseUrl = '/ejercicios';
+
+export const exerciseRoutes = () => {
+    const key = (index: number) => `ExerciseRoute-${index}`;
+
     return ([
-        <GuardedRoute exact path="/ejercicios" isLoggedIn={isLoggedIn} component={ExercisePage} />,
-        <GuardedRoute exact path="/ejercicios/nuevo" isLoggedIn={isLoggedIn} component={ExerciseFormPage} />,
-        <GuardedRoute exact path="/ejercicios/:id/editar" isLoggedIn={isLoggedIn} component={ExerciseFormPage} componentProps={{editMode: true}} />,
-        <GuardedRoute exact path="/ejercicios/:id" isLoggedIn={isLoggedIn} component={ExerciseDetailsPage} />,
-    ])
+        <Route key={key(1)} path={baseUrl} element={<RequireAuth><ExercisePage/></RequireAuth>}/>,
+        <Route key={key(2)} path={`${baseUrl}/nuevo`} element={<RequireAuth><ExerciseFormPage/></RequireAuth>}/>,
+        <Route key={key(3)} path={`${baseUrl}/:id/editar`} element={<RequireAuth><ExerciseFormPage editMode/></RequireAuth>}/>,
+        <Route key={key(4)} path={`${baseUrl}/:id`} element={<RequireAuth><ExerciseDetailsPage/></RequireAuth>}/>,
+    ]);
 }

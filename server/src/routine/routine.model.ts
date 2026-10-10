@@ -7,6 +7,7 @@ export const ExerciseSetSchema: Schema = new Schema(
     {
         quantity: String,
         type: String,
+        weight: Number, // kg objetivo de la serie
     }
 )
 
@@ -14,7 +15,9 @@ export const RoutineExerciseSchema: Schema = new Schema(
     {
         base: ExerciseSchema,
         sets: [ExerciseSetSchema],
-        description: String
+        description: String,
+        unit: String, // reps | seconds | minutes: en qué se mide la cantidad de cada serie
+        tempo: String, // ej. "3-1-1-0"
     }
 )
 
@@ -41,6 +44,8 @@ export const RoutineDaySchema: Schema = new Schema(
         rest: RestSchema,
         serieType: String,
         roundsQuantity: Number,
+        restBetweenExercises: Number, // segundos, solo en días por rondas
+        restBetweenRounds: Number, // segundos, solo en días por rondas
     }
 )
 

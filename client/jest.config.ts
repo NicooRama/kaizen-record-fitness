@@ -1,24 +1,29 @@
 export default {
     testEnvironment: "jsdom",
     transform: {
-        "^.+\\.tsx?$": "ts-jest",
-        "^.+\\.ts?$": "ts-jest"
+        "^.+\\.(t|j)sx?$": ["ts-jest", {
+            tsconfig: {
+                allowJs: true,
+                esModuleInterop: true,
+            },
+            diagnostics: false,
+        }],
     },
+    // @consus packages ship a broken CommonJS build but a working ESM one; let
+    // ts-jest transpile their ESM sources instead of loading the broken .cjs.
+    transformIgnorePatterns: [
+        "node_modules/(?!(@consus)/)",
+    ],
+    // `@consus/react-ui` lo resuelve este resolver y no el moduleNameMapper: a
+    // react-forms le tiene que dar un shim distinto que al resto (ver el archivo).
+    resolver: '<rootDir>/test/jest.resolver.cjs',
     moduleNameMapper: {
+        "^@consus/react-forms$": "<rootDir>/node_modules/@consus/react-forms/dist/index.js",
+        "react-dnd": "react-dnd-cjs",
+        "react-dnd-html5-backend": "react-dnd-html5-backend-cjs",
+        "dnd-core": "dnd-core-cjs",
         '\\.(gif|ttf|eot|svg|png|jpg|css|less|sass|scss)$': '<rootDir>/test/__mocks__/fileMock.js',
         '^@test/(.*)$': '<rootDir>/test/$1',
-        '^@authentication/(.*)$': '<rootDir>/src/authentication/$1',
-        '^@contact/(.*)$': '<rootDir>/src/contact/$1',
-        '^@core/(.*)$': '<rootDir>/src/core/$1',
-        '^@discounts/(.*)$': '<rootDir>/src/discounts/$1',
-        '^@groups/(.*)$': '<rootDir>/src/groups/$1',
-        '^@paymentMethods/(.*)$': '<rootDir>/src/paymentMethods/$1',
-        '^@products/(.*)$': '<rootDir>/src/products/$1',
-        '^@profile/(.*)$': '<rootDir>/src/profile/$1',
-        '^@shopProducts/(.*)$': '<rootDir>/src/shopProducts/$1',
-        '^@shops/(.*)$': '<rootDir>/src/shops/$1',
-        '^@units/(.*)$': '<rootDir>/src/units/$1',
-        '^@utils/(.*)$': '<rootDir>/src/utils/$1',
     },
     setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
 }

@@ -1,29 +1,22 @@
-import {Container} from '@consus/react-ui';
-import styled from 'styled-components';
 import React from 'react';
+import {MainContainer} from '../../core/components/MainContainer';
 
+import {PageTitle} from "../../shared/components/PageTitle";
 
-const Section = styled.div`
-  p {
-    > p {
-      margin-left: ${({theme}:any) => theme.spacing.md}px;
-    }
-    span.bold {
-      font-weight: 600
-    }
-  }
-`
+// Nested clauses are indented one level, and the inline `.bold` spans carry the
+// clause numbering emphasis.
+const Section = ({children}: { children: React.ReactNode }) =>
+    <div className={"[&_p>p]:ml-md [&_p_span.bold]:font-semibold"}>{children}</div>
 
-const SectionText = styled.div`
+const SectionText = ({children}: { children: React.ReactNode }) => <div>{children}</div>
 
-`
+const Title = ({children}: { children: React.ReactNode }) =>
+    <h2 className={"text-center"}>{children}</h2>
 
-const Title = styled.h2`
-    text-align: center;
-`
 
 export const TermsAndConditionsPage = () => (
-    <Container>
+    <MainContainer>
+        <PageTitle title={'Términos y condiciones'}/>
         <Title>TÉRMINOS Y CONDICIONES DEL SITIO DE INTERNET</Title>
         <Title>nutrition.kaizen-record.com</Title>
         <Section>
@@ -959,5 +952,5 @@ export const TermsAndConditionsPage = () => (
                     Aires.</p>
             </SectionText>
         </Section>
-    </Container>
+    </MainContainer>
 )

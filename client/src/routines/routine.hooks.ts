@@ -1,104 +1,106 @@
-import {useMutation, useQuery, useQueryClient} from "react-query";
-import {useQueryParams, useQueryParamValue} from "../core/router.hooks";
+import {useEffect} from "react";
+import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
+import {useNavigate} from "react-router-dom";
 import {RoutineService} from "./routine.service";
-import {deleteUndefinedProps, objectToQueryParam} from "../shared/lib/@consus/js-utils/ObjectUtils";
-import {ObjectUtils} from "@consus/js-utils";
 import {Routine} from "./routine.interface";
-import {AxiosResponse} from "axios";
-import {useHistory} from "react-router-dom";
-import {NotifierService} from "../shared/notifier/notifier.service";
+import {NotifierService} from "../shared/notifier.service";
 import {RoutineMessages} from "./routine.messages";
+import {duplicateRoutine, toRoutinePayload} from "./routineForm.utils";
+import {removeQueryWhenUnused} from "../shared/queries.utils";
 
-const key = 'routines';
+export const routinesQueryKey = 'routines';
 
-export const useRoutine = (id: string): [Routine, boolean] => {
-    const {data, isLoading} = useQuery([key, id], () => {
-        if (!id) return Promise.resolve(null)
-        return RoutineService.find(id)
+const isNameInUse = (error: any) => error?.response?.data?.invalidBodyAttributes?.[0]?.reason === "is already in use";
+
+export const useRoutines = (): [Routine[], boolean] => {
+    const {data, isPending, isError} = useQuery({
+        queryKey: [routinesQueryKey],
+        queryFn: RoutineService.all,
     });
-    return [data, isLoading]
+
+    useEffect(() => {
+        if (isError) NotifierService.showError(RoutineMessages.LOAD_LIST_ERROR);
+    }, [isError]);
+
+    return [data || [], isPending];
 }
 
-export const useSaveRoutine = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
+/** La rutina, tomada primero del listado si ya está en caché. */
+export const useRoutine = (id?: string): [Routine | undefined, boolean] => {
     const queryClient = useQueryClient();
-    const history = useHistory();
-    const mutation = useMutation(RoutineService.create, {
-        onSuccess: async (res) => {
-            const routine = res.data.data;
-            queryClient.invalidateQueries({ queryKey: [key] });
-            history.push(`/rutinas/${routine._id}`);
-        },
-        onError: async(error: any) => {
-            const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
-            if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
-                NotifierService.showError(invalidBodyAttributes[0].name === 'name' && RoutineMessages.nameAlreadyInUse);
-                return;
-            }
-            NotifierService.showError(RoutineMessages.SAVE_ERROR);
-        }
-    })
-    return [mutation.mutateAsync, mutation.isLoading];
+    const {data, isPending} = useQuery({
+        queryKey: [routinesQueryKey, id],
+        queryFn: () => RoutineService.find(id as string),
+        enabled: !!id,
+        initialData: () => queryClient.getQueryData<Routine[]>([routinesQueryKey])?.find(routine => routine._id === id),
+    });
+    return [data, isPending && !!id];
 }
 
-export const useRemoveRoutine = (): [(id: string) => Promise<AxiosResponse>, boolean] => {
-    const queryClient = useQueryClient()
-    const mutation = useMutation(RoutineService.delete, {
-        onSuccess: async (res, id) => {
-            await queryClient.cancelQueries(key)
-            queryClient.invalidateQueries({ queryKey: [key] });
+/**
+ * Guarda la rutina. Editar una del sistema no la modifica: crea una copia propia
+ * con `baseId` apuntando a la original, igual que con los ejercicios.
+ */
+export const useSaveRoutine = (): [(routine: Routine) => Promise<unknown>, boolean] => {
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
+
+    const mutation = useMutation({
+        mutationFn: (routine: Routine) => {
+            const payload = toRoutinePayload(routine);
+            if (!payload._id) return RoutineService.create(payload);
+            if (payload.userId) return RoutineService.update(payload);
+            const {_id, userId, ...copy} = payload;
+            return RoutineService.create({...copy, baseId: _id});
         },
-        onError: async () => {
+        onSuccess: async (response) => {
+            const saved = response.data.data;
+            await queryClient.invalidateQueries({queryKey: [routinesQueryKey]});
+            NotifierService.showSuccess(RoutineMessages.SAVE_SUCCESS);
+            navigate(`/rutinas/${saved._id}`, {replace: true});
+        },
+        onError: (error: any) => {
+            NotifierService.showError(isNameInUse(error) ? RoutineMessages.NAME_ALREADY_IN_USE : RoutineMessages.SAVE_ERROR);
+        },
+    });
+
+    return [mutation.mutateAsync, mutation.isPending];
+}
+
+/** Crea una copia propia ("Copia de …") y abre su edición. */
+export const useDuplicateRoutine = (): [(routine: Routine) => Promise<unknown>, boolean] => {
+    const queryClient = useQueryClient();
+    const navigate = useNavigate();
+
+    const mutation = useMutation({
+        mutationFn: (routine: Routine) => RoutineService.create(toRoutinePayload(duplicateRoutine(routine))),
+        onSuccess: async (response) => {
+            await queryClient.invalidateQueries({queryKey: [routinesQueryKey]});
+            NotifierService.showSuccess(RoutineMessages.DUPLICATE_SUCCESS);
+            navigate(`/rutinas/${response.data.data._id}/editar`);
+        },
+        onError: (error: any) => {
+            NotifierService.showError(isNameInUse(error) ? RoutineMessages.NAME_ALREADY_IN_USE : RoutineMessages.DUPLICATE_ERROR);
+        },
+    });
+
+    return [mutation.mutateAsync, mutation.isPending];
+}
+
+export const useRemoveRoutine = (): [(id: string) => Promise<unknown>, boolean] => {
+    const queryClient = useQueryClient();
+
+    const mutation = useMutation({
+        mutationFn: RoutineService.delete,
+        onSuccess: (_, id) => {
+            queryClient.setQueryData<Routine[]>([routinesQueryKey], (routines) => routines?.filter(routine => routine._id !== id));
+            removeQueryWhenUnused(queryClient, [routinesQueryKey, id]);
+            NotifierService.showSuccess(RoutineMessages.REMOVE_SUCCESS);
+        },
+        onError: () => {
             NotifierService.showError(RoutineMessages.REMOVE_ERROR);
-        }
-    });
-    return [mutation.mutateAsync, mutation.isLoading]
-}
-
-export const useUpdateRoutine = (): [(values: any) => Promise<AxiosResponse>, boolean] => {
-    const queryClient = useQueryClient();
-    const history = useHistory();
-    const mutation = useMutation(RoutineService.update, {
-        onSuccess: async (res) => {
-            const routine = res.data.data;
-            queryClient.invalidateQueries({ queryKey: [key] });
-            history.push(`/rutinas/${routine._id}`);
         },
-        onError: async(error: any) => {
-            const invalidBodyAttributes = error?.response?.data?.invalidBodyAttributes;
-            if (invalidBodyAttributes?.length >= 0 && invalidBodyAttributes[0].reason === "is already in use") {
-                NotifierService.showError(invalidBodyAttributes[0].name === 'name' && RoutineMessages.nameAlreadyInUse);
-                return;
-            }
-            NotifierService.showError(RoutineMessages.UPDATE_ERROR);
-        }
-    })
-    return [mutation.mutateAsync, mutation.isLoading];
-}
-
-export const useRoutines = () => {
-    const {name, sort} = useQueryParams();
-    const filters: any = deleteUndefinedProps({
-        name: name || undefined,
     });
 
-    const params: any = deleteUndefinedProps({
-        filters: !ObjectUtils.isEmpty(filters) ? objectToQueryParam(filters) : undefined,
-        sort: sort || 'name',
-    })
-
-    const {data, isLoading} = useQuery([key, {filters, sort}], () => RoutineService.all(params));
-    return [data || [], isLoading]
-}
-
-export const useSelectedRoutine = (id: string) => {
-    const {data, isLoading} = useQuery([key, id], () => {
-        if (!id) return Promise.resolve(null)
-        return RoutineService.find(id)
-    });
-    return [data, isLoading]
-}
-
-
-export const useSearchedName = () => {
-    return (useQueryParamValue('name') as string)?.replace('contains:', '') || '';
+    return [mutation.mutateAsync, mutation.isPending];
 }

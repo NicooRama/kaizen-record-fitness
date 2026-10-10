@@ -35,6 +35,9 @@ const TrainingExerciseGroupSchema = new Schema(
 const TrainingDaySchema: Schema = new Schema(
     {
         ...RoutineDaySchema.obj,
+        // Cuándo se registró el día. Faltaba en el schema y Mongoose la descartaba
+        // en silencio: ningún día guardado hasta ahora tiene fecha.
+        date: Date,
         exerciseGroups: [TrainingExerciseGroupSchema]
     }
 )

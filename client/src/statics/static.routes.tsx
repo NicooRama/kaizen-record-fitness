@@ -1,10 +1,9 @@
-import { Route } from "react-router-dom"
-import { StaticPage } from "./StaticPage"
+import {Route} from "react-router-dom";
+import {RequireAdmin} from "../shared/components/router/RequireAdmin";
+import {lazyPage} from "../shared/lazyPage";
 
-export const staticRoutes = () => {
-    return ([
-        <Route exact path={'/estaticos'} component={StaticPage} />,
-        <Route path={'/estaticos/nuevo'} render={() => <StaticPage formView={true} />} />,
-        <Route path={'/estaticos/:id'} component={StaticPage} />,
-    ])
-}
+const StaticsPage = lazyPage(() => import("./StaticsPage"), 'StaticsPage');
+
+export const staticRoutes = () => ([
+    <Route key={'StaticRoute-1'} path={'/estaticos'} element={<RequireAdmin><StaticsPage/></RequireAdmin>}/>,
+]);

@@ -1,16 +1,15 @@
-
 import {ChangePasswordSuccessPage as ChangePasswordSuccess} from '@consus/react-forms';
-import { useHistory, useLocation } from 'react-router-dom';
-import {LocationDescriptorObject} from "history";
-import { Container } from '@consus/react-ui';
+import {useLocation, useNavigate} from "react-router-dom";
+import {AuthLayout} from "../AuthLayout";
+import {PageTitle} from "../../shared/components/PageTitle";
 
 export const ChangePasswordSuccessPage = () => {
-    const location: LocationDescriptorObject<{message: string}> = useLocation();
-    const history = useHistory();
+    const location = useLocation();
+    const navigate = useNavigate();
 
-    const onClick = () => history.push('/ingresar');
-
-    return (<Container>
-        <ChangePasswordSuccess message={location?.state?.message as string} onLoginClick={onClick}/>
-    </Container>)
+    return (<AuthLayout>
+        <PageTitle title={'Cambiar contraseña'}/>
+        <ChangePasswordSuccess message={(location.state as any)?.message as string}
+                               onLoginClick={() => navigate('/ingresar')}/>
+    </AuthLayout>)
 };

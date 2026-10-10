@@ -1,34 +1,23 @@
-
-
-import { Container, Loader, ResultMessage } from "@consus/react-ui";
-import { activateAccount } from "../authentication.actions";
+import {Loader, ResultMessage} from "@consus/react-ui";
 import {useEffect, useState} from "react";
-import { useParams } from "react-router-dom";
+import {useParams} from "react-router-dom";
+import {activateAccount} from "../authentication.actions";
+import {AuthLayout} from "../AuthLayout";
+import {PageTitle} from "../../shared/components/PageTitle";
 
 export const ActivationPage = () => {
-    const params: {email?: string, recoverToken?: string} = useParams();
-    const [error, setError] = useState(false);
-    const [message, setMessage] = useState('');
-    const [loading, setLoading] = useState(false);
+    const {email, recoverToken} = useParams();
+    const [result, setResult] = useState<{ error: boolean, message: string }>();
 
     useEffect(() => {
-        const {email, recoverToken} = params;
-        if(email && recoverToken) {
-            setLoading(true);
-            activateAccount(email, recoverToken).then(({error, message}) => {
-                setError(error);
-                setMessage(message);
-            }).finally(() => setLoading(false));
+        if (email && recoverToken) {
+            activateAccount(email, recoverToken).then(setResult);
         }
-    }, [params])
+    }, [email, recoverToken]);
 
-    return (<Container>
-        {
-            loading && <Loader center={true} />
-        }
-        {
-            message && <ResultMessage message={message} error={error} title={"¡Exito!"}/>
-        }
-    </Container>)
+    return (<AuthLayout>
+        <PageTitle title={'Activación de cuenta'}/>
+        {!result && <Loader center={true}/>}
+        {result && <ResultMessage message={result.message} error={result.error} title={"¡Cuenta activada!"}/>}
+    </AuthLayout>)
 };
-

@@ -1,7 +1,7 @@
 import {Router} from "express";
 import {ApiController, apiLogging, parseQueryParams, validateBody, validateOwnership} from "@consus/node-core";
 import {TrainingModel} from "./training.model";
-import {checkTrainingExists, trainingValidationSchema} from "./training.validation";
+import {checkTrainingExists, trainingDaySchema, trainingValidationSchema} from "./training.validation";
 import {trainingMessages} from "./training.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
@@ -43,6 +43,11 @@ trainingRouter.patch('/:id', [
     addUpdatedAtToBody,
     checkTrainingExists,
 ], trainingController.update);
+
+trainingRouter.patch('/:id/days/:dayIndex', [
+    validateBody(trainingDaySchema),
+    validateOwnership(TrainingModel),
+], TrainingController.updateDay);
 
 trainingRouter.delete('/:id', [
     validateOwnership(TrainingModel)

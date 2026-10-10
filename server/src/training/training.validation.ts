@@ -2,7 +2,7 @@ import Joi from "joi";
 import {checkExistsInSystem, checkExistsInUserOrSystem, metadataSchema, timemstampSchema} from "@consus/node-core";
 import {TrainingModel} from "./training.model";
 import {
-    exerciseGroupSchema, exerciseSetSchema,
+    exerciseGroupSchema, exerciseSetSchema, exerciseUnits,
     routineDaySchema,
     routineExerciseSchema,
     routineValidationSchema
@@ -28,6 +28,8 @@ const trainingExerciseSchema = Joi.object({
     base: exerciseValidationSchema(true),
     sets: Joi.array().items(exerciseSetSchema),
     description: Joi.string().allow('').max(1000),
+    unit: Joi.string().valid(...exerciseUnits),
+    tempo: Joi.string().allow('').max(20),
     nextSet: Joi.string().allow(null).valid('increase', 'decrease', 'keep'),
     observations: Joi.array().items(Joi.string().max(1000)),
     performedSets: Joi.array().items(trainingExerciseSetSchema),
@@ -45,7 +47,7 @@ const trainingExerciseGroupSchema = Joi.object({
     ...timemstampSchema,
 })
 
-const trainingDaySchema = Joi.object({
+export const trainingDaySchema = Joi.object({
     _id: Joi.string(),
     date: Joi.date().allow(null),
     description: Joi.string().allow('').max(5000),
@@ -57,6 +59,8 @@ const trainingDaySchema = Joi.object({
     }),
     serieType: Joi.string().valid('conventional', 'rounds'),
     roundsQuantity: Joi.number(),
+    restBetweenExercises: Joi.number().min(0).allow(null),
+    restBetweenRounds: Joi.number().min(0).allow(null),
     exerciseGroups: Joi.array().items(trainingExerciseGroupSchema),
     ...metadataSchema,
     ...timemstampSchema,

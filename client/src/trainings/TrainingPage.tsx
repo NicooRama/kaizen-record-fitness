@@ -1,116 +1,124 @@
-import {useRemoveTraining, useSelectedTraining, useTrainings} from "./training.hooks";
-import {Training} from "./training.interface";
-import {TrainingCard} from "./components/TrainingCard";
+import {useDeferredValue, useMemo, useState} from "react";
+import {useNavigate, useSearchParams} from "react-router-dom";
 import {
-    Container,
-    FlexContainer,
-    GridContainer,
-    mobileMediaQuery,
-    SkeletonCard,
-    SkeletonLoader,
-    Text
-} from '@consus/react-ui';
-import {ApiPageContainer, EntityDetails} from '../shared/components/apiList.layout';
-import {useParams} from "react-router-dom";
-import {history} from "../shared/history";
-import {TrainingList} from "./components/TrainingList";
-import styled from "styled-components";
-import {CardListSkeleton} from "../shared/lib/@consus/react-ui/CardListSkeleton";
-import {useGridData} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/useGridData";
-import {GridEmptyStateConnected} from "../shared/lib/@consus/react-ui/GridData/GridEmptyState/GridEmptyStateConnected";
-import {GridHeader} from "../shared/lib/@consus/react-ui/GridData/GridHeader/GridHeader";
-import {
-    faCalendarAlt,
-    faClock,
-    faSortAlphaDown,
-    faSortAlphaUp,
-    faSortAmountDown,
-    faSortAmountUp
-} from "@fortawesome/free-solid-svg-icons";
-import {PageTitle} from "../shared/lib/@consus/react-ui/GridData/PageTitle/PageTitle";
-import {FilterName} from "../shared/lib/@consus/react-ui/filters/FilterName";
+    Button,
+    EmptyState,
+    Fab,
+    PageContainer,
+    PageHeaderBar,
+    PageHeaderRow,
+    PageHeaderTitle,
+    SearchField,
+    SkeletonSquare,
+    Text,
+} from "@consus/react-ui";
+import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
+import {faPlus} from "@fortawesome/free-solid-svg-icons";
+import {useTrainings} from "./training.hooks";
+import {lastActivity, matchesTrainingSearch} from "./training.utils";
+import {TrainingListItem} from "./components/TrainingList/TrainingListItem";
+import {TrainingDetailsView} from "./components/TrainingDetails/TrainingDetailsView";
+import {useIsMobile} from "../shared/hooks/useIsMobile";
+import {PageTitle} from "../shared/components/PageTitle";
 
-const StyledApiPageContainer = styled(ApiPageContainer)`
-    grid-template-columns: 1fr 2fr;
+const PAGE_SIZE = 10;
 
-    ${mobileMediaQuery} {
-        grid-template-columns: 1fr;
-    }
-`
+const activityTime = (training: Parameters<typeof lastActivity>[0]) => lastActivity(training)?.getTime() ?? 0;
 
-const sortOptions = [
-    {value: '-updatedAt', label: 'Última actualización (reciente primero)', icon: faClock},
-    {value: 'updatedAt', label: 'Última actualización (antiguo primero)', icon: faClock},
-    {value: 'name', label: 'Nombre (A-Z)', icon: faSortAlphaDown},
-    {value: '-name', label: 'Nombre (Z-A)', icon: faSortAlphaUp},
-    {value: 'startDate', label: 'Fecha de inicio (antiguo primero)', icon: faCalendarAlt},
-    {value: '-startDate', label: 'Fecha de inicio (reciente primero)', icon: faCalendarAlt},
-    {value: 'routine.name', label: 'Nombre de rutina (A-Z)', icon: faSortAmountDown},
-    {value: '-routine.name', label: 'Nombre de rutina (Z-A)', icon: faSortAmountUp},
-];
-
+/**
+ * Listado de entrenamientos (diseño 3a): una sola búsqueda por nombre y rutina,
+ * los más recientes primero, y el elegido previsualizado con el mismo detalle.
+ */
 export const TrainingPage = () => {
-    const params = useParams<{ id: string }>();
+    const navigate = useNavigate();
+    const isMobile = useIsMobile();
     const [trainings, loading] = useTrainings();
-    const {isEmpty} = useGridData({
-        items: trainings,
-        loading
-    })
-    const [selectedTraining, loadingTraining] = useSelectedTraining(params.id);
-    const [removeTraining] = useRemoveTraining();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [selectedId, setSelectedId] = useState<string>();
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-    const selectTraining = (training: Training) => {
-        history.push(`/entrenamientos/${training._id}`)
-    };
+    const search = searchParams.get('q') || '';
+    const deferredSearch = useDeferredValue(search);
 
-    const handleRemoveTraining = async (training: Training) => {
-        await removeTraining(training._id as string);
-        history.push(`/entrenamientos`)
-    }
+    const filtered = useMemo(() => trainings
+            .filter(training => matchesTrainingSearch(training, deferredSearch))
+            .sort((a, b) => activityTime(b) - activityTime(a)),
+        [trainings, deferredSearch]);
 
-    const onContinueClick = () => {
-        history.push(`/entrenamientos/${selectedTraining._id}/seguimiento`);
-    }
+    const visible = filtered.slice(0, visibleCount);
+    const selected = filtered.find(training => training._id === selectedId) || filtered[0];
+    const remaining = filtered.length - visible.length;
 
-    return (<Container>
-        <GridContainer gap='lg'>
-            <PageTitle>Entrenamientos</PageTitle>
-            <FlexContainer gap='md' direction='column'>
-                <FlexContainer direction='column' gap='xs'>
-                    <GridContainer columns={2}>
-                        <FilterName/>
-                        <FilterName queryKey='routineName' placeholder={'Buscar por rutina...'}/>
-                    </GridContainer>
-                </FlexContainer>
-                <GridHeader itemsCount={trainings.length} itemsText={'entrenamientos'}
-                            sortOptions={sortOptions}
-                            defaultSortOption={'-updatedAt'}
-                />
-                {
-                    isEmpty ? <GridEmptyStateConnected
-                            title={'No se ha encontrado ningun entrenamiento para los filtros seleccionados.'}/> :
-                        <StyledApiPageContainer>
-                            <SkeletonLoader loading={loading}
-                                            skeleton={<CardListSkeleton quantity={7} cardHeight={'54px'}/>}>
-                                <TrainingList trainings={trainings}
-                                              onTrainingClick={selectTraining}
-                                              selectedTraining={selectedTraining}
-                                              onRemoveTrainingClick={handleRemoveTraining}
-                                />
-                            </SkeletonLoader>
-                            <SkeletonLoader loading={loadingTraining} skeleton={<SkeletonCard height={'500px'}/>}>
-                                <EntityDetails>
-                                    {
-                                        selectedTraining && <TrainingCard training={selectedTraining}
-                                                                          onContinueClick={onContinueClick}
-                                                                          onRemove={handleRemoveTraining}
-                                        />
-                                    }
-                                </EntityDetails>
-                            </SkeletonLoader>
-                        </StyledApiPageContainer>
-                }
-            </FlexContainer>
-        </GridContainer>
-    </Container>)
+    const setSearch = (value: string) => setSearchParams(previous => {
+        const next = new URLSearchParams(previous);
+        if (value) next.set('q', value); else next.delete('q');
+        return next;
+    }, {replace: true});
+
+    return (
+        <PageContainer rhythm={'none'}>
+            <PageTitle title={'Entrenamientos'}/>
+            <PageHeaderBar>
+                <PageHeaderRow align={'center'}>
+                    <PageHeaderTitle title={'Entrenamientos'}/>
+                    {!isMobile && (
+                        <Button intent={'brand'} size={'sm'} iconStart={<FontAwesomeIcon icon={faPlus}/>} onClick={() => navigate('/entrenamientos/nuevo')}>
+                            Nuevo entrenamiento
+                        </Button>
+                    )}
+                </PageHeaderRow>
+                <PageHeaderRow align={'center'}>
+                    <SearchField value={search} onChange={setSearch} placeholder={'Buscar por nombre o rutina'} aria-label={'Buscar entrenamientos'}
+                                 className={'max-w-[420px] flex-[1_1_280px]'} width={'100%'}/>
+                    {!loading && (
+                        <Text size={'xs'} color={'muted'}>
+                            {filtered.length === 1 ? '1 entrenamiento' : `${filtered.length} entrenamientos`} · Más recientes
+                        </Text>
+                    )}
+                </PageHeaderRow>
+            </PageHeaderBar>
+
+            <div className={'pt-lg pb-x1'}>
+                {loading ? (
+                    <div className={'flex flex-col gap-sm'}>
+                        {Array.from({length: 6}, (_, index) => <SkeletonSquare key={index} width={'100%'} height={84}/>)}
+                    </div>
+                ) : filtered.length === 0 ? (
+                    <EmptyState
+                        title={trainings.length === 0 ? 'Todavía no tenés entrenamientos' : 'Ningún entrenamiento coincide'}
+                        description={trainings.length === 0 ? 'Elegí una rutina y empezá a registrar tus series.' : 'Probá con otra búsqueda.'}
+                        action={trainings.length === 0
+                            ? <Button intent={'brand'} onClick={() => navigate('/entrenamientos/nuevo')}>Nuevo entrenamiento</Button>
+                            : undefined}/>
+                ) : (
+                    <div className={'flex items-start gap-xlg'}>
+                        <div className={'flex min-w-0 flex-1 flex-col gap-sm'}>
+                            {visible.map(training => (
+                                <TrainingListItem key={training._id}
+                                                  training={training}
+                                                  selected={!isMobile && training._id === selected?._id}
+                                                  onSelect={isMobile ? undefined : () => setSelectedId(training._id)}/>
+                            ))}
+                            {remaining > 0 && (
+                                <div className={'flex justify-center pt-sm'}>
+                                    <Button variant={'ghost'} size={'sm'} onClick={() => setVisibleCount(count => count + PAGE_SIZE)}>
+                                        Ver {Math.min(remaining, PAGE_SIZE)} más
+                                    </Button>
+                                </div>
+                            )}
+                        </div>
+                        {!isMobile && selected && (
+                            <div className={'sticky top-lg min-w-0 flex-[1.7] overflow-hidden rounded-xl border border-line-muted shadow-sm'}>
+                                <TrainingDetailsView key={selected._id} training={selected} embedded/>
+                            </div>
+                        )}
+                    </div>
+                )}
+            </div>
+
+            {isMobile && (
+                <Fab floating icon={<FontAwesomeIcon icon={faPlus}/>} aria-label={'Nuevo entrenamiento'} onClick={() => navigate('/entrenamientos/nuevo')}/>
+            )}
+        </PageContainer>
+    );
 };

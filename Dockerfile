@@ -1,6 +1,7 @@
 
 # Stage 1: Build
-FROM node:18-alpine AS builder
+# Vite 8 necesita Node 20.19+ (el build del cliente falla con Node 18).
+FROM node:22-alpine AS builder
 
 RUN apk add --no-cache git
 
@@ -29,7 +30,7 @@ RUN npm ci
 RUN npm run build
 
 # Stage 2: Production
-FROM node:18-alpine AS production
+FROM node:22-alpine AS production
 
 WORKDIR /app
 

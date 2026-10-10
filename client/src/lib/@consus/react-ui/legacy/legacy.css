@@ -1,0 +1,179 @@
+/* Estilos de los componentes que @consus/react-ui 5.0.8 sacó de su
+   `components.css` y que stockear sigue usando desde `./index.ts`. */
+@layer components {
+    .consus-actions-panel-container {
+        display: flex;
+        place-content: center;
+        gap: var(--consus-space-2);
+
+        * {
+            padding: 0 !important;
+        }
+    }
+
+    .consus-card-footer-container {
+        display: flex;
+        gap: var(--consus-space-2);
+        padding: var(--consus-space-2) var(--consus-space-5);
+        background-color: var(--consus-bg-surface-sunken);
+        border-top: 1px solid var(--consus-border-default);
+    }
+
+    .consus-card-footer-buttons-container {
+        margin-left: auto;
+        display: flex;
+        gap: var(--consus-space-2);
+        align-items: center;
+    }
+
+    .consus-option-image-card-styled-grid-container {
+        place-items: center;
+        grid-template-rows: 1fr auto;
+        height: 100%;
+    }
+}
+
+/* Selectores que usa @consus/react-forms (ver ./selectors.tsx). */
+@layer components {
+  .consus-check-options-selector {
+    display: flex;
+    gap: var(--consus-space-2);
+    flex-wrap: wrap;
+
+    .checkbox {
+      color: black;
+      display: inline-flex;
+      border: 1px solid var(--consus-border-default);
+      border-radius: 6px;
+      /* 10.5px / 10px no están en la escala: sostienen el alto de 40px del campo. */
+      padding: 10.5px var(--consus-space-5) 10.5px 10px;
+
+      &:focus {
+        border-color: var(--consus-bg-brand-solid);
+      }
+
+      @media (max-width: 48rem) {
+        width: 100%;
+      }
+    }
+  }
+  .consus-option-selector-container {
+    display: flex;
+    gap: var(--consus-space-2);
+    height: fit-content;
+    flex-direction: row;
+  }
+  .consus-radio-button-group-container {
+    display: flex;
+    gap: var(--consus-space-3);
+    flex-wrap: wrap;
+  
+    /*
+     * Acá queda solo el layout. El marco de cada opción lo pone la variante
+     * `bordered` del propio `RadioButton` — antes vivía en este contenedor, con
+     * lo que un radio suelto no tenía forma de llevarlo, y el `color: black`
+     * hardcodeado se leía negro sobre negro en dark.
+     */
+    .radio-container {
+      @media (max-width: 48rem) {
+        width: 100%;
+      }
+    }
+  }
+  .consus-radio-button-styled-button-wrapper {
+    gap: var(--consus-space-2);
+  
+    &.radio {
+      font-size: var(--consus-text-sm);
+      display: flex;
+      align-items: center;
+      position: relative;
+  
+      .box {
+        border-radius: 12px;
+        box-shadow: 0 0 0 1px var(--consus-field-border);
+        border: 2px solid white;
+        position: relative;
+        width: 12px;
+        height: 12px;
+        background-color: white;
+        flex-shrink: 0;
+      }
+  
+      &.checked .box {
+        background-color: var(--consus-bg-brand-solid);
+      }
+  
+      .icon {
+        border-radius: 0.5px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 6px;
+        height: 6px;
+        cursor: pointer;
+  
+        path {
+          fill: var(--consus-bg-brand-solid);
+        }
+      }
+  
+      &.disabled .icon {
+        cursor: default;
+
+        path {
+          fill: var(--consus-bg-brand-solid);
+        }
+      }
+    }
+  }
+}
+
+@layer utilities {
+  /*
+   * El marco convierte a la píldora entera en el target, en vez del punto de
+   * 12px. La selección se marca en el marco ADEMÁS del punto: si el único cambio
+   * fuera el punto, la variante no aportaría nada sobre `plain`.
+   */
+  .consus-radio-button-styled-button-wrapper.radio.bordered {
+    color: var(--consus-fg-default);
+    border: 1px solid var(--consus-border-default);
+    border-radius: var(--consus-radius-md);
+    /* 6.5px queda fuera de la escala a propósito: iguala el alto del radio suelto. */
+    padding: 6.5px var(--consus-space-5) 6.5px var(--consus-space-3);
+    transition:
+      background-color var(--consus-dur-fast),
+      border-color var(--consus-dur-fast),
+      color var(--consus-dur-fast);
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered:hover:not(.disabled) {
+    background-color: var(--consus-bg-neutral-plain-hover);
+  }
+
+  /*
+   * `focus-visible` y no `focus`: el anillo tiene que aparecer cuando se navega
+   * por teclado, no en cada click del mouse.
+   */
+  .consus-radio-button-styled-button-wrapper.radio.bordered:focus-visible:not(.disabled) {
+    border-color: var(--consus-bg-brand-solid);
+    outline: 2px solid var(--consus-border-brand);
+    outline-offset: 1px;
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.checked:not(.disabled) {
+    border-color: var(--consus-bg-brand-solid);
+    background-color: var(--consus-bg-brand-soft);
+    color: var(--consus-fg-brand);
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled {
+    background-color: var(--consus-bg-disabled);
+    color: var(--consus-fg-disabled);
+    cursor: default;
+  }
+
+  .consus-radio-button-styled-button-wrapper.radio.bordered.disabled:not(.checked) .box {
+    background-color: var(--consus-bg-disabled);
+  }
+}

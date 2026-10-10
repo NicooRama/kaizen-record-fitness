@@ -1,3 +1,3 @@
 export const messages = {
-    defaultError: 'Ha ocurrido un error inesperado'
+    defaultError: 'Ha ocurrido un error inesperado',
 }

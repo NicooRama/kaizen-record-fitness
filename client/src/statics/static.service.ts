@@ -1,18 +1,14 @@
 import {apiAxiosInstance} from "../core/axios";
-import {Static} from "./static.interfaces";
+import {Static} from "./static.interface";
 
+const baseUrl = '/statics';
 
 export const StaticService = {
-    delete: (id: string) => apiAxiosInstance.delete(`/statics/${id}`),
-    update: (staticc: Static) => apiAxiosInstance.patch(`/statics/${staticc._id}`, staticc),
-    create: (staticc: Static) => apiAxiosInstance.post(`/statics`, staticc),
-    find: (id: string, params = {}) => apiAxiosInstance.get(`/statics/${id}`, {params}),
-    all: async (params: any = {}) => {
-        try {
-            const response = await apiAxiosInstance.get(`/statics`, {params});
-            return response.data;
-        } catch (e) {
-            throw e;
-        }
+    all: async (params: Record<string, unknown> = {}): Promise<Static[]> => {
+        const response = await apiAxiosInstance.get(baseUrl, {params});
+        return response.data || [];
     },
+    create: (staticc: Static) => apiAxiosInstance.post(baseUrl, staticc),
+    update: (staticc: Static) => apiAxiosInstance.patch(`${baseUrl}/${staticc._id}`, staticc),
+    delete: (id: string) => apiAxiosInstance.delete(`${baseUrl}/${id}`),
 }

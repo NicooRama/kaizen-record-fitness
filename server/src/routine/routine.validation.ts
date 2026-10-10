@@ -9,10 +9,13 @@ import {staticValidationSchema} from "../static/static.validation";
 export const checkRoutineExists = checkExistsInUserOrSystem(RoutineModel, 'name');
 export const checkSystemRoutineExists = checkExistsInSystem(RoutineModel, 'name');
 
+export const exerciseUnits = ['reps', 'seconds', 'minutes'];
+
 export const exerciseSetSchema = Joi.object({
     _id: Joi.string(),
     quantity: Joi.string().max(10),
     type: Joi.string().valid('time', 'quantity', 'min-max', 'failure'),
+    weight: Joi.number().min(0).allow(null),
 })
 
 export const routineExerciseSchema = Joi.object({
@@ -20,6 +23,8 @@ export const routineExerciseSchema = Joi.object({
     base: exerciseValidationSchema(true),
     sets: Joi.array().items(exerciseSetSchema),
     description: Joi.string().allow('').max(1000),
+    unit: Joi.string().valid(...exerciseUnits),
+    tempo: Joi.string().allow('').max(20),
 })
 
 export const exerciseGroupSchema = Joi.object({
@@ -41,6 +46,8 @@ export const routineDaySchema = Joi.object({
     }),
     serieType: Joi.string().valid('conventional', 'rounds'),
     roundsQuantity: Joi.number(),
+    restBetweenExercises: Joi.number().min(0).allow(null),
+    restBetweenRounds: Joi.number().min(0).allow(null),
 });
 
 const requiredFields = ['name', 'type', 'days'];

@@ -1,244 +1,99 @@
-
-import styled from 'styled-components';
-import {Link, useParams} from "react-router-dom";
-import {useSelectedRoutine} from "./routine.hooks";
+import {useState} from "react";
+import {useNavigate, useParams} from "react-router-dom";
 import {
-    Card,
-    Container,
+    Button,
     Description,
-    Divider,
-    EditButton,
-    mobileMediaQuery,
+    EmptyState,
+    Heading,
+    PageContainer,
+    PageHeaderBar,
+    SkeletonSquare,
+    SkeletonText,
     Text,
-    VerticalDivider
 } from "@consus/react-ui";
-import {MainTag} from "../exercises/components/MainTag";
-import {SecondaryTag} from "../exercises/components/SecondaryTag";
-import {ExerciseGroupType, renderExerciseGroupType, renderType} from "./routine.utils";
-import {RoutineDay} from './routine.interface';
-import {DayHeader} from "./components/details/DayHeader";
-import {toName} from "../statics/static.utils";
-import {PrincipalDivider} from "./components/details/PrincipalDivider";
-import {Sets} from "./components/Sets";
-import {ExerciseMedia} from "../exercises/components/ExerciseMedia";
-import { RoutineDetailsHeader } from './components/RoutineDetailsPage/RoutineDetailsHeader';
-import {RoutineDetailsTags} from "./components/RoutineDetailsPage/RoutineDetailsTags";
-import { RoutineDetailsContent } from './components/RoutineDetailsPage/RoutineDetailsContent';
-import {RoutineDetailsPageSkeleton} from "./components/RoutineDetailsPage/RoutineDetailsPageSkeleton";
+import {useDuplicateRoutine, useRoutine} from "./routine.hooks";
+import {BackLink} from "../shared/components/BackLink";
+import {dayExercises, dayName, dayTitle, routineSummary} from "./routine.utils";
+import {DayTabs} from "../shared/components/DayTabs";
+import {RoutineBadges} from "./components/RoutineBadges";
+import {RoutineDayView} from "./components/RoutineDayView/RoutineDayView";
+import {PageTitle} from "../shared/components/PageTitle";
 
-const DaysContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.sm}px;
-  flex-direction: column;
-`
+const hasText = (html?: string) => !!html && html.replace(/<[^>]*>/g, '').trim().length > 0;
 
-const DayContainer = styled(Card)`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-`
+/** Detalle de rutina (diseño 3a): una pestaña por día. */
+export const RoutineDetailsPage = () => {
+    const {id} = useParams();
+    const navigate = useNavigate();
+    const [routine, loading] = useRoutine(id);
+    const [duplicate, duplicating] = useDuplicateRoutine();
+    const [activeDay, setActiveDay] = useState(0);
 
-const ExerciseGroupsContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: row;
-  flex-wrap: wrap;
-`
-
-const ExerciseGroupContainer = styled.div<{ type: ExerciseGroupType }>`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.sm}px;
-  flex-direction: row;
-  padding: ${({theme}: any) => theme.spacing.sm}px;
-  border: ${({theme}: any) => theme.border};
-  border-radius: ${({theme}: any) => theme.borderRadius}px;
-  position: relative;
-  width: fit-content;
-  
-  ${mobileMediaQuery} {
-      width: fill-available;
-    flex-direction: column;
-  }
-`
-
-const BorderTitle = styled(Text)`
-  position: absolute;
-  background-color: white;
-  top: -6px;
-`
-
-
-const maxImageHeight = '350px';
-
-const ExerciseContent = styled.div`
-  display: grid;
-  grid-template-rows: ${maxImageHeight} auto 1fr;
-  grid-gap: ${({theme}: any) => theme.spacing.sm}px;
-
-  iframe{
-    max-height: ${maxImageHeight};
-  }
-  
-  img {
-    min-height: auto;
-    width: auto !important;
-    max-height: ${maxImageHeight};
-    min-width: auto;
-  }
-  
-  .exercise-image {
-    min-height: auto;
-    width: auto;
-    max-height: ${maxImageHeight};
-    min-width: auto;
-  }
-
-  .exercise-media {
-    .exercise-image {
-      img {
-        max-height: ${maxImageHeight};
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        min-width: auto;
-      }
-    }
-  }
-
-  ${mobileMediaQuery} {
-    grid-template-columns: 1fr;
-  }
-`
-
-export const ExerciseGroupDivider = styled(VerticalDivider)`
-  margin-top: -${({theme}: any) => theme.spacing.sm}px;
-  margin-bottom: -${({theme}: any) => theme.spacing.sm}px;
-  
-    ${mobileMediaQuery} {
-      width: calc(100% + ${({theme}: any) => theme.spacing.sm*2}px);
-      border-bottom: ${({theme}: any) => theme.border};
-      margin-top: 0;
-      margin-bottom: 0;
-      margin-left: -${({theme}: any) => theme.spacing.sm}px;
-      margin-right: -${({theme}: any) => theme.spacing.sm}px;
-    }
-`
-
-export const ExerciseContainer = styled.div`
-  display: flex;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  flex-direction: column;
-  width: 300px;
-  
-  ${mobileMediaQuery} {
-      width: fill-available;
-  }
-  
-  a {
-    text-decoration: none;
-  }
-`
-
-const RequiredEquipments = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: ${({theme}: any) => theme.spacing.xs}px;
-  align-items: baseline;
-`
-
-
-interface Props {
-}
-
-export const RoutineDetailsPage = ({}: Props) => {
-    const {id} = useParams<{ id: string }>();
-    const [routine, loading] = useSelectedRoutine(id);
-
-    if (loading) return <RoutineDetailsPageSkeleton />;
-    if (!routine) return <div></div>;
-
-    return (<Container>
-        <RoutineDetailsContent>
-            <RoutineDetailsHeader>
-                <div>
-                    <Text size={'sm'} weight={'semiBold'}>{routine.name}</Text>
-                    <RoutineDetailsTags>
-                        <MainTag>
-                            {routine.goal}
-                        </MainTag>
-                        <SecondaryTag>
-                            {renderType(routine.type)}
-                        </SecondaryTag>
-                    </RoutineDetailsTags>
+    if (loading) {
+        return (
+            <PageContainer>
+                <div className={'mx-auto flex w-full max-w-[1080px] flex-col gap-lg py-xlg'}>
+                    <SkeletonText size={'xlg'} width={'40%'}/>
+                    <SkeletonSquare width={'100%'} height={44}/>
+                    <SkeletonSquare width={'100%'} height={320}/>
                 </div>
-                <Link to={`/rutinas/${routine._id}/editar`}>
-                    <EditButton onClick={() => {}} circle variant={'secondary'}/>
-                </Link>
-            </RoutineDetailsHeader>
-            <Divider />
-            {
-                routine.description && <Card>
-                    <Description content={routine.description}/>
-                </Card>
-            }
-            <DaysContainer>
-                {
-                    routine.days.map((day: RoutineDay, index: number) => <DayContainer key={`days${index}`}>
-                        <DayHeader day={day} index={index}/>
-                        <PrincipalDivider/>
-                        {
-                            day.requiredEquipments?.length > 0 && <RequiredEquipments>
-                                <Text size={'xs'}>Vas a necesitar:</Text>
-                                <RoutineDetailsTags>
-                                    {
-                                        day.requiredEquipments.sort((a, b) => a.name.localeCompare(b.name))
-                                            .map((requiredEquipment, requiredIndex) => <SecondaryTag key={`day${index}equipment${requiredIndex}`}>{toName(requiredEquipment)}</SecondaryTag>)
-                                    }
-                                </RoutineDetailsTags>
-                            </RequiredEquipments>
-                        }
-                        {day.description && <Text size={'sm'}>{day.description}</Text>}
-                        {
-                            day.rest?.time && <Text size={'sm'}>
-                                Descansa {day.rest.time} segundos {day.rest.description?.toLowerCase()}
-                            </Text>
-                        }
-                        <Divider />
-                        <ExerciseGroupsContainer>
-                            {
-                                day.exerciseGroups.map((exerciseGroup) => (
-                                    <ExerciseGroupContainer type={exerciseGroup.type as ExerciseGroupType}>
-                                        <BorderTitle
-                                            size={'xxs'}>{renderExerciseGroupType(exerciseGroup.type)}</BorderTitle>
-                                        {exerciseGroup.exercises.map((routineExercise, routineExerciseIndex) => (
-                                            <>
-                                                <ExerciseContainer>
-                                                    <Link to={`/ejercicios/${routineExercise.base._id}`}>
-                                                        <Text size={'sm'} weight={'semiBold'}> {routineExercise.base.name} </Text>
-                                                    </Link>
-                                                    <ExerciseContent>
-                                                        <ExerciseMedia exercise={routineExercise.base} />
-                                                        <Divider />
-                                                        <div>
-                                                            <Sets sets={routineExercise.sets} size={'sm'}/>
-                                                            <Text size={'xs'}>
-                                                                {routineExercise.description}
-                                                            </Text>
-                                                        </div>
-                                                    </ExerciseContent>
-                                                </ExerciseContainer>
-                                                {
-                                                    routineExerciseIndex !== exerciseGroup.exercises.length - 1 && <ExerciseGroupDivider />
-                                                }
-                                            </>
-                                        ))}
-                                    </ExerciseGroupContainer>
-                                ))
-                            }
-                        </ExerciseGroupsContainer>
-                    </DayContainer>)
-                }
-            </DaysContainer>
-        </RoutineDetailsContent>
-    </Container>)
+            </PageContainer>
+        );
+    }
+
+    if (!routine) {
+        return (
+            <PageContainer className={'py-xlg'}>
+                <BackLink to={'/rutinas'}>Rutinas</BackLink>
+                <EmptyState title={'No encontramos la rutina'} description={'Puede que se haya eliminado.'}/>
+            </PageContainer>
+        );
+    }
+
+    const day = routine.days[Math.min(activeDay, routine.days.length - 1)];
+
+    return (
+        <PageContainer rhythm={'none'}>
+            <PageTitle title={routine.name}/>
+            <PageHeaderBar sticky={'never'}>
+                <div className={'mx-auto flex w-full max-w-[1080px] flex-col gap-md'}>
+                    <BackLink to={'/rutinas'}>Rutinas</BackLink>
+                    <div className={'flex flex-wrap items-start justify-between gap-md'}>
+                        <div className={'flex flex-col gap-sm'}>
+                            <Heading level={1} size={'xlg'}>{routine.name}</Heading>
+                            <div className={'flex flex-wrap items-center gap-sm'}>
+                                <RoutineBadges routine={routine}/>
+                                <Text tag={'span'} size={'xs'} color={'muted'}>{routineSummary(routine)}</Text>
+                            </div>
+                        </div>
+                        <div className={'flex gap-sm'}>
+                            <Button variant={'outline'} intent={'neutral'} size={'sm'} loading={duplicating} onClick={() => duplicate(routine)}>Duplicar</Button>
+                            <Button intent={'brand'} size={'sm'} onClick={() => navigate(`/rutinas/${routine._id}/editar`)}>Editar</Button>
+                        </div>
+                    </div>
+                    {hasText(routine.description) && (
+                        <Description content={routine.description as string} className={'max-w-[680px] text-sm text-fg-muted'}/>
+                    )}
+                    {routine.days.length > 0 && (
+                        <DayTabs label={'Días'}
+                                 background={'surface'}
+                                 value={day._id || String(activeDay)}
+                                 onChange={value => setActiveDay(routine.days.findIndex((item, index) => (item._id || String(index)) === value))}
+                                 tabs={routine.days.map((item, index) => ({
+                                     id: item._id || String(index),
+                                     label: `Día ${index + 1}`,
+                                     title: dayName(item) || undefined,
+                                     count: dayExercises(item).length,
+                                 }))}/>
+                    )}
+                </div>
+            </PageHeaderBar>
+
+            <div className={'mx-auto w-full max-w-[1080px] pt-lg pb-x1'}>
+                {day
+                    ? <RoutineDayView day={day} title={dayTitle(day, routine.days.indexOf(day))}/>
+                    : <EmptyState title={'La rutina no tiene días'}/>}
+            </div>
+        </PageContainer>
+    );
 };

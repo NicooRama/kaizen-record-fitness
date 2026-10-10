@@ -1,52 +1,27 @@
 import {apiAxiosInstance} from "../core/axios";
-import {Training, TrainingExerciseHistory} from "./training.interface";
-import {NotifierService} from "../shared/notifier/notifier.service";
-import {TrainingMessages} from "./training.messages";
-import {AxiosResponse} from "axios";
+import {Training, TrainingDay, TrainingExerciseHistory} from "./training.interface";
+
+const baseUrl = '/trainings';
 
 export const TrainingService = {
-    delete: (id: string) => apiAxiosInstance.delete(`/trainings/${id}`),
-    update: (training: Training) => apiAxiosInstance.patch(`/trainings/${training._id}`, training),
-    create: (training: Training) => apiAxiosInstance.post(`/trainings`, training),
-    find: async (id: string, params = {}) => {
-        try {
-            const response = await apiAxiosInstance.get(`/trainings/${id}`, {params})
-            return response.data;
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(TrainingMessages.LOAD_ERROR)
-        }
+    /** Los entrenamientos del usuario, los más recientes primero. Son pocas decenas: se traen todos. */
+    all: async (): Promise<Training[]> => {
+        const response = await apiAxiosInstance.get(baseUrl, {params: {sort: '-updatedAt'}});
+        return response.data || [];
     },
-    exerciseHistory: async (baseId: string): Promise<TrainingExerciseHistory> => {
-        const response: AxiosResponse<TrainingExerciseHistory> = await apiAxiosInstance.get(`/trainings/exercises/${baseId}`)
+    find: async (id: string): Promise<Training> => {
+        const response = await apiAxiosInstance.get(`${baseUrl}/${id}`);
         return response.data;
     },
-    all: async (params: any = {}) => {
-        try {
-            const response = await apiAxiosInstance.get(`/trainings`, {params});
-            return response.data;
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(TrainingMessages.LOAD_LIST_ERROR);
-        }
-        return [];
-    },
-    allPaginated: async (pageNumber: number, queryParams: any = {}): Promise<{items: Training[], prevPage?: number, nextPage?: number}> => {
-        const limit = 12;
-        const offset = (pageNumber - 1) * limit;
-        try {
-            const response = await apiAxiosInstance.get(`/trainings`, {params: {...queryParams, offset, limit}});
-            const totalCount = Number(response.headers['x-total-count']);
-            const hasNextPage = (pageNumber * limit) < totalCount;
-            return {
-                items: response.data,
-                prevPage: pageNumber !== 1 ? pageNumber - 1 : undefined,
-                nextPage: hasNextPage ? pageNumber + 1 : undefined,
-            }
-        } catch (e) {
-            console.log(e);
-            NotifierService.showError(TrainingMessages.LOAD_LIST_ERROR);
-            throw e;
-        }
+    create: (training: Training) => apiAxiosInstance.post<{ data: Training }>(baseUrl, training),
+    update: (training: Training) => apiAxiosInstance.patch<{ data: Training }>(`${baseUrl}/${training._id}`, training),
+    /** Guarda un solo día (el autoguardado del registro). */
+    updateDay: (trainingId: string, dayIndex: number, day: TrainingDay, config?: { timeout?: number }) =>
+        apiAxiosInstance.patch<{ data: TrainingDay }>(`${baseUrl}/${trainingId}/days/${dayIndex}`, day, config),
+    delete: (id: string) => apiAxiosInstance.delete(`${baseUrl}/${id}`),
+    /** Cada vez que se registró el ejercicio (o una copia propia de él), de la más vieja a la más nueva. */
+    exerciseHistory: async (exerciseId: string): Promise<TrainingExerciseHistory | null> => {
+        const response = await apiAxiosInstance.get(`${baseUrl}/exercises/${exerciseId}`);
+        return response.data || null;
     },
 }

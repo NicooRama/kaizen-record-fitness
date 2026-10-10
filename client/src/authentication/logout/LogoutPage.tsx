@@ -1,13 +1,13 @@
-
-
-import { useEffect } from "react";
-import { logout } from "../authentication.actions";
+import {useEffect} from "react";
+import {Loader} from "@consus/react-ui";
+import {logout} from "../authentication.actions";
+import {clearQueryCache} from "../../core/queryClient";
 
 export const LogoutPage = () => {
     useEffect(() => {
-        logout();
+        // También lo guardado en el dispositivo: el próximo que entre no ve lo del anterior.
+        clearQueryCache().catch(() => undefined).finally(logout);
     }, []);
 
-    return (<div>
-    </div>)
+    return <Loader center={true}/>;
 };

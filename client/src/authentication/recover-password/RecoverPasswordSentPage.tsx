@@ -1,10 +1,13 @@
-
 import {RecoverPasswordEmailSentPage} from "@consus/react-forms";
-import {LocationDescriptorObject} from "history";
 import {useLocation} from "react-router-dom";
+import {AuthLayout} from "../AuthLayout";
+import {PageTitle} from "../../shared/components/PageTitle";
 
 export const RecoverPasswordSentPage = () => {
-    const location: LocationDescriptorObject<{ message: string }> = useLocation();
+    const location = useLocation();
 
-    return <RecoverPasswordEmailSentPage message={location?.state?.message as string}/>
+    return (<AuthLayout>
+        <PageTitle title={'Recuperar contraseña'}/>
+        <RecoverPasswordEmailSentPage message={(location.state as any)?.message as string}/>
+    </AuthLayout>)
 };

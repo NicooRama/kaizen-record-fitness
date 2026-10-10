@@ -1,15 +1,20 @@
-import {GuardedRoute} from "../shared/components/router/GuardedRoute";
-import {RoutinePage} from "./RoutinePage";
-import {FormMode, RoutineFormPage} from "./RoutineFormPage";
-import { RoutineDetailsPage } from "./RoutineDetailsPage";
+import {Route} from "react-router-dom";
+import {RequireAuth} from "../shared/components/router/RequireAuth";
+import {lazyPage} from "../shared/lazyPage";
 
-export const routineRoutes = (isLoggedIn: boolean) => {
+const RoutinePage = lazyPage(() => import("./RoutinePage"), 'RoutinePage');
+const RoutineDetailsPage = lazyPage(() => import("./RoutineDetailsPage"), 'RoutineDetailsPage');
+const RoutineFormPage = lazyPage(() => import("./RoutineFormPage"), 'RoutineFormPage');
+
+const baseUrl = '/rutinas';
+
+export const routineRoutes = () => {
+    const key = (index: number) => `RoutineRoute-${index}`;
+
     return ([
-        <GuardedRoute exact path="/rutinas" isLoggedIn={isLoggedIn} component={RoutinePage} />,
-        <GuardedRoute exact path="/rutinas/nuevo" isLoggedIn={isLoggedIn} component={RoutineFormPage} componentProps={{mode: FormMode.CREATE}}/>,
-        <GuardedRoute exact path="/rutinas/:id" isLoggedIn={isLoggedIn} component={RoutinePage} />,
-        <GuardedRoute exact path="/rutinas/:id/editar" isLoggedIn={isLoggedIn} component={RoutineFormPage} componentProps={{mode: FormMode.EDIT}} />,
-        <GuardedRoute exact path="/rutinas/:id/copiar" isLoggedIn={isLoggedIn} component={RoutineFormPage} componentProps={{mode: FormMode.COPY}} />,
-        <GuardedRoute exact path="/rutinas/:id/detalle" isLoggedIn={isLoggedIn} component={RoutineDetailsPage} />,
-    ])
+        <Route key={key(1)} path={baseUrl} element={<RequireAuth><RoutinePage/></RequireAuth>}/>,
+        <Route key={key(2)} path={`${baseUrl}/nueva`} element={<RequireAuth><RoutineFormPage/></RequireAuth>}/>,
+        <Route key={key(3)} path={`${baseUrl}/:id/editar`} element={<RequireAuth><RoutineFormPage editMode/></RequireAuth>}/>,
+        <Route key={key(4)} path={`${baseUrl}/:id`} element={<RequireAuth><RoutineDetailsPage/></RequireAuth>}/>,
+    ]);
 }

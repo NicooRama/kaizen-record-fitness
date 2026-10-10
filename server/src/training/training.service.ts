@@ -32,7 +32,9 @@ const findTrainingExerciseHistory = async (userId: string, baseId: string): Prom
         },
         {
             $addFields: {
-                "days.exerciseGroups.exercises.dayId": "$days._id"
+                "days.exerciseGroups.exercises.dayId": "$days._id",
+                // La fecha en que se registró el día; es la que tiene que mostrar el historial.
+                "days.exerciseGroups.exercises.dayDate": "$days.date"
             }
         },
         {

@@ -1,157 +1,111 @@
-import styled from 'styled-components';
-import {Stepper} from '../../../shared/lib/@consus/react-ui/Stepper/Stepper';
-import {Form, Formik} from 'formik';
-import {basicDataValidationSchema, RoutineBasicDataForm} from "./RoutineBasicDataForm";
-import {NavigationPanel} from "../../../shared/lib/@consus/react-ui/NavigationPanel/NavigationPanel";
-import {useSaveRoutine, useUpdateRoutine} from "../../routine.hooks";
-import {Routine} from '../../routine.interface';
-import {useSteps} from '../../../shared/lib/@consus/react-forms/useSteps';
-import {daysValidationSchema, RoutineDaysForm} from "./RoutineDaysForm";
-import {useInfiniteExercises} from "../../../exercises/exercise.hooks";
-import {useStatics} from "../../../statics/static.hooks";
-import {RoutineFormSkeleton} from './RoutineFormSkeleton';
-import {FormMode} from "../../RoutineFormPage";
-
-const Container = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: ${({theme}: any) => theme.spacing.md}px;
-`
+import {useState} from "react";
+import {Controller, useForm, useWatch} from "react-hook-form";
+import {useNavigate} from "react-router-dom";
+import {Button, Heading, PageHeaderBar, StepsProgress, StickyActionBar, Text} from "@consus/react-ui";
+import {Routine} from "../../routine.interface";
+import {emptyRoutine, routineIssues, toFormRoutine} from "../../routineForm.utils";
+import {Exercise} from "../../../exercises/exercise.interface";
+import {BackLink} from "../../../shared/components/BackLink";
+import {NotifierService} from "../../../shared/notifier.service";
+import {RoutineBasicDataStep} from "./RoutineBasicDataStep";
+import {normalizeGoal} from "../../routine.utils";
+import {RoutineDaysStep} from "./RoutineDaysStep";
+import {useIsMobile} from "../../../shared/hooks/useIsMobile";
 
 interface Props {
     routine?: Routine;
-    mode?: FormMode;
-    loading: boolean;
+    exercises: Exercise[];
+    onSubmit: (routine: Routine) => Promise<unknown>;
+    saving: boolean;
 }
 
-const initialValues = (routine?: Routine) => {
-    if (!routine) {
-        return {
-            name: '',
-            goal: '',
-            description: '',
-            type: '',
-            days: [],
+type Step = 'basic' | 'days';
+
+/**
+ * Crear / editar rutina en dos pasos: datos básicos y días con sus ejercicios.
+ * Es un solo formulario: volver al paso 1 no pierde lo cargado en el 2.
+ */
+export const RoutineForm = ({routine, exercises, onSubmit, saving}: Props) => {
+    const navigate = useNavigate();
+    const isMobile = useIsMobile();
+    const [step, setStep] = useState<Step>('basic');
+    const [activeDay, setActiveDay] = useState(0);
+    const [showErrors, setShowErrors] = useState(false);
+
+    const {control, handleSubmit, trigger, formState: {errors}} = useForm<Routine>({
+        defaultValues: routine ? toFormRoutine(routine) : emptyRoutine(),
+    });
+    const values = useWatch({control}) as Routine;
+    const issues = routineIssues(values);
+
+    const progress = [
+        {id: 'basic', label: 'Datos básicos', done: !!values.name?.trim()},
+        {id: 'days', label: isMobile ? '2' : 'Días y ejercicios', done: issues.length === 0},
+    ];
+
+    const goToDays = async () => {
+        if (await trigger('name')) {
+            setStep('days');
+            window.scrollTo({top: 0});
         }
-    }
+    };
 
-    return {...routine};
-}
-
-export const RoutineForm = ({
-                                routine,
-                                mode,
-                                loading
-                            }: Props) => {
-
-    const [saveRoutine] = useSaveRoutine();
-    const [updateRoutine] = useUpdateRoutine();
-    const [exercises] = useInfiniteExercises();
-
-    const {
-        modalities,
-        groups,
-        actions,
-        equipments,
-        muscles,
-        secondaryMuscles,
-    } = useStatics();
-
-    const stepInitialStatus = mode !== FormMode.CREATE ? 'completed' : 'uncompleted';
-
-    const {
-        steps,
-        activeStep,
-        goNext,
-        goBack,
-        isFirstStep,
-        isLastStep,
-        stepsCount,
-        setActiveStep
-    } = useSteps([
-        {
-            title: 'Datos básicos',
-            status: stepInitialStatus,
-        },
-        {
-            title: 'Días',
-            status: stepInitialStatus,
-        },
-    ], 1)
-
-
-    const getStepInfo = (activeStep: number) => {
-        switch (activeStep) {
-            case 1:
-                return {
-                    step: <RoutineBasicDataForm/>,
-                    validationSchema: basicDataValidationSchema
-                };
-            case 2:
-                return {
-                    step: <RoutineDaysForm exercises={exercises}
-                                           groups={groups}
-                                           actions={actions}
-                                           equipments={equipments}
-                                           modalities={modalities}
-                                           muscles={muscles}
-                                           secondaryMuscles={secondaryMuscles}
-                    />,
-                    validationSchema: daysValidationSchema,
-                }
-            default:
-                return {
-                    step: <div></div>,
-                    validationSchema: {},
-                }
+    const submit = handleSubmit(async data => {
+        const dataIssues = routineIssues(data);
+        if (dataIssues.length > 0) {
+            setShowErrors(true);
+            setStep('days');
+            setActiveDay(dataIssues[0].dayIndex);
+            NotifierService.showError(dataIssues[0].message);
+            return;
         }
-    }
+        await onSubmit({...data, goal: normalizeGoal(data.goal)});
+    }, () => setStep('basic'));
 
-    const {step, validationSchema} = getStepInfo(activeStep);
+    const cancel = () => navigate(routine?._id ? `/rutinas/${routine._id}` : '/rutinas');
+    const title = step === 'days' && values.name?.trim() ? values.name : routine ? `Editar ${routine.name}` : 'Nueva rutina';
+    const maxWidth = step === 'basic' ? 'max-w-[820px]' : 'max-w-[1180px]';
 
+    return (
+        <form onSubmit={submit} noValidate className={'flex flex-1 flex-col'}>
+            <PageHeaderBar sticky={'never'}>
+                <div className={`mx-auto flex w-full ${maxWidth} flex-col gap-md`}>
+                    <BackLink to={'/rutinas'}>Rutinas</BackLink>
+                    <div className={'flex flex-wrap items-center justify-between gap-md'}>
+                        <Heading level={1} size={'lg'}>{title}</Heading>
+                        <Text tag={'span'} size={'xs'} color={'subtle'}>Paso {step === 'basic' ? 1 : 2} de 2</Text>
+                    </div>
+                    <StepsProgress label={'Progreso del formulario'} steps={progress}/>
+                </div>
+            </PageHeaderBar>
 
-    const handleSubmit = async (values: any, {setTouched, setSubmitting}: any) => {
-        if (isLastStep) {
-            if (mode === FormMode.EDIT && values.userId) {
-                await updateRoutine(values);
-            } else { //create mode
-                await saveRoutine({...values, _id: undefined});
-            }
+            <div className={`mx-auto w-full ${maxWidth} flex-1 pt-lg pb-x1`}>
+                {step === 'basic'
+                    ? <RoutineBasicDataStep control={control} errors={errors}/>
+                    : <Controller name={'days'} control={control} render={({field}) => (
+                        <RoutineDaysStep days={field.value} onChange={field.onChange} exercises={exercises}
+                                         activeDay={activeDay} onActiveDayChange={setActiveDay} showErrors={showErrors}/>
+                    )}/>}
+            </div>
 
-        } else {
-            goNext();
-            setTouched({});
-            setSubmitting(false);
-        }
-    }
-
-    return (<Container>
-        <Formik initialValues={initialValues(routine)}
-                onSubmit={handleSubmit}
-                validationSchema={validationSchema}
-                validateOnChange={false}
-                enableReinitialize={true}
-        >
-            {({isSubmitting}) => (
-                <Container>
-                    <Stepper steps={steps} activeStep={activeStep} onClick={setActiveStep}/>
-                    {
-                        //@ts-ignore
-                        loading ? <RoutineFormSkeleton/> : <Form>
-                            <Container>
-                                {step}
-                                <NavigationPanel showPrev={isFirstStep}
-                                                 actualStep={activeStep}
-                                                 totalSteps={stepsCount}
-                                                 isSubmitting={isSubmitting}
-                                                 onBack={goBack}
-                                                 nextText={isLastStep ? 'Guardar' : 'Siguiente'}
-                                />
-                            </Container>
-                        </Form>
-                    }
-                </Container>
-            )}
-        </Formik>
-    </Container>)
+            <StickyActionBar>
+                <div className={`mx-auto flex w-full ${maxWidth} items-center justify-between gap-sm`}>
+                    {step === 'basic' ? <>
+                        <Button type={'button'} variant={'ghost'} intent={'neutral'} onClick={cancel}>Cancelar</Button>
+                        <Button type={'button'} intent={'brand'} onClick={goToDays}>
+                            {isMobile ? 'Siguiente ›' : 'Siguiente: días y ejercicios ›'}
+                        </Button>
+                    </> : <>
+                        <Button type={'button'} variant={'outline'} intent={'neutral'} onClick={() => setStep('basic')}>
+                            {isMobile ? '‹ Datos' : '‹ Datos básicos'}
+                        </Button>
+                        <div className={'flex flex-1 justify-end gap-sm'}>
+                            {!isMobile && <Button type={'button'} variant={'ghost'} intent={'neutral'} onClick={cancel}>Cancelar</Button>}
+                            <Button type={'submit'} intent={'brand'} loading={saving} fullWidth={isMobile}>Guardar rutina</Button>
+                        </div>
+                    </>}
+                </div>
+            </StickyActionBar>
+        </form>
+    );
 };

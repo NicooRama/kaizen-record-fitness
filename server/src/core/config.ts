@@ -12,4 +12,6 @@ export const config = {
         apiKey: process.env.STORAGE_API_KEY,
     },
     apiKey: process.env.X_API_KEY,
+    /** Ids de usuario (authapi) que pueden modificar los datos compartidos, como los estáticos. Separados por coma. */
+    adminUserIds: (process.env.ADMIN_USER_IDS || '').split(',').map(id => id.trim()).filter(Boolean),
 };

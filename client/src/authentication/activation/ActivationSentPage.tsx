@@ -1,10 +1,12 @@
-
-
-import { useLocation } from "react-router-dom";
-import {LocationDescriptorObject} from "history";
-import { ActivationEmailSentPage } from "@consus/react-forms";
+import {useLocation} from "react-router-dom";
+import {ActivationEmailSentPage} from "@consus/react-forms";
+import {AuthLayout} from "../AuthLayout";
+import {PageTitle} from "../../shared/components/PageTitle";
 
 export const ActivationSentPage = () => {
-    const location: LocationDescriptorObject<{message: string}> = useLocation();
-    return <ActivationEmailSentPage title={"¡Activacion enviada!"} message={location?.state?.message as string} />
+    const location = useLocation();
+    return (<AuthLayout>
+        <PageTitle title={'Activación de cuenta'}/>
+        <ActivationEmailSentPage title={"¡Activación enviada!"} message={(location.state as any)?.message as string}/>
+    </AuthLayout>)
 };

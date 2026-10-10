@@ -7,10 +7,10 @@ import {
 import {parseQueryParams} from "@consus/node-core";
 import {ApiController} from "@consus/node-core";
 import {StaticTypeModel} from "./staticType.model";
-import {apiKeyValidator} from "../shared/user.middlewares";
+import {adminOrApiKey} from "../shared/user.middlewares";
 import {staticTypeMessages} from "./staticType.messages";
 import {logger} from "../core/logger";
-import {find} from "./staticType.controller";
+import {find, update} from "./staticType.controller";
 
 export const staticTypeRouter = Router();
 
@@ -22,7 +22,7 @@ const staticTypeController = ApiController(StaticTypeModel, {
 }, apiLogging(logger, 'Static Type'));
 
 staticTypeRouter.post('', [
-    apiKeyValidator,
+    adminOrApiKey,
     validateBody(staticTypeValidationSchema(true)),
     validateUniqueStaticTypeAccessor,
     checkStaticTypeNameExists
@@ -33,10 +33,10 @@ staticTypeRouter.get('', [parseQueryParams], staticTypeController.all);
 staticTypeRouter.get('/:id', [parseQueryParams], find);
 
 staticTypeRouter.patch('/:id', [
-    apiKeyValidator,
+    adminOrApiKey,
     validateBody(staticTypeValidationSchema(false)),
     validateUniqueStaticTypeAccessor,
     checkStaticTypeNameExists
-], staticTypeController.update);
+], update);
 
-staticTypeRouter.delete('/:id', [apiKeyValidator,], staticTypeController.remove);
+staticTypeRouter.delete('/:id', [adminOrApiKey], staticTypeController.remove);

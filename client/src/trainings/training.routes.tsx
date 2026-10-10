@@ -1,17 +1,21 @@
-import {GuardedRoute} from "../shared/components/router/GuardedRoute";
-import {TrainingPage} from "./TrainingPage";
-import { TrainingFormPage } from "./TrainingFormPage";
-import { TrainingDetailsPage } from "./TrainingDetailsPage";
-import {TracingTrainingPage} from "./TracingTrainingPage";
-import {TrainingExerciseHistoryPage} from "./TrainingExerciseHistoryPage";
+import {Route} from "react-router-dom";
+import {RequireAuth} from "../shared/components/router/RequireAuth";
+import {lazyPage} from "../shared/lazyPage";
 
-export const trainingRoutes = (isLoggedIn: boolean) => {
+const TrainingPage = lazyPage(() => import("./TrainingPage"), 'TrainingPage');
+const TrainingFormPage = lazyPage(() => import("./TrainingFormPage"), 'TrainingFormPage');
+const TrainingDetailsPage = lazyPage(() => import("./TrainingDetailsPage"), 'TrainingDetailsPage');
+const TrainingDayPage = lazyPage(() => import("./TrainingDayPage"), 'TrainingDayPage');
+
+const baseUrl = '/entrenamientos';
+
+export const trainingRoutes = () => {
+    const key = (index: number) => `TrainingRoute-${index}`;
+
     return ([
-        <GuardedRoute exact path="/entrenamientos" isLoggedIn={isLoggedIn} component={TrainingPage} />,
-        <GuardedRoute exact path="/entrenamientos/ejercicios/:baseId" isLoggedIn={isLoggedIn} component={TrainingExerciseHistoryPage} />,
-        <GuardedRoute exact path="/entrenamientos/nuevo" isLoggedIn={isLoggedIn} component={TrainingFormPage} />,
-        <GuardedRoute exact path="/entrenamientos/:id" isLoggedIn={isLoggedIn} component={TrainingPage} />,
-        <GuardedRoute exact path="/entrenamientos/:id/seguimiento" isLoggedIn={isLoggedIn} component={TracingTrainingPage} />,
-        <GuardedRoute exact path="/entrenamientos/:id/detalle" isLoggedIn={isLoggedIn} component={TrainingDetailsPage} />,
-    ])
+        <Route key={key(1)} path={baseUrl} element={<RequireAuth><TrainingPage/></RequireAuth>}/>,
+        <Route key={key(2)} path={`${baseUrl}/nuevo`} element={<RequireAuth><TrainingFormPage/></RequireAuth>}/>,
+        <Route key={key(3)} path={`${baseUrl}/:id/dias/:dayIndex`} element={<RequireAuth><TrainingDayPage/></RequireAuth>}/>,
+        <Route key={key(4)} path={`${baseUrl}/:id`} element={<RequireAuth><TrainingDetailsPage/></RequireAuth>}/>,
+    ]);
 }

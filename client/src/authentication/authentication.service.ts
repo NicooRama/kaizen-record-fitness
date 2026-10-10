@@ -1,61 +1,25 @@
-import {theme} from "../theme";
-import {authAxiosInstance, deleteAuthorizationHeader, setAuthorizationHeader} from "../core/axios";
+import {authAxiosInstance} from "../core/axios";
 import {basename} from "../basename";
+import {SessionUser} from "./authentication.interface";
 
-const signUp = (activateBaseUrl: string, color?: string) => async (username: string, password: string) => {
-    let response;
-    try {
-        response = await authAxiosInstance.post('/users', {username, password, frontActivateBaseUrl: activateBaseUrl, color})
-    } catch (e) {
-        throw e;
-    }
-    setAuthorizationHeader(response.data.token)
-    return response;
+/** El color de los mails de activación y recuperación (brand-700 de la paleta). */
+const EMAIL_COLOR = '#bc5a00';
+
+const frontBaseUrl = `${window.location.protocol}//${window.location.host}${basename}`;
+const activateBaseUrl = `${frontBaseUrl}/cuenta/activar`;
+const changePasswordBaseUrl = `${frontBaseUrl}/cuenta/cambiar-contrasena`;
+
+export const authenticationService = {
+    signIn: (username: string, password: string) =>
+        authAxiosInstance.post<{ token: string, user: SessionUser }>('/users/authentication', {username, password}),
+    signUp: (username: string, password: string) =>
+        authAxiosInstance.post('/users', {username, password, frontActivateBaseUrl: activateBaseUrl, color: EMAIL_COLOR}),
+    sendActivateAccountEmail: (email: string) =>
+        authAxiosInstance.post('/account/email/account', {email, frontBaseUrl: activateBaseUrl, color: EMAIL_COLOR}),
+    sendRecoverPasswordEmail: (email: string) =>
+        authAxiosInstance.post('/account/email/password', {email, frontBaseUrl: changePasswordBaseUrl, color: EMAIL_COLOR}),
+    activateAccount: (email: string, recoverToken: string) =>
+        authAxiosInstance.post('/account/account', {email, recoverToken}),
+    changePassword: (email: string, recoverToken: string, password: string) =>
+        authAxiosInstance.patch('/account/password', {email, recoverToken, password}),
 };
-
-const signIn = (username: string, password: string) => {
-    return authAxiosInstance.post('/users/authentication', {username, password})
-};
-
-const signOut = async () => {
-    let response;
-
-    try {
-        response = await authAxiosInstance.get('/users/authentication');
-    } catch (e) {
-        throw e;
-    }
-
-    deleteAuthorizationHeader();
-    return response;
-};
-
-const sendActivateAccountEmail = (activateBaseUrl: string, color?: string) => async(email: string) => {
-    return await authAxiosInstance.post('/account/email/account', {email, frontBaseUrl: activateBaseUrl, color});
-}
-
-const sendRecoverPasswordEmail = (changePasswordBaseUrl: string, color?: string) => async(email: string) => {
-    return await authAxiosInstance.post('/account/email/password', {email, frontBaseUrl: changePasswordBaseUrl, color});
-}
-
-const activateAccount = async (email: string, recoverToken: string) => {
-    return await authAxiosInstance.post('/account/account', {email, recoverToken});
-}
-
-const changePassword = async (email: string, recoverToken: string, password: string) => {
-    return await authAxiosInstance.patch('/account/password', {email, recoverToken, password});
-}
-
-const AuthenticationService = (activateBaseUrl: string, changePasswordBaseUrl: string, color?: string) => ({
-    signUp: signUp(activateBaseUrl, color),
-    signIn,
-    signOut,
-    sendActivateAccountEmail: sendActivateAccountEmail(activateBaseUrl, color),
-    sendRecoverPasswordEmail: sendRecoverPasswordEmail(changePasswordBaseUrl, color),
-    activateAccount,
-    changePassword,
-});
-
-const baseUrl = `${window.location.protocol}//${window.location.host}${basename}`;
-
-export const authenticationService = AuthenticationService(`${baseUrl}/cuenta/activar`, `${baseUrl}/cuenta/cambiar-contrasena`, theme.colors.primary.normal);

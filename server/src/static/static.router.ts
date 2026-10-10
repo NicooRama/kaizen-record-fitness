@@ -4,7 +4,7 @@ import {parseQueryParams} from "@consus/node-core";
 import {validateBody} from "@consus/node-core";
 import {checkStaticExists, staticValidationSchema} from "./static.validation";
 import {Router} from "express";
-import {apiKeyValidator} from "../shared/user.middlewares";
+import {adminOrApiKey} from "../shared/user.middlewares";
 import {staticMessages} from "./static.messages";
 import {logger} from "../core/logger";
 
@@ -19,7 +19,7 @@ const staticController = ApiController(StaticModel, {
 
 //TODO: misma logica que en foods para que el usuario pueda tener sus propias comidas
 staticRouter.post('', [
-    apiKeyValidator,
+    adminOrApiKey,
     validateBody(staticValidationSchema(true)),
     checkStaticExists
 ], staticController.create);
@@ -28,6 +28,6 @@ staticRouter.get('', [parseQueryParams], staticController.all);
 
 staticRouter.get('/:id', [parseQueryParams], staticController.find);
 
-staticRouter.patch('/:id', [apiKeyValidator, validateBody(staticValidationSchema(false)), checkStaticExists], staticController.update);
+staticRouter.patch('/:id', [adminOrApiKey, validateBody(staticValidationSchema(false)), checkStaticExists], staticController.update);
 
-staticRouter.delete('/:id', [apiKeyValidator], staticController.remove);
+staticRouter.delete('/:id', [adminOrApiKey], staticController.remove);
