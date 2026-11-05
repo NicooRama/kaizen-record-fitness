@@ -13,6 +13,7 @@
     "image:persistor": "ts-node ./src/scripts/images.persistor.ts",
     "routineImages:normalizer": "ts-node ./src/scripts/routineImages.normalizer.ts",
     "trainingImages:normalizer": "ts-node ./src/scripts/trainingImages.normalizer.ts",
+    "migrate:auth0": "ts-node ./src/scripts/auth0.migration.ts",
     "clean": "rimraf ./dist/",
     "copy-pkg": "copyfiles ./package.json ./dist",
     "build": "npm run clean && tsc && npm run copy-pkg"
@@ -29,8 +30,10 @@
     "cors": "^2.8.5",
     "dotenv": "^8.2.0",
     "express": "^4.17.1",
+    "express-jwt": "^8.5.1",
     "express-session": "^1.17.1",
     "joi": "^17.3.0",
+    "jwks-rsa": "^3.2.2",
     "logform": "^2.2.0",
     "mongoose": "^5.10.2",
     "passport": "^0.4.1",

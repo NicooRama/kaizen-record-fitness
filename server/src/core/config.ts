@@ -6,12 +6,18 @@ export const config = {
     port: process.env.PORT || 8080,
     mongoUri: process.env.MONGO_URI,
     logPath: process.env.LOG_PATH,
-    jwtSecret: process.env.JWT_SECRET,
     storageApi: {
         url: process.env.STORAGE_API_URL,
         apiKey: process.env.STORAGE_API_KEY,
     },
     apiKey: process.env.X_API_KEY,
-    /** Ids de usuario (authapi) que pueden modificar los datos compartidos, como los estáticos. Separados por coma. */
+    /** Los `sub` de Auth0 que pueden modificar los datos compartidos, como los estáticos. Separados por coma. */
     adminUserIds: (process.env.ADMIN_USER_IDS || '').split(',').map(id => id.trim()).filter(Boolean),
+    /** El mismo tenant/API que usa el cliente (VITE_AUTH0_*). */
+    auth0: {
+        domain: process.env.AUTH0_DOMAIN,
+        clientId: process.env.AUTH0_CLIENT_ID,
+        audience: process.env.AUTH0_AUDIENCE,
+        customKey: process.env.AUTH0_CUSTOM_KEY,
+    },
 };

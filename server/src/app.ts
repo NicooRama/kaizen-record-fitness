@@ -6,6 +6,7 @@ import cors from "cors";
 import {config} from "./core/config";
 import {logger} from "./core/logger";
 import {Result, logId, uncaughtExceptionHandler} from "@consus/node-core";
+import {auth0ErrorMiddleware} from "./shared/auth0.middlewares";
 import {createErrorHandlerMiddleware} from "@consus/node-core";
 import {createGymErrorHandler} from "./core/error.middleware";
 import {staticRouter} from "./static/static.router";
@@ -48,21 +49,20 @@ app.get(`**`, (req: Request, res: Response) => {
     res.sendFile(path.join(__dirname, '../../client/build/index.html'));
 });
 
+app.use(auth0ErrorMiddleware);
 app.use(createErrorHandlerMiddleware(logger));
 app.use(createGymErrorHandler(logger));
 uncaughtExceptionHandler(logger);
 
-if (!process.env.VERCEL) {
-    app.listen(config.port, () => {
-        logger.info(`App listening in port: ${config.port}`, {
-            action: 'SERVER_START',
-            result: Result.SUCCESS,
-            params: {
-                mode: process.env.NODE_ENV || 'development',
-            }
-        });
+app.listen(config.port, () => {
+    logger.info(`App listening in port: ${config.port}`, {
+        action: 'SERVER_START',
+        result: Result.SUCCESS,
+        params: {
+            mode: process.env.NODE_ENV || 'development',
+        }
     });
-}
+});
 
 export default app;
 

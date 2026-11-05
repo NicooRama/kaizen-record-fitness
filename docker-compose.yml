@@ -6,7 +6,9 @@ services:
       args:
         GITHUB_TOKEN: ${GITHUB_TOKEN}
         BRANCH: ${BRANCH:-master}
-        VITE_AUTHENTICATION_API: https://authapi.vercel.app
+        VITE_AUTH0_DOMAIN: ${VITE_AUTH0_DOMAIN}
+        VITE_AUTH0_CLIENT_ID: ${VITE_AUTH0_CLIENT_ID}
+        VITE_AUTH0_AUDIENCE: ${VITE_AUTH0_AUDIENCE}
     container_name: kaizen-record-fitness-app
     restart: unless-stopped
     ports:

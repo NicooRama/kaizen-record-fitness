@@ -5,6 +5,7 @@ import {unstable_HistoryRouter as HistoryRouter} from "react-router-dom";
 import Modal from 'react-modal';
 import {createRoot} from 'react-dom/client';
 import {basename} from "./basename";
+import {AuthProvider} from "./authentication/AuthProvider";
 // Escucha temprano el aviso de "se puede instalar" del navegador.
 import './pwa/install';
 
@@ -29,6 +30,8 @@ const root = createRoot(document.getElementById('root') as HTMLElement);
 
 root.render(
     <HistoryRouter history={history as any} basename={basename}>
-        <App/>
+        <AuthProvider>
+            <App/>
+        </AuthProvider>
     </HistoryRouter>
 );

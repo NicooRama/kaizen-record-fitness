@@ -1,36 +1,22 @@
-import {SignInForm} from "@consus/react-forms";
-import {Alert, Text} from "@consus/react-ui";
-import {Link, Navigate, useLocation} from "react-router-dom";
-import {signIn} from "../authentication.actions";
-import {AuthLayout} from "../AuthLayout";
-import {useLoggedIn} from "../authentication.hooks";
-import {PageTitle} from "../../shared/components/PageTitle";
+import {useEffect} from "react";
+import {useAuth0} from "@auth0/auth0-react";
+import {Navigate, useLocation} from "react-router-dom";
+import {Loader} from "@consus/react-ui";
 
+/* El login lo hace Auth0 (Universal Login): esta pantalla solo redirige. */
 export const SignInPage = () => {
-    const location = useLocation();
-    const isLoggedIn = useLoggedIn();
-    const from = (location.state as any)?.from;
-    const previousPath: string | undefined = from?.pathname ? `${from.pathname}${from.search || ''}` : undefined;
-    const expired = !!(location.state as any)?.expired;
+    const {loginWithRedirect, isAuthenticated, isLoading} = useAuth0();
+    const {state}: any = useLocation();
+    const returnTo = state?.from ? `${state.from.pathname}${state.from.search || ''}` : '/';
 
-    if (isLoggedIn) {
-        return <Navigate to={previousPath || '/'} replace/>;
-    }
+    useEffect(() => {
+        if (isLoading || isAuthenticated) {
+            return;
+        }
+        loginWithRedirect({appState: {returnTo}});
+    }, [isLoading, isAuthenticated, loginWithRedirect, returnTo]);
 
-    const onSubmit = async ({username, password}: any) => {
-        await signIn(username, password, previousPath);
-    }
+    if (isAuthenticated) return <Navigate to={returnTo} replace/>;
 
-    return (<AuthLayout>
-        <PageTitle title={'Ingresar'}/>
-        {expired && (
-            <div className={'mb-xlg'}>
-                <Alert intent={'warning'} title={'Tu sesión venció'}>Ingresá de nuevo para seguir donde estabas.</Alert>
-            </div>
-        )}
-        <SignInForm onSubmit={onSubmit}/>
-        <Text size={'sm'} className={'text-center text-fg-muted'}>
-            ¿No tenés cuenta? <Link to={'/registrarse'} className={'font-semibold text-brand-fg'}>Registrate</Link>
-        </Text>
-    </AuthLayout>)
+    return <Loader center={true}/>;
 };

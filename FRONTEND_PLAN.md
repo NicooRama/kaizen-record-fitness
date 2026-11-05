@@ -36,7 +36,7 @@ Decisiones de F4:
 - Al restaurar el caché del dispositivo se invalida todo: con `staleTime: Infinity` no se volvía a pedir nunca.
 - Borrados: el detalle se saca del caché recién cuando la pantalla deja de usarlo (`removeQueryWhenUnused`), así no se vuelve a pedir; si el borrado falla, el modal se cierra y avisa.
 - Code-splitting por pantalla (`lazyPage` + `Suspense`): el bundle inicial bajó de 1.846 kB a 471 kB. Si una pestaña vieja pide un archivo de una versión anterior (`vite:preloadError`), recarga una vez.
-- Deploy: Docker con `node:22-alpine` (Vite 8 pide Node ≥ 20.19) y `engines.node: 22.x` en el `package.json` raíz para Vercel. En Vercel hay que cargar `ADMIN_USER_IDS` como variable de entorno.
+- Deploy: Docker con `node:22-alpine` (Vite 8 pide Node ≥ 20.19) y `engines.node: 22.x` en el `package.json` raíz.
 
 Decisiones de PWA:
 - Service worker de `vite-plugin-pwa` (`generateSW`): precachea la app; `autoUpdate` con `skipWaiting`/`clientsClaim` sin recargar la página: la versión nueva se ve en la próxima apertura o recarga.

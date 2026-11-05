@@ -14,8 +14,8 @@ interface Props {
 }
 
 /**
- * El body viaja en base64 y el deploy de Vercel corta los pedidos de más de
- * ~4,5 MB. Un archivo más grande que esto conviene subirlo por URL.
+ * El body viaja en base64 (un tercio más pesado que el archivo): un archivo más
+ * grande que esto conviene subirlo por URL.
  */
 const MAX_FILE_BYTES = 4 * 1024 * 1024;
 

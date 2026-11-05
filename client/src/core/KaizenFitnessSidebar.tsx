@@ -1,7 +1,7 @@
 import React, {useMemo} from 'react';
 import {AppSidebar, fontAwesomeToIcon, SidebarNavSection, useActiveSidebarButton} from '@consus/react-ui';
 import {faCalendarCheck, faDownload, faDumbbell, faHouse, faListCheck, faSliders} from '@fortawesome/free-solid-svg-icons';
-import {useIsAdmin, useLoggedIn, useUserData} from '../authentication/authentication.hooks';
+import {useIsAdmin, useIsAuthenticationLoading, useLoggedIn, useUserData} from "../authentication/authentication.hooks";
 import {useCanInstall} from '../pwa/install';
 
 const KaizenLogo = () => (
@@ -19,6 +19,7 @@ const KaizenLogo = () => (
 export const KaizenFitnessSidebar = ({children}: React.PropsWithChildren) => {
     const isLoggedIn = useLoggedIn();
     const user = useUserData();
+    const isAuthenticationLoading = useIsAuthenticationLoading();
     const [isAdmin] = useIsAdmin();
     const canInstall = useCanInstall();
 
@@ -96,6 +97,7 @@ export const KaizenFitnessSidebar = ({children}: React.PropsWithChildren) => {
                     searchable={false}
                     brand={{name: 'Kaizen Fitness', logo: <KaizenLogo/>, to: '/'}}
                     account={account}
+                    loadingAccount={isAuthenticationLoading}
                     signInTo={'/ingresar'}
                     signOutTo={'/salir'}>
             {children}

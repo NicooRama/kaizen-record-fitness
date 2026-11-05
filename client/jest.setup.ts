@@ -36,6 +36,6 @@ global.IntersectionObserver = class IntersectionObserver {
 
 jest.mock("./src/core/config", () => ({
     config: {
-        authenticationApiUrl: 'localhost:9615',
+        auth0: {domain: 'test.auth0.local', clientId: 'test-client', audience: 'https://test.api'},
     }
 }))

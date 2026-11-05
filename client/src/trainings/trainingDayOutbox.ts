@@ -2,12 +2,13 @@ import {useEffect, useSyncExternalStore} from "react";
 import {createStore, get, set} from "idb-keyval";
 import {createDayOutbox, Outbox, OutboxStorage} from "./dayOutbox";
 import {TrainingService} from "./training.service";
-import {getSessionSnapshot} from "../authentication/authentication.storage";
+import {getCurrentUserId} from "../authentication/auth0Session";
 import {queryClient} from "../core/queryClient";
 import {NotifierService} from "../shared/notifier.service";
 import {TrainingMessages} from "./training.messages";
 import {useOnline} from "../shared/network";
-import {useSession} from "../authentication/authentication.hooks";
+import {useLoggedIn} from "../authentication/authentication.hooks";
+import {waitForSession} from "../core/axios";
 
 /** Con mala señal un pedido puede quedar colgado: pasado este tiempo se da por perdido y el día queda en la cola. */
 const SEND_TIMEOUT_MS = 10000;
@@ -26,7 +27,7 @@ const idbStorage = (): OutboxStorage => {
 export const trainingDayOutbox = createDayOutbox({
     storage: idbStorage(),
     send: (trainingId, dayIndex, day) => TrainingService.updateDay(trainingId, dayIndex, day, {timeout: SEND_TIMEOUT_MS}),
-    currentUser: () => getSessionSnapshot().user?._id,
+    currentUser: getCurrentUserId,
     onSynced: sent => {
         // El historial de los ejercicios cambió: "la última vez" y el detalle de ejercicio lo vuelven a pedir.
         queryClient.invalidateQueries({queryKey: ['trainings', 'exerciseHistory']});
@@ -46,12 +47,12 @@ export const usePendingDaysCount = () => useSyncExternalStore(trainingDayOutbox.
 export const useDayOutboxSync = () => {
     const online = useOnline();
     const count = usePendingDaysCount();
-    const {token} = useSession();
+    const isLoggedIn = useLoggedIn();
 
     // También al entrar: lo que quedó en la cola cuando venció la sesión.
     useEffect(() => {
-        if (online && token) trainingDayOutbox.sync().catch(() => undefined);
-    }, [online, token]);
+        if (online && isLoggedIn) waitForSession().then(() => trainingDayOutbox.sync()).catch(() => undefined);
+    }, [online, isLoggedIn]);
 
     useEffect(() => {
         const onVisible = () => {

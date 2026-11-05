@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import {fileURLToPath} from 'node:url'
 
-// La app se sirve bajo /fitness (server/src/app.ts y vercel.json). Tiene que
+// La app se sirve bajo /fitness (server/src/app.ts). Tiene que
 // coincidir con src/basename.ts.
 const basename = '/fitness';
 
@@ -93,7 +93,7 @@ export default defineConfig({
       replacement: fileURLToPath(new URL('./src/lib/prismjs/prismjs.shim.js', import.meta.url)),
     }],
   },
-  // El server sirve client/build (server/src/app.ts) y Vercel publica client/build.
+  // El server sirve client/build (server/src/app.ts).
   build: {
     outDir: './build',
   },

@@ -1,11 +1,11 @@
-import jwt from "jsonwebtoken";
+const ADMIN = 'google-oauth2|108843416987040072114';
+const OTHER = 'auth0|otro-usuario';
 
-const ADMIN = '620ae1ceaba8d46c431aacea';
-const OTHER = '620ae1ceaba8d46c431aaceb';
+/* `express-jwt` está mockeado (`__mocks__/express-jwt.ts`): cualquier token
+   pasa y `x-test-user` es el `sub` del usuario. */
 
 /** La config se lee al importar: cada test arma el entorno y carga el módulo de cero. */
 const load = () => {
-    process.env.JWT_SECRET = 'secret';
     process.env.X_API_KEY = 'api-key';
     process.env.ADMIN_USER_IDS = ` ${ADMIN} ,otro`;
     let middlewares: typeof import("../user.middlewares");
@@ -21,7 +21,7 @@ const run = (headers: Record<string, string>) => new Promise<unknown>(resolve =>
     adminOrApiKey(req, {} as any, (error?: unknown) => resolve(error ?? 'ok'));
 });
 
-const tokenFor = (_id: string) => `Bearer ${jwt.sign({_id, username: 'x'}, 'secret')}`;
+const tokenFor = (sub: string) => ({authorization: 'Bearer test-token', 'x-test-user': sub});
 
 describe('adminOrApiKey', () => {
     it('deja pasar con la API key (scripts)', async () => {
@@ -29,15 +29,15 @@ describe('adminOrApiKey', () => {
     });
 
     it('deja pasar a un usuario de ADMIN_USER_IDS', async () => {
-        expect(await run({Authorization: tokenFor(ADMIN)})).toBe('ok');
+        expect(await run(tokenFor(ADMIN))).toBe('ok');
     });
 
     it('rechaza a un usuario logueado que no es admin', async () => {
-        expect(await run({Authorization: tokenFor(OTHER)})).toMatchObject({status: 403});
+        expect(await run(tokenFor(OTHER))).toMatchObject({status: 403});
     });
 
     it('rechaza sin token ni API key', async () => {
-        expect(await run({})).toMatchObject({status: 401});
+        expect(await run({})).toMatchObject({name: 'UnauthorizedError', status: 401});
     });
 
     it('isAdminUser lee la lista separada por comas, sin espacios', () => {

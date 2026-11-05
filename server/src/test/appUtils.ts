@@ -2,7 +2,6 @@ import app from '../app';
 export { app };
 import mongoose from 'mongoose';
 import request from 'supertest';
-import * as jwt from 'jsonwebtoken';
 import {config} from "../core/config";
 
 export const closeAll = async (): Promise<void> => {
@@ -11,13 +10,11 @@ export const closeAll = async (): Promise<void> => {
 
 export const createAgent = () => request.agent(app);
 
-export const createLoggedAgent = ({userId, username}: {userId: string, username: string}) => {
+/** Con el mock de `express-jwt` (`__mocks__/express-jwt.ts`) cualquier token pasa: `userId` es el `sub` de Auth0. */
+export const createLoggedAgent = ({userId}: {userId: string}) => {
   const agent = request.agent(app);
-  const token = jwt.sign(
-      {_id: userId, username},
-      config.jwtSecret,
-  );
-  agent.set('Authorization', `Bearer ${token}`)
+  agent.set('Authorization', 'Bearer test-token');
+  agent.set('x-test-user', userId);
   return agent;
 };
 
