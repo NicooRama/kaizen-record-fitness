@@ -23,10 +23,10 @@ const findTrainingExerciseHistory = async (userId: string, baseId: string): Prom
             $match: {
                 $or: [
                     {
-                        "days.exerciseGroups.exercises.base._id": Types.ObjectId(baseId),
+                        "days.exerciseGroups.exercises.base._id": new Types.ObjectId(baseId),
                     },
                     {
-                        "days.exerciseGroups.exercises.base.baseId": Types.ObjectId(baseId),
+                        "days.exerciseGroups.exercises.base.baseId": new Types.ObjectId(baseId),
                     }
                 ]
             }

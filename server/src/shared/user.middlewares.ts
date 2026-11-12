@@ -6,10 +6,10 @@ import {
     apiKeyValidator as apiKeyValidatorCore,
     ApiError,
     UserRequest,
+    checkAuth0Jwt,
 } from '@consus/node-core';
 
 import {config} from "../core/config";
-import {checkAuth0Jwt} from "./auth0.middlewares";
 
 const checkJwt = checkAuth0Jwt({domain: config.auth0.domain, audience: config.auth0.audience});
 

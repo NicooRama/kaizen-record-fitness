@@ -6,7 +6,7 @@ import cors from "cors";
 import {config} from "./core/config";
 import {logger} from "./core/logger";
 import {Result, logId, uncaughtExceptionHandler} from "@consus/node-core";
-import {auth0ErrorMiddleware} from "./shared/auth0.middlewares";
+import {auth0ErrorMiddleware} from "@consus/node-core";
 import {createErrorHandlerMiddleware} from "@consus/node-core";
 import {createGymErrorHandler} from "./core/error.middleware";
 import {staticRouter} from "./static/static.router";

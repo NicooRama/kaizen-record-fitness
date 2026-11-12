@@ -22,7 +22,7 @@ const main = async () => {
         process.exit(1);
     }
 
-    await mongoose.connect(config.mongoUri, {useNewUrlParser: true, useUnifiedTopology: true});
+    await mongoose.connect(config.mongoUri);
     const db = mongoose.connection.db;
     console.log(`${apply ? 'Migrando' : 'Simulando (sin --apply)'}: ${oldUserId} -> ${newUserId}`);
 

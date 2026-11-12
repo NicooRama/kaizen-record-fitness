@@ -36,7 +36,7 @@ const updateDay = async (req: LoggedRequest & MongoRequest & UserRequest, res: R
     try {
         // `$set` sobre un índice que no existe crearía días vacíos en el medio.
         const [training] = await TrainingModel.aggregate([
-            {$match: {_id: Types.ObjectId(req.params.id), userId: req.user._id}},
+            {$match: {_id: new Types.ObjectId(req.params.id), userId: req.user._id}},
             {$project: {daysCount: {$size: '$days'}}},
         ]);
         if (!training || !Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex >= training.daysCount) {
