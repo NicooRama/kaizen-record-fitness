@@ -6,8 +6,6 @@ export interface Media {
     url?: string;
     /** URL en el storage propio, la que hay que mostrar si existe. */
     storedUrl?: string;
-    /** Archivo nuevo como data URL (`data:image/png;base64,…`); el server lo sube. */
-    file?: string;
 }
 
 export interface Exercise {

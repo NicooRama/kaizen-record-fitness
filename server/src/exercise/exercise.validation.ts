@@ -1,18 +1,28 @@
 import Joi from "joi";
 import {ExerciseModel} from "./exercise.model";
 import {checkExistsInSystem, checkExistsInUserOrSystem, metadataSchema, timemstampSchema} from "@consus/node-core";
+import {invalidUploadUrl, isImageUrlToUpload} from "./exercise.media";
 
 export const checkExerciseExists = checkExistsInUserOrSystem(ExerciseModel, 'name');
 export const checkSystemExerciseExists = checkExistsInSystem(ExerciseModel, 'name');
 
 const requiredFields = ['name'];
 
-const imageValidation = Joi.object({
+/* Los archivos no viajan acá: se suben antes con `POST /exercises/media`, que devuelve el `storedUrl`. */
+const mediaValidation = Joi.object({
     _id: Joi.string(),
-    url: Joi.string().max(5000).allow(''),
-    storedUrl: Joi.string().max(5000),
-    file: Joi.string().allow(''),
+    url: Joi.string().max(5000).uri({scheme: ['http', 'https']}).allow(''),
+    storedUrl: Joi.string().max(5000).uri({scheme: ['http', 'https']}),
 });
+
+/* Una imagen por URL la descarga el storage: solo de nuestros hosts (ver `exercise.media.ts`). */
+const imageValidation = mediaValidation.custom((image, helpers) => {
+    const reason = isImageUrlToUpload(image) && invalidUploadUrl(image.url);
+    return reason ? helpers.message({custom: reason}) : image;
+});
+
+/* Un video por URL (YouTube, Vimeo) solo se embebe, no se descarga. */
+const videoValidation = mediaValidation;
 
 const staticValidation = Joi.object({
     _id: Joi.string(),
@@ -39,7 +49,7 @@ const schemaToUpdate = Joi.object({
     description: Joi.string().allow('').max(5000),
     observations: Joi.array().items(Joi.string().max(1000)),
     steps: Joi.array().items(Joi.string().max(1000)),
-    videos: Joi.array().items(imageValidation),
+    videos: Joi.array().items(videoValidation),
     howTo: Joi.object({
         _id: Joi.string(),
        shouldDo: Joi.array().items(Joi.string().max(1000)),

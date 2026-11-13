@@ -3,7 +3,6 @@ import {Static} from "../static/static.interface";
 export interface Media {
     url?: string;
     storedUrl?: string;
-    file?: string;
 }
 
 export interface Exercise {

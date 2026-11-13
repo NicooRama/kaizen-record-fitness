@@ -4,7 +4,15 @@ import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faXmark} from "@fortawesome/free-solid-svg-icons";
 import {Media} from "../../exercise.interface";
 import {mediaSrc} from "../../exercise.utils";
-import {isVideoFile, isVideoUrl, readAsDataUrl} from "../../../shared/utils/file.utils";
+import {
+    isUploadableImageUrl,
+    isVideoFile,
+    isVideoUrl,
+    MAX_MEDIA_BYTES,
+    MEDIA_TYPES,
+    UPLOAD_URL_HOSTS
+} from "../../../shared/utils/file.utils";
+import {ExerciseService} from "../../exercise.service";
 import {ExerciseThumbnail} from "../ExerciseThumbnail/ExerciseThumbnail";
 
 interface Props {
@@ -12,12 +20,6 @@ interface Props {
     videos: Media[];
     onChange: (media: { images: Media[], videos: Media[] }) => void;
 }
-
-/**
- * El body viaja en base64 (un tercio más pesado que el archivo): un archivo más
- * grande que esto conviene subirlo por URL.
- */
-const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 type MediaKind = 'image' | 'video';
 
@@ -33,7 +35,7 @@ const RemoveButton = ({onClick, label}: { onClick: () => void, label: string }) 
 const VideoPreview = ({media}: { media: Media }) => {
     const src = mediaSrc(media);
     if (!src) return null;
-    if (media.file || /\.(mp4|webm|mov)(\?|$)/i.test(src)) {
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
         return <video src={src} className={'size-full object-cover'} muted controls/>;
     }
     return <VideoFrame videoUrl={src} className={'size-full'}/>;
@@ -50,12 +52,15 @@ export const ExerciseMediaField = ({images, videos, onChange}: Props) => {
     const [url, setUrl] = useState('');
     const [urlKind, setUrlKind] = useState<MediaKind>('image');
     const [error, setError] = useState<string>();
+    /** Porcentaje subido del archivo elegido; `undefined` si no se está subiendo nada. */
+    const [uploading, setUploading] = useState<number>();
 
     const add = (kind: MediaKind, media: Media) => onChange(kind === 'image'
         ? {images: [...images, media], videos}
         : {images, videos: [...videos, media]});
 
     const closeModal = () => {
+        if (uploading !== undefined) return;
         setAdding(false);
         setUrl('');
         setUrlKind('image');
@@ -64,18 +69,37 @@ export const ExerciseMediaField = ({images, videos, onChange}: Props) => {
 
     const onFileSelected = async (file?: File) => {
         if (!file) return;
-        if (file.size > MAX_FILE_BYTES) {
-            setError('El archivo pesa más de 4 MB. Subilo a otro sitio y pegá la URL.');
+        const kind: MediaKind = isVideoFile(file) ? 'video' : 'image';
+        if (!MEDIA_TYPES[kind].includes(file.type)) {
+            setError(kind === 'video' ? 'El video tiene que ser MP4, WebM o MOV.' : 'La imagen tiene que ser PNG, JPG, WebP o GIF.');
             return;
         }
-        add(isVideoFile(file) ? 'video' : 'image', {file: await readAsDataUrl(file)});
-        closeModal();
+        if (file.size > MAX_MEDIA_BYTES[kind]) {
+            setError(`El archivo pesa más de ${MAX_MEDIA_BYTES[kind] / 1024 / 1024} MB.`);
+            return;
+        }
+        setError(undefined);
+        setUploading(0);
+        try {
+            const {storedUrl} = await ExerciseService.uploadMedia(file, setUploading);
+            add(kind, {storedUrl});
+            setAdding(false);
+        } catch (uploadError: any) {
+            setError(uploadError?.response?.data?.detail || 'No se pudo subir el archivo. Probá de nuevo.');
+        } finally {
+            setUploading(undefined);
+            if (fileInput.current) fileInput.current.value = '';
+        }
     };
 
     const onAddUrl = () => {
         const trimmed = url.trim();
         if (!/^https?:\/\//i.test(trimmed)) {
             setError('Pegá una URL que empiece con http:// o https://');
+            return;
+        }
+        if (urlKind === 'image' && !isUploadableImageUrl(trimmed)) {
+            setError(`Las imágenes por URL tienen que venir de ${UPLOAD_URL_HOSTS.join(' o ')}. Si es de otro sitio, descargala y subila como archivo.`);
             return;
         }
         add(urlKind, {url: trimmed});
@@ -111,14 +135,17 @@ export const ExerciseMediaField = ({images, videos, onChange}: Props) => {
 
             <Modal open={adding} onClose={closeModal} size={'sm'} title={'Agregar imagen o video'}
                    footer={<>
-                       <Button type={'button'} variant={'ghost'} intent={'neutral'} onClick={closeModal}>Cancelar</Button>
-                       <Button type={'button'} intent={'brand'} onClick={onAddUrl} disabled={!url.trim()}>Agregar URL</Button>
+                       <Button type={'button'} variant={'ghost'} intent={'neutral'} onClick={closeModal}
+                               disabled={uploading !== undefined}>Cancelar</Button>
+                       <Button type={'button'} intent={'brand'} onClick={onAddUrl}
+                               disabled={!url.trim() || uploading !== undefined}>Agregar URL</Button>
                    </>}>
                 <div className={'flex flex-col gap-lg'}>
-                    <input ref={fileInput} type={'file'} accept={'image/*,video/*'} className={'hidden'}
+                    <input ref={fileInput} type={'file'} accept={[...MEDIA_TYPES.image, ...MEDIA_TYPES.video].join(',')} className={'hidden'}
                            onChange={event => onFileSelected(event.target.files?.[0])}/>
-                    <Button type={'button'} variant={'outline'} intent={'neutral'} fullWidth onClick={() => fileInput.current?.click()}>
-                        Elegir un archivo
+                    <Button type={'button'} variant={'outline'} intent={'neutral'} fullWidth onClick={() => fileInput.current?.click()}
+                            disabled={uploading !== undefined}>
+                        {uploading === undefined ? 'Elegir un archivo' : `Subiendo… ${uploading}%`}
                     </Button>
                     <Text size={'xs'} color={'subtle'} align={'center'}>o pegá una URL</Text>
                     <SegmentedControl label={'Tipo de medio'} variant={'pill'} size={'sm'} fullWidth value={urlKind} onChange={setUrlKind}

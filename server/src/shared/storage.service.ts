@@ -15,10 +15,11 @@ const instance = axios.create({
     timeout: 300000, // 5 minutes timeout for large uploads
 });
 
+// Los videos llegan hasta 100 MB (ver `exercise.media.ts`): se deja margen para el multipart.
+instance.defaults.maxBodyLength = 150 * 1024 * 1024;
+instance.defaults.maxContentLength = 150 * 1024 * 1024;
 
-// Configure axios defaults for large payloads (using any to bypass TypeScript limitations in older axios)
-(instance.defaults as any).maxBodyLength = 500 * 1024 * 1024; // 500MB
-(instance.defaults as any).maxContentLength = 500 * 1024 * 1024; // 500MB
+const EXERCISES_FOLDER = "Fitness/Exercises";
 
 const createFolder = (name: string, path: string) => {
     return instance.post('/api/storage/folders', {name, path});
@@ -28,21 +29,25 @@ const uploadFileByUrl = (name: string, url: string, path: string) => {
     return instance.post('/api/storage/files', {name, url, path});
 }
 
-const uploadFileByBase64 = (name: string, data: string, path: string) => {
-    console.log("Uploading file by base64", `${instance.defaults.baseURL}/api/storage/files/base64`, name, path, data.substring(0, 20));
-    return instance.post('/api/storage/files/base64', {name, data, path});
+/** Sube el archivo tal cual (multipart), sin pasarlo a base64. `name` lleva la extensión. */
+const uploadFile = (name: string, buffer: Buffer, mimetype: string, path: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
+    const form = new FormData();
+    form.append('name', name);
+    form.append('path', path);
+    form.append('file', new Blob([buffer as Uint8Array<ArrayBuffer>], {type: mimetype}), name);
+    return instance.post('/api/storage/media/upload', form);
 }
 
-
-const uploadExerciseImageByBase64 = (imageId: string, data: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
-    return uploadFileByBase64(imageId, data, "Fitness/Exercises");
+const uploadExerciseMedia = (name: string, buffer: Buffer, mimetype: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
+    return uploadFile(name, buffer, mimetype, EXERCISES_FOLDER);
 }
+
 const uploadExerciseImageByUrl = (imageId: string, url: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
-    return uploadFileByUrl(imageId, url, "Fitness/Exercises");
+    return uploadFileByUrl(imageId, url, EXERCISES_FOLDER);
 }
 
 export const storageService = {
     createFolder,
-    uploadExerciseImageByBase64,
+    uploadExerciseMedia,
     uploadExerciseImageByUrl,
 };

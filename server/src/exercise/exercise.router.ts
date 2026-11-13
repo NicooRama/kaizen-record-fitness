@@ -12,7 +12,7 @@ import {checkExerciseExists, exerciseValidationSchema} from "./exercise.validati
 import {exerciseMessages} from "./exercise.messages";
 import {logger} from "../core/logger";
 import {addUserIdToQuery, addUserToBody, validateToken} from "../shared/user.middlewares";
-import {uploadImages, uploadVideos} from "./exercise.middleware";
+import {receiveMediaFile, uploadImages, uploadMedia} from "./exercise.middleware";
 
 export const exerciseRouter = Router();
 
@@ -24,6 +24,9 @@ const exerciseController = ApiController(ExerciseModel, {
 }, apiLogging(logger, 'Exercise'));
 
 exerciseRouter.use(validateToken);
+
+/* Sube una imagen o un video (multipart, campo `file`) y devuelve su `storedUrl`, que el cliente guarda en el ejercicio. */
+exerciseRouter.post('/media', [receiveMediaFile], uploadMedia);
 
 exerciseRouter.get('/:id', [
     parseQueryParams,
@@ -39,8 +42,7 @@ exerciseRouter.post('', [
     validateBody(exerciseValidationSchema(true)),
     addUserToBody,
     checkExerciseExists,
-    uploadImages,
-    uploadVideos
+    uploadImages
 ], exerciseController.create);
 
 exerciseRouter.patch('/:id', [
@@ -48,8 +50,7 @@ exerciseRouter.patch('/:id', [
     validateOwnership(ExerciseModel),
     addUserToBody,
     checkExerciseExists,
-    uploadImages,
-    uploadVideos
+    uploadImages
 ], exerciseController.update);
 
 exerciseRouter.delete('/:id', [

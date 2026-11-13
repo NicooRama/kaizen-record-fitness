@@ -21,10 +21,10 @@ describe('staticType.router', () => {
         await StaticTypeModel.deleteMany({});
     });
 
-    describe('/api/static-types', () => {
+    describe('/fitness/api/static-types', () => {
         describe('POST', () => {
             it('creates an staticType successfully', async () => {
-                const res = await agentWithApiKey.post('/api/static-types').send({
+                const res = await agentWithApiKey.post('/fitness/api/static-types').send({
                     name: 'Foo',
                     accessor: 'foo',
                     description: 'Foo bar',
@@ -36,12 +36,12 @@ describe('staticType.router', () => {
             });
 
             it('throws error because api key wasn\'t specified', async () => {
-                const res = await agent.post('/api/static-types').send({
+                const res = await agent.post('/fitness/api/static-types').send({
                     name: 'Foo',
                     accessor: 'foo',
                     description: 'Foo bar',
                 });
-                expect(res.status).toBe(403);
+                expect(res.status).toBe(401);
             });
         });
 
@@ -58,14 +58,14 @@ describe('staticType.router', () => {
                     description: 'Bar foo',
                 }).save();
 
-                const res = await agent.get('/api/static-types').send();
+                const res = await agent.get('/fitness/api/static-types').send();
                 expect(res.status).toBe(200);
                 expect(res.body).toHaveLength(2);
             })
         });
     });
 
-    describe('/api/static-types/:id', () => {
+    describe('/fitness/api/static-types/:id', () => {
         describe('GET', () => {
             it('returns an staticType successfully', async () => {
                 const staticType = await new StaticTypeModel({
@@ -73,7 +73,7 @@ describe('staticType.router', () => {
                     accessor: 'foo',
                     description: 'Foo bar',
                 }).save();
-                const res = await agent.get(`/api/static-types/${staticType._id.toString()}`);
+                const res = await agent.get(`/fitness/api/static-types/${staticType._id.toString()}`);
                 expect(res.status).toBe(200);
                 expect(res.body).toHaveProperty('name');
                 expect(res.body).toHaveProperty('accessor');
@@ -88,7 +88,7 @@ describe('staticType.router', () => {
                     accessor: 'foo',
                     description: 'Foo bar',
                 }).save();
-                const res = await agentWithApiKey.patch(`/api/static-types/${staticType._id.toString()}`).send({name: 'Barcito'});
+                const res = await agentWithApiKey.patch(`/fitness/api/static-types/${staticType._id.toString()}`).send({name: 'Barcito'});
                 expect(res.status).toBe(200);
                 expect(res.body.data).toHaveProperty('name', 'Barcito')
             });
@@ -99,8 +99,8 @@ describe('staticType.router', () => {
                     accessor: 'foo',
                     description: 'Foo bar',
                 }).save();
-                const res = await agent.patch(`/api/static-types/${staticType._id.toString()}`).send({name: 'Foo'});
-                expect(res.status).toBe(403);
+                const res = await agent.patch(`/fitness/api/static-types/${staticType._id.toString()}`).send({name: 'Foo'});
+                expect(res.status).toBe(401);
             });
         });
 
@@ -111,7 +111,7 @@ describe('staticType.router', () => {
                     accessor: 'foo',
                     description: 'Foo bar',
                 }).save();
-                const res = await agentWithApiKey.delete(`/api/static-types/${staticType._id.toString()}`).send();
+                const res = await agentWithApiKey.delete(`/fitness/api/static-types/${staticType._id.toString()}`).send();
                 expect(res.status).toBe(200);
             });
 
@@ -121,8 +121,8 @@ describe('staticType.router', () => {
                     accessor: 'foo',
                     description: 'Foo bar',
                 }).save();
-                const res = await agent.delete(`/api/static-types/${staticType._id.toString()}`).send();
-                expect(res.status).toBe(403);
+                const res = await agent.delete(`/fitness/api/static-types/${staticType._id.toString()}`).send();
+                expect(res.status).toBe(401);
             });
         });
     })

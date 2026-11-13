@@ -6,7 +6,9 @@ import {bodyError} from "@consus/node-core";
 import {staticTypeValidationSchema} from "./staticType.validation";
 import {metadataSchema, timemstampSchema} from "@consus/node-core";
 
-export const checkStaticExists = async (req: Request, res: Response, next: NextFunction) => {
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const checkStaticExists =async (req: Request, res: Response, next: NextFunction) => {
     const staticc = req.body;
 
     let query;
@@ -31,7 +33,8 @@ export const checkStaticExists = async (req: Request, res: Response, next: NextF
     try {
         exists = await StaticModel.exists({
             ...query,
-            name: {$regex: new RegExp(`^${staticc.name}$`, 'i')},
+            // Escapado: un nombre con paréntesis o `+` se compara tal cual, no como regex.
+            name: {$regex: new RegExp(`^${escapeRegExp(String(staticc.name))}$`, 'i')},
             'type.name': staticTypeName
         });
     } catch (e) {

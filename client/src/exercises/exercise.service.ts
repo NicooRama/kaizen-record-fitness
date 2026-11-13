@@ -20,4 +20,16 @@ export const ExerciseService = {
     create: (exercise: Partial<Exercise>) => apiAxiosInstance.post<{ data: Exercise }>(baseUrl, exercise),
     update: (exercise: Partial<Exercise>) => apiAxiosInstance.patch<{ data: Exercise }>(`${baseUrl}/${exercise._id}`, exercise),
     delete: (id: string) => apiAxiosInstance.delete(`${baseUrl}/${id}`),
+    /**
+     * Sube una imagen o un video tal cual (multipart, sin base64) y devuelve la
+     * URL en el storage: es lo que se guarda en el ejercicio.
+     */
+    uploadMedia: async (file: File, onProgress?: (percent: number) => void): Promise<{ kind: 'image' | 'video', storedUrl: string }> => {
+        const form = new FormData();
+        form.append('file', file);
+        const response = await apiAxiosInstance.post(`${baseUrl}/media`, form, {
+            onUploadProgress: event => event.total && onProgress?.(Math.round(event.loaded * 100 / event.total)),
+        });
+        return response.data;
+    },
 }

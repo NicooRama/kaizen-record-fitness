@@ -16,12 +16,6 @@ describe('static.validation', () => {
                     accessor: 'meals',
                 },
                 description: 'lorem ipsum',
-                features: [
-                    {
-                        title: 'Foo',
-                        details: 'Bar'
-                    }
-                ],
                 order: 0,
             };
             const result = staticValidationSchema(true).validate(staticc);
@@ -35,12 +29,6 @@ describe('static.validation', () => {
                     accessor: 'meals',
                 },
                 description: 'lorem ipsum',
-                features: [
-                    {
-                        title: 'Foo',
-                        details: 'Bar'
-                    }
-                ],
                 order: 0,
             };
             const result = staticValidationSchema(true).validate(staticc);
@@ -80,12 +68,6 @@ describe('static.validation', () => {
                             accessor: 'meals',
                         },
                         description: 'lorem ipsum',
-                        features: [
-                            {
-                                title: 'Foo',
-                                details: 'Bar'
-                            }
-                        ],
                         order: 0,
                     }
                 };
@@ -111,18 +93,19 @@ describe('static.validation', () => {
                         accessor: 'meals',
                     },
                     description: 'lorem ipsum',
-                    features: [
-                        {
-                            title: 'Foo',
-                            details: 'Bar'
-                        }
-                    ],
                     order: 0,
                 }).save();
 
                 await checkStaticExists(req, null, next);
                 expect(next).toHaveBeenCalledWith(error);
             })
+        });
+
+        it('compara el nombre tal cual, aunque tenga caracteres de regex', async () => {
+            await new StaticModel({name: 'Press (banca)', type: {name: 'Comidas', accessor: 'meals'}}).save();
+            const next = jest.fn();
+            await checkStaticExists({body: {name: 'Press (banca)', type: {name: 'Comidas'}}} as any, null, next);
+            expect(next).toHaveBeenCalledWith(error);
         });
 
         describe('edition', () => {
@@ -135,12 +118,6 @@ describe('static.validation', () => {
                         accessor: 'meals',
                     },
                     description: 'lorem ipsum',
-                    features: [
-                        {
-                            title: 'Foo',
-                            details: 'Bar'
-                        }
-                    ],
                     order: 0,
                 }).save();
                 const req: any = {
@@ -160,12 +137,6 @@ describe('static.validation', () => {
                         accessor: 'meals',
                     },
                     description: 'lorem ipsum',
-                    features: [
-                        {
-                            title: 'Foo',
-                            details: 'Bar'
-                        }
-                    ],
                     order: 0,
                 }).save()
                 const createdStatic = await new StaticModel({
@@ -175,12 +146,6 @@ describe('static.validation', () => {
                         accessor: 'meals',
                     },
                     description: 'lorem ipsum',
-                    features: [
-                        {
-                            title: 'Foo',
-                            details: 'Bar'
-                        }
-                    ],
                     order: 0,
                 }).save();
                 const req: any = {

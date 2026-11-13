@@ -10,14 +10,19 @@ import {trainingMessages} from "./training.messages";
 const logging = apiLogging(logger, 'Training history')
 const dayLogging = apiLogging(logger, 'Training day')
 
-const findTrainingExerciseHistory = async (req: LoggedRequest & MongoRequest & UserRequest, res: Response): Promise<void> => {
+const findTrainingExerciseHistory = async (req: LoggedRequest & MongoRequest & UserRequest, res: Response, next: NextFunction): Promise<void> => {
     logging.all.start(req);
     const {baseId} = req.params;
+    if (!Types.ObjectId.isValid(baseId)) {
+        return next(new ApiError(constants.HTTP_STATUS_BAD_REQUEST, 'Bad Request', `Id de ejercicio inválido: ${baseId}`));
+    }
     try {
         const history = await TrainingService.findTrainingExerciseHistory(req.user._id, baseId);
         res.json(history);
     } catch (error) {
+        // Sin `next`, el pedido quedaba colgado hasta el timeout del cliente.
         logging.all.error(req, error);
+        return next(error);
     }
     logging.all.finish(req);
 }

@@ -5,7 +5,7 @@ import {toStaticRef, toStaticRefs} from "../statics/static.utils";
 /** Lo que hay que mostrar de un medio: lo subido al storage antes que la URL original o el archivo recién elegido. */
 export const mediaSrc = (media?: Media | string) => {
     if (typeof media === 'string') return media || undefined;
-    return media?.storedUrl || media?.url || media?.file || undefined;
+    return media?.storedUrl || media?.url || undefined;
 };
 
 /**
@@ -80,6 +80,6 @@ export const cleanExercise = (exercise: Exercise): Exercise => ({
         shouldDo: nonEmpty(exercise.howTo?.shouldDo),
         shouldNotDo: nonEmpty(exercise.howTo?.shouldNotDo),
     },
-    images: (exercise.images || []).map(toMedia).filter(media => media.url || media.file || media.storedUrl),
-    videos: (exercise.videos || []).map(toMedia).filter(media => media.url || media.file || media.storedUrl),
+    images: (exercise.images || []).map(toMedia).filter(media => media.url || media.storedUrl),
+    videos: (exercise.videos || []).map(toMedia).filter(media => media.url || media.storedUrl),
 });
