@@ -24,11 +24,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://NicooRama@bitbucket.org/NicooRama/kaizen-record-fitness.git"
+    "url": "git+https://github.com/NicooRama/kaizen-record-fitness.git"
   },
   "author": "",
   "license": "ISC",
-  "homepage": "https://bitbucket.org/NicooRama/kaizen-record-fitness#readme",
+  "homepage": "https://github.com/NicooRama/kaizen-record-fitness#readme",
   "devDependencies": {
     "concurrently": "^10.0.6",
     "ssh2": "^1.17.0"

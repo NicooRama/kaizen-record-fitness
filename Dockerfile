@@ -10,7 +10,7 @@ WORKDIR /app
 ARG GITHUB_TOKEN
 ARG BRANCH=master
 
-RUN git clone --depth 1 --branch $BRANCH https://NicooRama:${GITHUB_TOKEN}@bitbucket.org/NicooRama/kaizen-record-fitness.git .
+RUN git clone --depth 1 --branch $BRANCH https://NicooRama:${GITHUB_TOKEN}@github.com/NicooRama/kaizen-record-fitness.git .
 
 # Build client
 WORKDIR /app/client
