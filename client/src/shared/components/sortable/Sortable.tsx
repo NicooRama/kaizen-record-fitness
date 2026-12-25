@@ -12,6 +12,7 @@ import {
 import {
     SortableContext,
     sortableKeyboardCoordinates,
+    SortingStrategy,
     useSortable,
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
@@ -22,6 +23,8 @@ interface SortableListProps {
     ids: string[];
     onMove: (fromId: string, toId: string) => void;
     children: React.ReactNode;
+    /** Vertical por defecto; `rectSortingStrategy` para grillas. */
+    strategy?: SortingStrategy;
 }
 
 /**
@@ -32,7 +35,7 @@ interface SortableListProps {
  *
  * Se pueden anidar: una lista dentro de un ítem de otra arma su propio contexto.
  */
-export const SortableList = ({ids, onMove, children}: SortableListProps) => {
+export const SortableList = ({ids, onMove, children, strategy = verticalListSortingStrategy}: SortableListProps) => {
     const sensors = useSensors(
         useSensor(PointerSensor, {activationConstraint: {distance: 4}}),
         useSensor(TouchSensor, {activationConstraint: {delay: 150, tolerance: 6}}),
@@ -45,7 +48,7 @@ export const SortableList = ({ids, onMove, children}: SortableListProps) => {
 
     return (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-            <SortableContext items={ids} strategy={verticalListSortingStrategy}>
+            <SortableContext items={ids} strategy={strategy}>
                 {children}
             </SortableContext>
         </DndContext>

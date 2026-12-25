@@ -49,7 +49,7 @@ export const RoundsMatrix = ({day, onChange, showErrors}: Props) => {
                                 <div className={'grid items-center gap-sm border-t border-line-muted bg-surface px-md py-sm'} style={{gridTemplateColumns: columns}}>
                                     <DragHandle label={`Mover ${exercise.base.name}`}/>
                                     <div className={'flex min-w-0 items-center gap-md'}>
-                                        <ExerciseThumbnail src={coverImage(exercise.base)} alt={''} className={'size-[36px] flex-none rounded-md'}/>
+                                        <ExerciseThumbnail src={coverImage(exercise.base)} alt={''} zoomOnHover name={exercise.base.name} className={'size-[36px] flex-none rounded-md'}/>
                                         <div className={'flex min-w-0 flex-col'}>
                                             <Text tag={'span'} size={'sm'} weight={'semiBold'}>{exercise.base.name}</Text>
                                             <Text tag={'span'} size={'xxs'} color={'subtle'}>{unitLongLabel(unit)}</Text>

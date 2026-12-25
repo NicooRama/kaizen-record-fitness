@@ -1,9 +1,8 @@
 /**
  * Qué media de un ejercicio acepta el server para subir al storage. El storage
  * publica los archivos en el mismo dominio que la app, así que solo pasan
- * imágenes y videos reales (nada de HTML o SVG) y las URLs que descarga tienen
- * que ser nuestras: si no, cualquiera podría hacer que el storage pida una URL
- * interna.
+ * imágenes y videos reales (nada de HTML o SVG). Las imágenes por URL las
+ * descarga este server (`shared/remoteImage.ts`, solo de IPs públicas).
  */
 
 export type MediaKind = 'image' | 'video';
@@ -26,9 +25,6 @@ const MEDIA_FORMATS: Record<string, { kind: MediaKind, extension: string, matche
 
 export const MEDIA_TYPES = Object.keys(MEDIA_FORMATS);
 
-/** Los hosts desde los que el storage puede descargar una imagen por URL. */
-export const UPLOAD_URL_HOSTS = ['kaizenrecord.com', 'localhost'];
-
 const megabytes = (bytes: number) => `${bytes / 1024 / 1024} MB`;
 
 export type MediaCheck = { kind: MediaKind, extension: string } | { error: string };
@@ -48,18 +44,10 @@ export const checkMediaFile = (buffer: Buffer, mimetype: string): MediaCheck => 
     return {kind: format.kind, extension: format.extension};
 };
 
-/** Devuelve el motivo por el que el storage no puede descargar esa URL, o `undefined` si puede. */
-export const invalidUploadUrl = (url: string): string | undefined => {
-    let parsed: URL;
-    try {
-        parsed = new URL(url);
-    } catch {
-        return 'La URL no es válida';
-    }
-    if (!['http:', 'https:'].includes(parsed.protocol) || !UPLOAD_URL_HOSTS.includes(parsed.hostname.toLowerCase())) {
-        return `Solo se pueden subir imágenes por URL desde ${UPLOAD_URL_HOSTS.join(' o ')}`;
-    }
-    return undefined;
+/** El tipo de imagen según la firma del archivo, sin importar lo que declare quien lo manda. */
+export const detectImageType = (buffer: Buffer): string | undefined => {
+    const head = buffer.subarray(0, 16);
+    return Object.entries(MEDIA_FORMATS).find(([, format]) => format.kind === 'image' && format.matches(head))?.[0];
 };
 
 /** Una imagen por URL se sube al storage si todavía no está guardada ahí. */

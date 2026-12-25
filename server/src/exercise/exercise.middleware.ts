@@ -6,28 +6,69 @@ import {Response, NextFunction} from "express";
 import {storageService} from "../shared/storage.service";
 import {logger} from "../core/logger";
 import {Media} from "./exercise.interface";
-import {checkMediaFile, isImageUrlToUpload, MAX_MEDIA_BYTES, MEDIA_TYPES} from "./exercise.media";
+import {checkMediaFile, detectImageType, isImageUrlToUpload, MAX_MEDIA_BYTES, MEDIA_TYPES} from "./exercise.media";
+import {downloadRemoteImage, RemoteImageError} from "../shared/remoteImage";
 import {MulterFile} from "../shared/multer.interface";
 
 /* Cada archivo con un nombre propio: si dos subidas compartieran nombre, el storage pisaría (o pegaría) uno sobre otro. */
 const uniqueName = (extension?: string) => extension ? `${randomUUID()}.${extension}` : randomUUID();
 
+const badRequest = (detail: string) => new ApiError(constants.HTTP_STATUS_BAD_REQUEST, 'Bad Request', detail);
+
+const IMAGE_TYPES = MEDIA_TYPES.filter(type => type.startsWith('image/'));
+
 /**
- * Las imágenes que llegan por URL (solo de los hosts de `UPLOAD_URL_HOSTS`, lo
- * valida el schema) se copian al storage al guardar el ejercicio. Los archivos
- * no pasan por acá: se suben antes con `POST /exercises/media`.
+ * Descarga la imagen de cualquier sitio público, valida que sea una imagen real
+ * (por su firma, no por lo que diga el sitio) y la sube al storage. Devuelve la
+ * URL en el storage, o lanza un `RemoteImageError` con el motivo para el usuario.
+ */
+export const copyImageFromUrl = async (url: string): Promise<string> => {
+    const {buffer} = await downloadRemoteImage(url, {maxBytes: MAX_MEDIA_BYTES.image});
+    const mimetype = detectImageType(buffer);
+    if (!mimetype) {
+        throw new RemoteImageError(`La URL no es una imagen (se aceptan ${IMAGE_TYPES.join(', ')}). Si es una página, abrí la imagen sola y copiá su dirección.`);
+    }
+    const check = checkMediaFile(buffer, mimetype);
+    if ('error' in check) {
+        throw new RemoteImageError(check.error);
+    }
+    const response = await storageService.uploadExerciseMedia(uniqueName(check.extension), buffer, mimetype);
+    return response.data.previewLink as string;
+}
+
+/**
+ * Las imágenes que llegan por URL y todavía no están en el storage se copian al
+ * guardar el ejercicio. El cliente ya las sube al agregarlas (`POST /media/url`),
+ * así que acá solo caen las de clientes viejos o de la API directa.
  */
 export const uploadImages = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
     const images: Media[] = (req.body.images || []).filter(isImageUrlToUpload);
     for (const image of images) {
         try {
-            const response = await storageService.uploadExerciseImageByUrl(uniqueName(), image.url);
-            image.storedUrl = response.data.previewLink;
+            image.storedUrl = await copyImageFromUrl(image.url);
         } catch (error) {
             logger.error('Error found on image upload', {req, error, params: {url: image.url}});
         }
     }
     next();
+}
+
+/** `POST /media/url` con `{url}`: copia la imagen de esa URL al storage y devuelve su `storedUrl`. */
+export const uploadMediaFromUrl = async (req: LoggedRequest, res: Response, next: NextFunction): Promise<void> => {
+    const url = req.body?.url;
+    if (typeof url !== 'string' || !url.trim() || url.length > 5000) {
+        return next(badRequest('Falta la URL de la imagen'));
+    }
+    try {
+        const storedUrl = await copyImageFromUrl(url.trim());
+        res.json({kind: 'image', storedUrl});
+    } catch (error) {
+        if (error instanceof RemoteImageError) {
+            return next(badRequest(error.message));
+        }
+        logger.error('Error found on media upload by url', {req, error, params: {url}});
+        next(new ApiError(constants.HTTP_STATUS_BAD_GATEWAY, 'Bad Gateway', 'No se pudo subir la imagen al storage'));
+    }
 }
 
 /* En memoria: el archivo se valida entero (tipo, tamaño y firma) antes de mandarlo al storage. */
@@ -36,8 +77,6 @@ const receiveFile = multer({
     limits: {fileSize: Math.max(...Object.values(MAX_MEDIA_BYTES)), files: 1},
     fileFilter: (req, file, callback) => callback(null, MEDIA_TYPES.includes(file.mimetype?.toLowerCase())),
 }).single('file');
-
-const badRequest = (detail: string) => new ApiError(constants.HTTP_STATUS_BAD_REQUEST, 'Bad Request', detail);
 
 /** Lee el archivo del multipart (campo `file`). */
 export const receiveMediaFile = (req: LoggedRequest, res: Response, next: NextFunction): void => {

@@ -32,4 +32,13 @@ export const ExerciseService = {
         });
         return response.data;
     },
+    /**
+     * El server descarga la imagen de esa URL (de cualquier sitio), valida que sea
+     * una imagen y la copia al storage: así no depende de que el sitio original
+     * la siga publicando.
+     */
+    uploadImageFromUrl: async (url: string): Promise<{ kind: 'image', storedUrl: string }> => {
+        const response = await apiAxiosInstance.post(`${baseUrl}/media/url`, {url});
+        return response.data;
+    },
 }

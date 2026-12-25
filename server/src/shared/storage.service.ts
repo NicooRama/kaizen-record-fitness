@@ -25,10 +25,6 @@ const createFolder = (name: string, path: string) => {
     return instance.post('/api/storage/folders', {name, path});
 };
 
-const uploadFileByUrl = (name: string, url: string, path: string) => {
-    return instance.post('/api/storage/files', {name, url, path});
-}
-
 /** Sube el archivo tal cual (multipart), sin pasarlo a base64. `name` lleva la extensión. */
 const uploadFile = (name: string, buffer: Buffer, mimetype: string, path: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
     const form = new FormData();
@@ -42,12 +38,7 @@ const uploadExerciseMedia = (name: string, buffer: Buffer, mimetype: string): Pr
     return uploadFile(name, buffer, mimetype, EXERCISES_FOLDER);
 }
 
-const uploadExerciseImageByUrl = (imageId: string, url: string): Promise<AxiosResponse<UploadMediaFileResponse>> => {
-    return uploadFileByUrl(imageId, url, EXERCISES_FOLDER);
-}
-
 export const storageService = {
     createFolder,
     uploadExerciseMedia,
-    uploadExerciseImageByUrl,
 };

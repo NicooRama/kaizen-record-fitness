@@ -1,7 +1,8 @@
 import Joi from "joi";
 import {ExerciseModel} from "./exercise.model";
 import {checkExistsInSystem, checkExistsInUserOrSystem, metadataSchema, timemstampSchema} from "@consus/node-core";
-import {invalidUploadUrl, isImageUrlToUpload} from "./exercise.media";
+import {isImageUrlToUpload} from "./exercise.media";
+import {invalidRemoteUrl} from "../shared/remoteImage";
 
 export const checkExerciseExists = checkExistsInUserOrSystem(ExerciseModel, 'name');
 export const checkSystemExerciseExists = checkExistsInSystem(ExerciseModel, 'name');
@@ -15,9 +16,9 @@ const mediaValidation = Joi.object({
     storedUrl: Joi.string().max(5000).uri({scheme: ['http', 'https']}),
 });
 
-/* Una imagen por URL la descarga el storage: solo de nuestros hosts (ver `exercise.media.ts`). */
+/* Una imagen por URL la descarga el server al guardar: de cualquier sitio, pero solo IPs públicas (ver `shared/remoteImage.ts`). */
 const imageValidation = mediaValidation.custom((image, helpers) => {
-    const reason = isImageUrlToUpload(image) && invalidUploadUrl(image.url);
+    const reason = isImageUrlToUpload(image) && invalidRemoteUrl(image.url);
     return reason ? helpers.message({custom: reason}) : image;
 });
 

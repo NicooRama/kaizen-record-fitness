@@ -44,7 +44,7 @@ export const RoutineExerciseEditor = ({day, onChange, exercise, groupId, label, 
             <div className={'flex items-center gap-md'}>
                 <DragHandle label={`Mover ${exercise.base.name}`}/>
                 <Text tag={'span'} size={'xs'} weight={'bold'} color={'muted'} className={'min-w-[26px] flex-none text-center tabular-nums'}>{label}</Text>
-                <ExerciseThumbnail src={coverImage(exercise.base)} alt={''} className={'size-[40px] flex-none rounded-md'}/>
+                <ExerciseThumbnail src={coverImage(exercise.base)} alt={''} zoomOnHover name={exercise.base.name} className={'size-[40px] flex-none rounded-md'}/>
                 <div className={'flex min-w-0 flex-1 flex-col'}>
                     <Text tag={'span'} size={'sm'} weight={'semiBold'}>{exercise.base.name}</Text>
                     {meta && <Text tag={'span'} size={'xxs'} color={'subtle'} truncate>{meta}</Text>}

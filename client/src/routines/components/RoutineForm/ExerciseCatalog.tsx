@@ -63,7 +63,7 @@ export const ExerciseCatalogPanel = ({exercises, inDay, onAdd}: CatalogProps) =>
                 <div className={'flex max-h-[60vh] flex-col overflow-y-auto'}>
                     {results.slice(0, MAX_RESULTS).map(exercise => (
                         <div key={exercise._id} className={'flex items-center gap-md border-t border-line-muted py-sm'}>
-                            <ExerciseThumbnail src={coverImage(exercise)} alt={''} className={'size-[36px] flex-none rounded-md'}/>
+                            <ExerciseThumbnail src={coverImage(exercise)} alt={''} zoomOnHover name={exercise.name} className={'size-[36px] flex-none rounded-md'}/>
                             <div className={'flex min-w-0 flex-1 flex-col'}>
                                 <Text tag={'span'} size={'sm'} weight={'semiBold'}>{exercise.name}</Text>
                                 <Text tag={'span'} size={'xxs'} color={'subtle'} truncate>{meta(exercise)}</Text>
@@ -126,7 +126,7 @@ export const ExerciseCatalogSheet = ({open, onClose, dayLabel, exercises, inDay,
                             <button key={id} type={'button'} disabled={already} aria-pressed={isSelected} onClick={() => toggle(id)}
                                     className={clsx('flex min-h-[56px] w-full items-center gap-md border-0 border-b border-solid border-line-muted bg-transparent py-sm text-left',
                                         already ? 'opacity-55' : 'cursor-pointer')}>
-                                <ExerciseThumbnail src={coverImage(exercise)} alt={''} className={'size-[40px] flex-none rounded-md'}/>
+                                <ExerciseThumbnail src={coverImage(exercise)} alt={''} zoomOnHover name={exercise.name} className={'size-[40px] flex-none rounded-md'}/>
                                 <span className={'flex min-w-0 flex-1 flex-col'}>
                                     <Text tag={'span'} size={'sm'} weight={'semiBold'}>{exercise.name}</Text>
                                     <Text tag={'span'} size={'xxs'} color={'subtle'} truncate>{meta(exercise)}{already ? ' · ya está en el día' : ''}</Text>

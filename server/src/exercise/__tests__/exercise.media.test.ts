@@ -1,9 +1,11 @@
 import express from "express";
 import request from "supertest";
-import {checkMediaFile, invalidUploadUrl, isImageUrlToUpload, MAX_MEDIA_BYTES} from "../exercise.media";
+import {checkMediaFile, detectImageType, isImageUrlToUpload, MAX_MEDIA_BYTES} from "../exercise.media";
 import {exerciseValidationSchema} from "../exercise.validation";
-import {receiveMediaFile, uploadMedia} from "../exercise.middleware";
+import {receiveMediaFile, uploadImages, uploadMedia, uploadMediaFromUrl} from "../exercise.middleware";
 import {storageService} from "../../shared/storage.service";
+import * as remoteImage from "../../shared/remoteImage";
+import {RemoteImageError} from "../../shared/remoteImage";
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 const MP4 = Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypisom')]);
@@ -39,25 +41,16 @@ describe('exercise.media', () => {
         });
     });
 
-    describe('invalidUploadUrl', () => {
-        it.each([
-            'https://kaizenrecord.com/storage/public/a.png',
-            'http://localhost:9614/storage/a.png',
-        ])('acepta %s', url => {
-            expect(invalidUploadUrl(url)).toBeUndefined();
+    describe('detectImageType', () => {
+        it('reconoce la imagen por su firma, no por la extensión ni el content-type', () => {
+            expect(detectImageType(PNG)).toBe('image/png');
+            expect(detectImageType(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('image/jpeg');
         });
 
-        it.each([
-            'https://i.blogs.es/a.jpg',
-            'http://169.254.169.254/latest/meta-data',
-            'http://127.0.0.1:27017',
-            'http://10.0.0.5/admin',
-            'https://kaizenrecord.com.evil.com/a.png',
-            'https://kaizenrecord.com@evil.com/a.png',
-            'file:///etc/passwd',
-            'no es una url',
-        ])('rechaza %s', url => {
-            expect(invalidUploadUrl(url)).toBeDefined();
+        it('no reconoce html, svg ni videos como imagen', () => {
+            expect(detectImageType(Buffer.from('<html></html>'))).toBeUndefined();
+            expect(detectImageType(Buffer.from('<svg/>'))).toBeUndefined();
+            expect(detectImageType(MP4)).toBeUndefined();
         });
     });
 
@@ -84,9 +77,13 @@ describe('exercise.media', () => {
             expect(error?.message).toMatch(/file" is not allowed/);
         });
 
-        it('rechaza una imagen por URL de otro dominio', () => {
-            const {error} = validate({images: [{url: 'http://169.254.169.254/latest/meta-data'}]});
-            expect(error?.message).toMatch(/Solo se pueden subir imágenes por URL/);
+        it('acepta una imagen por URL de cualquier sitio', () => {
+            expect(validate({images: [{url: 'https://i.blogs.es/a.jpg'}]}).error).toBeUndefined();
+        });
+
+        it('rechaza una imagen por URL a un puerto que no es web o con credenciales', () => {
+            expect(validate({images: [{url: 'http://example.com:27017/'}]}).error).toBeDefined();
+            expect(validate({images: [{url: 'https://user:pass@example.com/a.png'}]}).error).toBeDefined();
         });
 
         it('rechaza URLs javascript:', () => {
@@ -139,6 +136,88 @@ describe('exercise.media', () => {
             upload.mockRejectedValue(new Error('storage caído'));
             const res = await request(app).post('/media').attach('file', PNG, {filename: 'foto.png', contentType: 'image/png'});
             expect(res.status).toBe(502);
+        });
+    });
+
+    describe('POST /media/url', () => {
+        const app = express();
+        app.use(express.json());
+        app.post('/media/url', uploadMediaFromUrl);
+        app.use((error: any, req: any, res: any, next: any) => res.status(error.status).json(error));
+
+        let upload: jest.SpyInstance;
+        let download: jest.SpyInstance;
+        beforeEach(() => {
+            upload = jest.spyOn(storageService, 'uploadExerciseMedia')
+                .mockResolvedValue({data: {previewLink: 'https://kaizenrecord.com/storage/public/x.png'}} as any);
+            download = jest.spyOn(remoteImage, 'downloadRemoteImage');
+        });
+        afterEach(() => jest.restoreAllMocks());
+
+        it('descarga la imagen de cualquier sitio y la sube al storage con la extensión de su firma', async () => {
+            download.mockResolvedValue({buffer: PNG, contentType: 'application/octet-stream'});
+
+            const res = await request(app).post('/media/url').send({url: 'https://i.blogs.es/foto'});
+
+            expect(res.status).toBe(200);
+            expect(res.body).toEqual({kind: 'image', storedUrl: 'https://kaizenrecord.com/storage/public/x.png'});
+            expect(download).toHaveBeenCalledWith('https://i.blogs.es/foto', {maxBytes: MAX_MEDIA_BYTES.image});
+            const [name, , mimetype] = upload.mock.calls[0];
+            expect(name).toMatch(/^[0-9a-f-]{36}\.png$/);
+            expect(mimetype).toBe('image/png');
+        });
+
+        it('rechaza una página html sin subirla', async () => {
+            download.mockResolvedValue({buffer: Buffer.from('<html></html>'), contentType: 'text/html'});
+
+            const res = await request(app).post('/media/url').send({url: 'https://example.com/pagina'});
+
+            expect(res.status).toBe(400);
+            expect(res.body.detail).toMatch(/no es una imagen/);
+            expect(upload).not.toHaveBeenCalled();
+        });
+
+        it('devuelve 400 con el motivo si la descarga no se permite', async () => {
+            download.mockRejectedValue(new RemoteImageError('La URL apunta a una dirección interna'));
+
+            const res = await request(app).post('/media/url').send({url: 'http://169.254.169.254/'});
+
+            expect(res.status).toBe(400);
+            expect(res.body.detail).toBe('La URL apunta a una dirección interna');
+        });
+
+        it('devuelve 400 si no viene la URL', async () => {
+            const res = await request(app).post('/media/url').send({});
+            expect(res.status).toBe(400);
+            expect(download).not.toHaveBeenCalled();
+        });
+
+        it('devuelve 502 si el storage falla', async () => {
+            download.mockResolvedValue({buffer: PNG});
+            upload.mockRejectedValue(new Error('storage caído'));
+
+            const res = await request(app).post('/media/url').send({url: 'https://i.blogs.es/a.png'});
+            expect(res.status).toBe(502);
+        });
+    });
+
+    describe('uploadImages (al guardar el ejercicio)', () => {
+        afterEach(() => jest.restoreAllMocks());
+
+        it('copia al storage las imágenes por URL que todavía no tienen storedUrl', async () => {
+            jest.spyOn(remoteImage, 'downloadRemoteImage').mockResolvedValue({buffer: PNG});
+            jest.spyOn(storageService, 'uploadExerciseMedia')
+                .mockResolvedValue({data: {previewLink: 'https://kaizenrecord.com/storage/public/y.png'}} as any);
+            const stored = {url: 'https://a.com/b.png', storedUrl: 'https://kaizenrecord.com/storage/public/ya.png'};
+            const req: any = {body: {images: [{url: 'https://i.blogs.es/a.png'}, stored]}};
+            const next = jest.fn();
+
+            await uploadImages(req, {} as any, next);
+
+            expect(req.body.images[0].storedUrl).toBe('https://kaizenrecord.com/storage/public/y.png');
+            expect(req.body.images[1]).toBe(stored);
+            expect(remoteImage.downloadRemoteImage).toHaveBeenCalledTimes(1);
+            expect(next).toHaveBeenCalledWith();
         });
     });
 });

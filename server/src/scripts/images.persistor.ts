@@ -1,7 +1,7 @@
 import {connectToMongo} from "../core/mongo";
 import {ExerciseModel} from "../exercise/exercise.model";
 import {ApiLogger, Result} from "@consus/node-core";
-import {storageService} from "../shared/storage.service";
+import {copyImageFromUrl} from "../exercise/exercise.middleware";
 import fs from "fs";
 
 const logger = new ApiLogger('./images-persistor.log');
@@ -42,10 +42,8 @@ const main = async () => {
                 logger.info(`Image for exercise [${exercise._id}] doesn't have url...`, {action: 'PERSIST_IMAGE', result: Result.IN_PROGRESS})
                 continue;
             }
-            const imageId = exercise._id + '-' + i;
             try {
-                const response = await storageService.uploadExerciseImageByUrl(imageId, url);
-                images[i] = {storedUrl: response.data.previewLink};
+                images[i] = {storedUrl: await copyImageFromUrl(url)};
                 modified = true;
             } catch (e) {
                 logger.error(`Error uploading image for exercise [${exercise._id}]`, {action: 'PERSIST_IMAGE', error: e});
